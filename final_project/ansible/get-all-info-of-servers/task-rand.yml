@@ -1,0 +1,39 @@
+---
+- name: Schedule one-time random restart on all Windows servers
+  hosts: windows
+  gather_facts: false
+  vars:
+    start_hour: 0       # earliest hour (12 AM)
+    end_hour: 5         # latest hour (5 AM)
+    task_name: "RandomRestartTask"
+
+  tasks:
+
+    - name: Generate random restart hour and minute
+      set_fact:
+        restart_hour: "{{ start_hour | int + (range(0, end_hour | int - start_hour | int) | random) }}"
+        restart_minute: "{{ range(0, 60) | random }}"
+
+    - name: Get today's date in ISO format from Windows host
+      win_shell: "(Get-Date).AddDays(1).ToString('yyyy-MM-dd')"   # next day
+      register: today_date
+
+    - name: Build ISO 8601 datetime for scheduled task
+      set_fact:
+        restart_time_iso: "{{ today_date.stdout }}T{{ '%02d' % (restart_hour | int) }}:{{ '%02d' % (restart_minute | int) }}:00"
+
+    - name: Create a scheduled task to restart server
+      win_scheduled_task:
+        name: "{{ task_name }}"
+        description: "One-time scheduled restart at random time {{ ansible_user }}"
+        actions:
+          - path: "C:\\Windows\\System32\\shutdown.exe"
+            arguments: "/r /t 0 /f"
+        triggers:
+          - type: time
+            start_boundary: "{{ restart_time_iso }}"
+        username: "SYSTEM"        # user running Ansible
+#        password: "{{ ansible_password }}"    # password from inventory
+#        logon_type: s4u
+        run_level: highest
+        state: present

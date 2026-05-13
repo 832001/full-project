@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>User Database</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+<div class="container py-5">
+    <h2 class="mb-4">Collected Users</h2>
+
+    <form class="mb-3" method="get">
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Search IP..."
+            value="{{ search_ip }}"
+        />
+    </form>
+
+    <table class="table table-bordered table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>IP Address</th>
+                <th>Computer Name</th>
+                <th>Local User</th>
+                <th>Admin User</th>
+                <th>RDP User</th>
+                <th>PS Computer Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if users %}
+            {% for user in users %}
+            <tr>
+                <td>{{ user.ip_address }}</td>
+                <td>{{ user.computer_name }}</td>
+                <td>{{ user.local_user }}</td>
+                <td>{{ user.admin_user }}</td>
+                <td>{{ user.rdp_user }}</td>
+                <td>{{ user.ps_computer_name }}</td>
+                <td>
+                    <form method="POST" onsubmit="return confirm('Delete this user record?');">
+                        <input type="hidden" name="id" value="{{ user.id }}" />
+                        <input type="hidden" name="action" value="delete" />
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr><td colspan="7" class="text-center">No user records found.</td></tr>
+        {% endif %}
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('add_user_record') }}" class="btn btn-primary me-2">Add New User</a>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">← Back to Dashboard</a>
+</div>
+</body>
+</html>

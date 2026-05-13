@@ -1,0 +1,86 @@
+---
+- name: Collect last login info from Windows servers and merge to CSV
+  hosts: windows
+  gather_facts: no
+  vars:
+    json_dir: "./last_login_json"
+    output_csv: "./all_servers_last_login.csv"
+
+  tasks:
+
+    - name: Ensure output directory exists on control node
+      delegate_to: localhost
+      file:
+        path: "{{ json_dir }}"
+        state: directory
+
+    - name: Get last login info from server (human-readable)
+      win_shell: |
+        $hostname = $env:COMPUTERNAME
+        $users = Get-WmiObject -Class Win32_NetworkLoginProfile | Sort-Object Name
+        $result = @()
+        foreach ($u in $users) {
+            $last = if ($u.LastLogon) {
+                # Convert to human-readable date
+                ([System.Management.ManagementDateTimeConverter]::ToDateTime($u.LastLogon)).ToString("yyyy-MM-dd HH:mm:ss")
+            } else { $null }
+            $result += @{
+                Server = $hostname
+                User = $u.Name
+                LastLogon = $last
+            }
+        }
+        $result | ConvertTo-Json -Compress
+      register: login_json
+      changed_when: false
+
+    - name: Save JSON output per server on control node
+      delegate_to: localhost
+      copy:
+        content: "{{ login_json.stdout }}"
+        dest: "{{ json_dir }}/last_login_{{ inventory_hostname }}.json"
+
+- name: Merge all JSON files into a single CSV
+  hosts: localhost
+  gather_facts: no
+  vars:
+    json_dir: "./last_login_json"
+    output_csv: "./all_servers_last_login.csv"
+
+  tasks:
+
+    - name: Create CSV with header
+      copy:
+        dest: "{{ output_csv }}"
+        content: "Server,User,LastLogon\n"
+
+    - name: Merge JSON files into CSV
+      block:
+        - name: Read all JSON files
+          find:
+            paths: "{{ json_dir }}"
+            patterns: "*.json"
+          register: json_files
+
+        - name: Append JSON data to CSV
+          block:
+            - name: Read JSON content
+              slurp:
+                src: "{{ item.path }}"
+              register: json_content
+              loop: "{{ json_files.files }}"
+              loop_control:
+                label: "{{ item.path }}"
+
+            - name: Convert JSON and append to CSV
+              delegate_to: localhost
+              copy:
+                dest: "{{ output_csv }}"
+                content: |
+                  {% for j in json_content.results %}
+                  {% set data = j.content | b64decode | from_json %}
+                  {% for entry in data %}
+                  {{ entry.Server }},{{ entry.User }},{{ entry.LastLogon | default('') }}
+                  {% endfor %}
+                  {% endfor %}
+                append: yes

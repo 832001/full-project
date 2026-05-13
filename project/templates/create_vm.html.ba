@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create VM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2 class="mb-4">Create VMware VM from Template</h2>
+    <form method="post">
+        <h4>vCenter Details</h4>
+        <div class="mb-3">
+            <label for="vcenter_hostname" class="form-label">vCenter Hostname</label>
+            <input type="text" class="form-control" id="vcenter_hostname" name="vcenter_hostname" required>
+        </div>
+        <div class="mb-3">
+            <label for="vcenter_username" class="form-label">vCenter Username</label>
+            <input type="text" class="form-control" id="vcenter_username" name="vcenter_username" required>
+        </div>
+        <div class="mb-3">
+            <label for="vcenter_password" class="form-label">vCenter Password</label>
+            <input type="password" class="form-control" id="vcenter_password" name="vcenter_password" required>
+        </div>
+
+        <h4>VM Configuration</h4>
+        <div class="mb-3">
+            <label for="datacenter" class="form-label">Datacenter</label>
+            <input type="text" class="form-control" id="datacenter" name="datacenter" required>
+        </div>
+        <div class="mb-3">
+            <label for="cluster" class="form-label">Cluster</label>
+            <input type="text" class="form-control" id="cluster" name="cluster" required>
+        </div>
+        <div class="mb-3">
+            <label for="vm_folder" class="form-label">VM Folder</label>
+            <input type="text" class="form-control" id="vm_folder" name="vm_folder" required>
+        </div>
+        <div class="mb-3">
+            <label for="template_name" class="form-label">Template Name</label>
+            <input type="text" class="form-control" id="template_name" name="template_name" required>
+        </div>
+        <div class="mb-3">
+            <label for="vm_name" class="form-label">VM Name</label>
+            <input type="text" class="form-control" id="vm_name" name="vm_name" required>
+        </div>
+        <div class="mb-3">
+            <label for="vm_hostname" class="form-label">VM Hostname</label>
+            <input type="text" class="form-control" id="vm_hostname" name="vm_hostname" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="cpu" class="form-label">CPU Cores</label>
+            <input type="number" class="form-control" id="cpu" name="cpu" min="1" required>
+        </div>
+        <div class="mb-3">
+            <label for="ram" class="form-label">RAM (MB)</label>
+            <input type="number" class="form-control" id="ram" name="ram" min="512" required>
+        </div>
+
+        <h4>Disk Configuration</h4>
+        <div class="mb-3">
+            <label for="disk_size" class="form-label">Disk Size (GB)</label>
+            <input type="number" class="form-control" id="disk_size" name="disk_size" min="1" required>
+        </div>
+        <div class="mb-3">
+            <label for="disk_type" class="form-label">Disk Type</label>
+            <select class="form-control" id="disk_type" name="disk_type" required>
+                <option value="thin">Thin</option>
+                <option value="thick">Thick</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="vm_datastore" class="form-label">Datastore</label>
+            <input type="text" class="form-control" id="vm_datastore" name="vm_datastore" required>
+        </div>
+
+        <h4>Network Configuration</h4>
+        <div class="mb-3">
+            <label for="network_name" class="form-label">Network Name (VLAN)</label>
+            <input type="text" class="form-control" id="network_name" name="network_name" required>
+        </div>
+        <div class="mb-3">
+            <label for="vm_ip" class="form-label">IP Address</label>
+            <input type="text" class="form-control" id="vm_ip" name="vm_ip" required>
+        </div>
+        <div class="mb-3">
+            <label for="vm_netmask" class="form-label">Netmask</label>
+            <input type="text" class="form-control" id="vm_netmask" name="vm_netmask" required>
+        </div>
+        <div class="mb-3">
+            <label for="vm_gateway" class="form-label">Gateway</label>
+            <input type="text" class="form-control" id="vm_gateway" name="vm_gateway" required>
+        </div>
+        <div class="mb-3">
+            <label for="vm_dns" class="form-label">DNS Servers (comma-separated)</label>
+            <input type="text" class="form-control" id="vm_dns" name="vm_dns" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create VM</button>
+    </form>
+
+    {% if output %}
+        <div class="mt-4">
+            <h4>Playbook Output:</h4>
+            <pre>{{ output }}</pre>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>

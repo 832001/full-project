@@ -1,0 +1,32 @@
+<h5>Server Users</h5>
+
+{% if users %}
+<table class="table table-sm table-striped table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>User</th>
+      <th>Role / Group</th>
+      <th>Computer</th>
+      <th>IP</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.user_name }}</td>
+      <td>
+        <span class="badge bg-secondary">
+          {{ u.role_group }}
+        </span>
+      </td>
+      <td>{{ u.computer_name }}</td>
+      <td>{{ u.ip_address }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">
+  No user data found for this run.
+</div>
+{% endif %}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create VMs</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script>
+    function addRow() {
+      const container = document.getElementById('vm-rows');
+      const row = container.children[0].cloneNode(true);
+      for (const input of row.querySelectorAll('input')) input.value = '';
+      container.appendChild(row);
+    }
+  </script>
+</head>
+<body class="p-5">
+  <h2>Create Virtual Machines</h2>
+  <form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label class="form-label">CSV File (Optional):</label>
+      <input type="file" class="form-control" name="csv_file">
+    </div>
+    <div id="vm-rows">
+      <div class="row g-3 mb-4">
+        <div class="col-md-3"><input name="vcenter_hostname" class="form-control" placeholder="vCenter Hostname" required></div>
+        <div class="col-md-3"><input name="vcenter_username" class="form-control" placeholder="vCenter Username" required></div>
+        <div class="col-md-3"><input name="vcenter_password" type="password" class="form-control" placeholder="Password" required></div>
+        <div class="col-md-3"><input name="datacenter" class="form-control" placeholder="Datacenter" required></div>
+        <div class="col-md-3"><input name="cluster" class="form-control" placeholder="Cluster" required></div>
+        <div class="col-md-3"><input name="template_name" class="form-control" placeholder="Template" required></div>
+        <div class="col-md-3"><input name="vm_name" class="form-control" placeholder="VM Name" required></div>
+        <div class="col-md-3"><input name="vm_hostname" class="form-control" placeholder="Hostname" required></div>
+        <div class="col-md-3"><input name="vm_ip" class="form-control" placeholder="IP Address" required></div>
+        <div class="col-md-3"><input name="vm_netmask" class="form-control" placeholder="Netmask" required></div>
+        <div class="col-md-3"><input name="vm_gateway" class="form-control" placeholder="Gateway" required></div>
+        <div class="col-md-3"><input name="vm_dns" class="form-control" placeholder="DNS Server" required></div>
+        <div class="col-md-3"><input name="vm_datastore" class="form-control" placeholder="Datastore" required></div>
+        <div class="col-md-3"><input name="vm_folder" class="form-control" placeholder="VM Folder" required></div>
+        <div class="col-md-3"><input name="vm_cpu" class="form-control" placeholder="CPUs" required></div>
+        <div class="col-md-3"><input name="vm_ram" class="form-control" placeholder="RAM (MB)" required></div>
+        <div class="col-md-3"><input name="vm_disk" class="form-control" placeholder="Disk Size (GB)" required></div>
+        <div class="col-md-3"><input name="vm_disk_type" class="form-control" placeholder="Disk Type (thin/thick)" required></div>
+        <div class="col-md-3"><input name="vm_vlan" class="form-control" placeholder="VLAN" required></div>
+      </div>
+    </div>
+    <button type="button" onclick="addRow()" class="btn btn-secondary">➕ Add VM</button>
+    <button type="submit" class="btn btn-primary">🚀 Create VMs</button>
+  </form>
+  {% if output %}
+  <pre class="mt-4 bg-light p-3 border">{{ output }}</pre>
+  {% endif %}
+</body>
+</html>
+    """
+}

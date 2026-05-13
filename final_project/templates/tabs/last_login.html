@@ -1,0 +1,38 @@
+<h5>Last Login Information</h5>
+
+<input class="form-control mb-2"
+       placeholder="Search user..."
+       onkeyup="filterTable(this.value, 'lastLoginTable')">
+
+<table class="table table-sm table-striped" id="lastLoginTable">
+  <thead class="table-dark">
+    <tr>
+      <th>User</th>
+      <th>Last Logon</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for l in last_logins %}
+    <tr>
+      <td>{{ l.user_name }}</td>
+      <td>
+        {% if l.last_logon %}
+          {{ l.last_logon }}
+        {% else %}
+          <span class="text-muted">Never</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script>
+function filterTable(value, tableId) {
+  value = value.toLowerCase();
+  document.querySelectorAll(`#${tableId} tbody tr`).forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+  });
+}
+</script>
+

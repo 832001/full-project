@@ -1,0 +1,134 @@
+<script src="/static/vendor/chartjs/dist/chart.umd.min.js"></script>
+
+<!-- ===================== -->
+<!-- DISK TABLE -->
+<!-- ===================== -->
+<table class="table table-striped">
+  <thead class="table-light">
+    <tr>
+      <th>Device</th>
+      <th>Filesystem</th>
+      <th>Volume</th>
+      <th>Total (GB)</th>
+      <th>Free (GB)</th>
+      <th>Used (GB)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in disks %}
+    <tr>
+      <td>{{ d.device_id }}</td>
+      <td>{{ d.filesystem }}</td>
+      <td>{{ d.volume_name }}</td>
+      <td>{{ d.size_gb | round(2) }}</td>
+      <td>{{ d.free_gb | round(2) }}</td>
+      <td>{{ (d.size_gb - d.free_gb) | round(2) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if not disks %}
+<div class="alert alert-warning">No disk data</div>
+{% endif %}
+
+<hr>
+
+<!-- ===================== -->
+<!-- CONTROLS -->
+<!-- ===================== -->
+<div class="d-flex align-items-center gap-3 mb-3">
+  <div class="form-check form-switch">
+    <input class="form-check-input" type="checkbox" id="compareToggle">
+    <label class="form-check-label" for="compareToggle">
+      Compare with previous run
+    </label>
+  </div>
+
+  <small>
+    <span class="badge bg-success">OK &lt; 70%</span>
+    <span class="badge bg-warning text-dark">Warning 70–85%</span>
+    <span class="badge bg-danger">Critical &gt; 85%</span>
+  </small>
+</div>
+
+<!-- ===================== -->
+<!-- CHART -->
+<!-- ===================== -->
+
+
+<h5 class="mb-3">Disk Usage & Growth</h5>
+<canvas id="diskCompareChart" height="140"></canvas>
+
+<script>
+(() => {
+
+  const CURRENT = {{ current_disks | tojson | safe }};
+  const PREVIOUS = {{ previous_disks | tojson | safe }};
+  const GROWTH = {{ disk_history | tojson | safe }};
+
+  const labels = Object.keys(CURRENT);
+  if (!labels.length) return;
+
+  function usageColor(dev) {
+    const pct = (CURRENT[dev].used / CURRENT[dev].size) * 100;
+    if (pct > 85) return "rgba(220,53,69,0.85)";
+    if (pct > 70) return "rgba(255,193,7,0.85)";
+    return "rgba(25,135,84,0.85)";
+  }
+
+  const used = labels.map(d => CURRENT[d].used);
+  const free = labels.map(d => CURRENT[d].free);
+  const growth = labels.map(d => GROWTH[d]?.growth || 0);
+
+  const ctx = document.getElementById("diskCompareChart");
+
+  new Chart(ctx, {
+    data: {
+      labels,
+      datasets: [
+        {
+          type: "bar",
+          label: "Used (GB)",
+          data: used,
+          backgroundColor: labels.map(usageColor),
+          stack: "disk"
+        },
+        {
+          type: "bar",
+          label: "Free (GB)",
+          data: free,
+          backgroundColor: "rgba(200,200,200,0.6)",
+          stack: "disk"
+        },
+        {
+          type: "line",
+          label: "Disk Growth (GB)",
+          data: growth,
+          borderColor: "#0d6efd",
+          backgroundColor: "#0d6efd",
+          yAxisID: "y1",
+          tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: { mode: "index", intersect: false },
+      scales: {
+        y: {
+          stacked: true,
+          title: { display: true, text: "Disk Usage (GB)" }
+        },
+        y1: {
+          position: "right",
+          grid: { drawOnChartArea: false },
+          title: { display: true, text: "Growth (GB)" }
+        }
+      }
+    }
+  });
+
+})();
+</script>
+

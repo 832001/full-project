@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create VM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+    <h2>Create VMs</h2>
+    <form method="POST">
+        <div class="mb-3"><label>vCenter Hostname</label><input type="text" name="vcenter_hostname" class="form-control" required></div>
+        <div class="mb-3"><label>vCenter Username</label><input type="text" name="vcenter_username" class="form-control" required></div>
+        <div class="mb-3"><label>vCenter Password</label><input type="password" name="vcenter_password" class="form-control" required></div>
+        <div class="mb-3"><label>Datacenter</label><input type="text" name="datacenter" class="form-control" required></div>
+        <div class="mb-3"><label>Cluster</label><input type="text" name="cluster" class="form-control" required></div>
+        <div class="mb-3"><label>VM Folder</label><input type="text" name="vm_folder" class="form-control" required></div>
+        <div class="mb-3"><label>Template Name</label><input type="text" name="template_name" class="form-control" required></div>
+        <div class="mb-3"><label>Datastore</label><input type="text" name="vm_datastore" class="form-control" required></div>
+        <div class="mb-3"><label>Network Name</label><input type="text" name="network_name" class="form-control" required></div>
+        <hr>
+        <div id="vm-list">
+            <div class="vm-group">
+                <h5>VM</h5>
+                <input type="text" name="vm_name" placeholder="VM Name" class="form-control mb-2" required>
+                <input type="text" name="vm_hostname" placeholder="Hostname" class="form-control mb-2" required>
+                <input type="text" name="vm_ip" placeholder="IP" class="form-control mb-2" required>
+                <input type="text" name="vm_netmask" placeholder="Netmask" class="form-control mb-2" required>
+                <input type="text" name="vm_gateway" placeholder="Gateway" class="form-control mb-2" required>
+                <input type="text" name="vm_dns" placeholder="DNS" class="form-control mb-2" required>
+                <input type="number" name="cpu" placeholder="CPU" class="form-control mb-2" required>
+                <input type="number" name="ram" placeholder="RAM (MB)" class="form-control mb-2" required>
+                <input type="number" name="disk_size" placeholder="Disk Size (GB)" class="form-control mb-2" required>
+                <select name="disk_type" class="form-control mb-3" required>
+                    <option value="thin">Thin</option>
+                    <option value="thick">Thick</option>
+                </select>
+            </div>
+        </div>
+        <button type="button" onclick="addVM()" class="btn btn-secondary mb-3">Add Another VM</button>
+        <button type="submit" class="btn btn-primary">Create VMs</button>
+    </form>
+    {% if output %}
+    <pre class="mt-4">{{ output }}</pre>
+    {% endif %}
+    <script>
+        function addVM() {
+            const list = document.getElementById('vm-list');
+            const group = document.querySelector('.vm-group').cloneNode(true);
+            group.querySelectorAll('input, select').forEach(el => el.value = '');
+            list.appendChild(group);
+        }
+    </script>
+</body>
+</html>

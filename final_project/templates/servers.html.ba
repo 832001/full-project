@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>Servers Inventory</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Server Name</th>
+            <th>Hostname</th>
+            <th>Environment</th>
+            <th>Hypervisor Vendor</th>
+            <th>OS</th>
+            <th>Application</th>
+            <th>Location</th>
+            <th>IP</th>
+            <th>ILO</th>
+            <th>Cluster Name</th>
+            <th>Cluster IP</th>
+            <th>HB | VIP | NFS</th>
+            <th>Owner</th>
+            <th>Sector</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in servers %}
+        <tr>
+            <td>{{ s.server_name }}</td>
+            <td>{{ s.hostname }}</td>
+            <td>{{ s.env_type }}</td>
+            <td>{{ s.hypervisor_vendor }}</td>
+            <td>{{ s.operating_system }}</td>
+            <td>{{ s.application }}</td>
+            <td>{{ s.location }}</td>
+            <td>{{ s.ip }}</td>
+            <td>{{ s.ilo }}</td>
+            <td>{{ s.cluster_name }}</td>
+            <td>{{ s.cluster_ip }}</td>
+            <td>{{ s.hb_vip_nfs }}</td>
+            <td>{{ s.owner }}</td>
+            <td>{{ s.sector }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+

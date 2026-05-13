@@ -1,0 +1,94 @@
+<link rel="stylesheet" href="/static/vendor/bootstrap/bootstrap.min.css">
+<script src="/static/vendor/chartjs/dist/chart.umd.min.js"></script>
+<script src="/static/vendor/chartjs/chartjs-plugin-zoom.min.js"></script>
+
+<div class="row">
+  <div class="col-md-12">
+    <canvas id="cpuChart"></canvas>
+  </div>
+</div>
+
+<hr>
+
+<div class="row mt-4">
+  <div class="col-md-12">
+    <canvas id="memChart"></canvas>
+  </div>
+</div>
+
+
+
+<script>
+const serverId = {{ server.server_id }};
+
+let cpuChart, memChart;
+
+function createCharts(data) {
+  const labels = data.labels;
+
+  // CPU Chart
+  cpuChart = new Chart(document.getElementById("cpuChart"), {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "CPU Usage %",
+        data: data.cpu,
+        borderWidth: 2,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        zoom: {
+          zoom: {
+            wheel: { enabled: true },
+            pinch: { enabled: true },
+            mode: "x"
+          },
+          pan: {
+            enabled: true,
+            mode: "x"
+          }
+        }
+      }
+    }
+  });
+
+  // Memory Chart
+  memChart = new Chart(document.getElementById("memChart"), {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Memory Usage %",
+        data: data.memory,
+        borderWidth: 2,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        zoom: {
+          zoom: {
+            wheel: { enabled: true },
+            pinch: { enabled: true },
+            mode: "x"
+          },
+          pan: {
+            enabled: true,
+            mode: "x"
+          }
+        }
+      }
+    }
+  });
+}
+
+// Initial load
+fetch(`/api/server/${serverId}/resources`)
+  .then(r => r.json())
+  .then(createCharts);
+</script>

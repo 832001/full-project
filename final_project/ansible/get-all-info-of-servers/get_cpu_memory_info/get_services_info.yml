@@ -1,0 +1,73 @@
+---
+- name: Get all Windows processes (sorted) and save to JSON + CSV
+  hosts: windows
+  gather_facts: false
+
+  vars:
+    base_dir: /tmp/winrm_output
+
+  tasks:
+
+    - name: Create local output folder for each server
+      delegate_to: localhost
+      run_once: false
+      file:
+        path: "{{ base_dir }}/{{ inventory_hostname }}"
+        state: directory
+        mode: '0755'
+
+    # -------------------- GET CPU SORT --------------------
+
+    - name: Get all processes sorted by CPU
+      win_shell: |
+        Get-Process |
+        Sort-Object CPU -Descending |
+        Select-Object Name, Id, CPU, WS, PM, StartTime |
+        ConvertTo-Json -Depth 4
+      register: cpu_json_raw
+
+    - name: Save CPU JSON locally
+      delegate_to: localhost
+      copy:
+        content: "{{ cpu_json_raw.stdout }}"
+        dest: "{{ base_dir }}/{{ inventory_hostname }}/cpu.json"
+
+    - name: Convert CPU JSON to CSV on Windows
+      win_shell: |
+        $data = Get-Process | Sort-Object CPU -Descending |
+                Select-Object Name, Id, CPU, WS, PM, StartTime
+        $data | Export-Csv -NoTypeInformation -Path C:\Windows\Temp\cpu.csv
+
+    - name: Fetch CPU CSV to control node
+      fetch:
+        src: C:\Windows\Temp\cpu.csv
+        dest: "{{ base_dir }}/{{ inventory_hostname }}/cpu.csv"
+        flat: yes
+
+    # -------------------- GET MEMORY SORT --------------------
+
+    - name: Get all processes sorted by Memory
+      win_shell: |
+        Get-Process |
+        Sort-Object WS -Descending |
+        Select-Object Name, Id, CPU, WS, PM, StartTime |
+        ConvertTo-Json -Depth 4
+      register: mem_json_raw
+
+    - name: Save Memory JSON locally
+      delegate_to: localhost
+      copy:
+        content: "{{ mem_json_raw.stdout }}"
+        dest: "{{ base_dir }}/{{ inventory_hostname }}/memory.json"
+
+    - name: Convert Memory JSON to CSV on Windows
+      win_shell: |
+        $data = Get-Process | Sort-Object WS -Descending |
+                Select-Object Name, Id, CPU, WS, PM, StartTime
+        $data | Export-Csv -NoTypeInformation -Path C:\Windows\Temp\memory.csv
+
+    - name: Fetch Memory CSV to control node
+      fetch:
+        src: C:\Windows\Temp\memory.csv
+        dest: "{{ base_dir }}/{{ inventory_hostname }}/memory.csv"
+        flat: yes

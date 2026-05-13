@@ -1,0 +1,40 @@
+---
+- name: Add users from CSV to Windows servers
+  hosts: windows
+  gather_facts: no
+
+  collections:
+    - community.general
+    - ansible.windows
+
+  vars:
+    raw_users: "{{ lookup('file', users_file) | community.general.from_csv }}"
+
+  tasks:
+
+    - name: Convert 'groups' string to list for each user
+      set_fact:
+        users_data: "{{ users_data | default([]) + [ item | combine({'groups_list': item.groups.split('|') }) ] }}"
+      loop: "{{ raw_users }}"
+
+    - name: Create local users
+      ansible.windows.win_user:
+        name: "{{ item.username }}"
+        password: "{{ item.password }}"
+        description: "{{ item.description | default('Created by Ansible') }}"
+        fullname: "{{ item.fullname | default('') }}"
+        password_never_expires: true
+        state: present
+      loop: "{{ users_data }}"
+
+    - name: Add users to groups
+      ansible.windows.win_group_membership:
+        name: "{{ group }}"
+        members:
+          - "{{ item.0.username }}"
+        state: present
+      loop: "{{ users_data | subelements('groups_list') }}"
+      loop_control:
+        label: "{{ item.0.username }} -> {{ item.1 }}"
+      vars:
+        group: "{{ item.1 }}"

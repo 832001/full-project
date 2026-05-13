@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Server Details</title>
+
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+</head>
+
+<body class="container mt-4">
+
+
+<!-- ================= SERVER HEADER ================= -->
+<h4>{{ server.server_name }} ({{ server.ip }})</h4>
+
+<div class="alert alert-secondary small">
+  <b>Hostname:</b> {{ server.hostname }} |
+  <b>OS:</b> {{ server.operating_system }} |
+  <b>Hypervisor:</b> {{ server.hypervisor_vendor }} |
+  <b>Environment:</b> {{ server.env_type }} |
+  <b>Location:</b> {{ server.location }} |
+  <b>Application:</b> {{ server.application }} |
+  <b>Owner:</b> {{ server.owner }}
+</div>
+
+<!-- ================= RUN SELECTOR ================= -->
+<form method="get" class="row g-2 mb-3">
+  <input type="hidden" name="tab" value="{{ tab }}">
+
+  <div class="col-md-4">
+    <select name="run" class="form-select">
+      {% for r in runs %}
+        <option value="{{ r.run_id }}"
+          {% if r.run_id == run_from %}selected{% endif %}>
+          Run {{ r.run_id }} — {{ r.run_timestamp }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-2">
+    <button class="btn btn-success w-100">Apply</button>
+  </div>
+</form>
+
+<!-- ================= NAV TABS ================= -->
+{% set tabs = [
+  ('system', '🖥 System'),
+  ('disks', '💽 Disks'),
+  ('network', '🌐 Network'),
+  ('processes', '⚙ Processes'),
+  ('apps', '📦 Applications'),
+  ('resources', '📊 Resources'),
+  ('users', '👥 Users'),
+  ('last_login', '🕒 Last Login'),
+  ('services', '🛠 Services')
+] %}
+
+<ul class="nav nav-tabs mb-3">
+  {% for t, label in tabs %}
+    <li class="nav-item">
+      <a class="nav-link {% if tab == t %}active{% endif %}"
+         href="{{ url_for(
+           'server_details',
+           server_id=server.server_id,
+           run=run_from,
+           tab=t
+         ) }}">
+        {{ label }}
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+<!-- ================= TAB CONTENT ================= -->
+<div class="mt-3">
+  {% include 'tabs/' + tab + '.html' %}
+</div>
+
+</body>
+</html>

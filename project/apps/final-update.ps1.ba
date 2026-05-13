@@ -1,0 +1,105 @@
+$AutoReboot = $true
+$LogFolder = "C:\Logs"
+
+if (-not (Test-Path $LogFolder)) {
+    New-Item -Path $LogFolder -ItemType Directory -Force | Out-Null
+}
+
+$ErrorActionPreference = "Stop"
+$timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
+$hostname = $env:COMPUTERNAME
+$logFile = "$LogFolder\WSUSUpdate_${hostname}_$timestamp.log"
+
+function Write-Log {
+    param (
+        [string]$msg,
+        [string]$level = "INFO"
+    )
+    $time = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+    $line = "[$time][$level] $msg"
+    Add-Content -Path $logFile -Value $line
+
+    $color = switch ($level) {
+        "ERROR" { "Red" }
+        "WARN" { "Yellow" }
+        default { "Cyan" }
+    }
+    Write-Host $line -ForegroundColor $color
+}
+
+function Schedule-RandomReboot {
+    $taskName = "ScheduledRebootAfterUpdates"
+    $randomHour = Get-Random -Minimum 0 -Maximum 8
+    $randomMinute = Get-Random -Minimum 0 -Maximum 60
+    $randomTime = [datetime]::Today.AddDays(1).AddHours($randomHour).AddMinutes($randomMinute)
+
+    $action = New-ScheduledTaskAction -Execute "shutdown.exe" -Argument "/r /t 0"
+    $trigger = New-ScheduledTaskTrigger -Once -At $randomTime
+    $principal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -RunLevel Highest
+    Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Principal $principal -Force
+
+    Write-Log "Scheduled reboot at $($randomTime.ToString("yyyy-MM-dd HH:mm")) (randomized)." "WARN"
+}
+
+try {
+    Write-Log "Starting WSUS Update on $hostname"
+
+    $services = @("wuauserv", "bits")
+    foreach ($svc in $services) {
+        if ((Get-Service $svc).Status -ne "Running") {
+            Write-Log "Starting service: $svc" "WARN"
+            Start-Service $svc
+        }
+    }
+
+    $session = New-Object -ComObject Microsoft.Update.Session
+    $searcher = $session.CreateUpdateSearcher()
+    $results = $searcher.Search("IsInstalled=0 and Type='Software'")
+
+    if ($results.Updates.Count -eq 0) {
+        Write-Log "No updates found."
+        return
+    }
+
+    Write-Log "Found $($results.Updates.Count) update(s):"
+    $updatesToInstall = New-Object -ComObject Microsoft.Update.UpdateColl
+
+    foreach ($update in $results.Updates) {
+        Write-Log "Queued: $($update.Title)"
+        if (-not $update.EulaAccepted) {
+            $update.AcceptEula()
+        }
+        $updatesToInstall.Add($update) | Out-Null
+    }
+
+    Write-Log "Downloading updates..."
+    $downloader = $session.CreateUpdateDownloader()
+    $downloader.Updates = $updatesToInstall
+    $downloader.Download()
+
+    Write-Log "Installing updates..."
+    $installer = $session.CreateUpdateInstaller()
+    $installer.Updates = $updatesToInstall
+    $result = $installer.Install()
+
+    for ($i = 0; $i -lt $result.Updates.Count; $i++) {
+        $res = $result.GetUpdateResult($i)
+        if ($res.ResultCode -eq 2) {
+            Write-Log "Installed: $($res.Update.Title)"
+        } else {
+            Write-Log "Failed: $($res.Update.Title) [Error Code: $($res.ResultCode)]" "ERROR"
+        }
+    }
+
+    if ($result.RebootRequired) {
+        Write-Log "Reboot required." "WARN"
+        if ($AutoReboot) {
+            Schedule-RandomReboot
+        }
+    } else {
+        Write-Log "No reboot required."
+    }
+
+} catch {
+    Write-Log "Update process failed: $_" "ERROR"
+}

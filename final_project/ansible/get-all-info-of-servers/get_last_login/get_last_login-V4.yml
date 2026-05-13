@@ -1,0 +1,34 @@
+---
+- name: Collect last login info from all Windows servers
+  hosts: windows
+  gather_facts: no
+  vars:
+    output_csv: "./all_servers_last_login.csv"
+
+  tasks:
+
+    - name: Query last login times (human-readable)
+      win_shell: |
+        Get-WmiObject -Class Win32_NetworkLoginProfile |
+        ForEach-Object {
+            $last = if ($_.LastLogon) {
+                [System.Management.ManagementDateTimeConverter]::ToDateTime($_.LastLogon)
+            } else { $null }
+            "$env:COMPUTERNAME,$($_.Name),$last"
+        }
+      register: login_human
+      changed_when: false
+
+    - name: Append server output to CSV on control node
+      delegate_to: localhost
+      run_once: false
+      copy:
+        dest: "{{ output_csv }}"
+        content: |
+          {% if not lookup('file', output_csv, errors='ignore') %}
+          Server,User,LastLogon
+          {% endif %}
+          {% for line in login_human.stdout_lines %}
+          {{ inventory_hostname }},{{ line }}
+          {% endfor %}
+        force: no

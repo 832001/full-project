@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pending Script Requests</h2>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Username</th>
+      <th>IPs</th>
+      <th>Playbook</th>
+      <th>Requested At</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for req in requests %}
+    <tr>
+      <td>{{ req.id }}</td>
+      <td>{{ req.username }}</td>
+      <td>{{ req.ip_list }}</td>
+      <td>{{ req.playbook_name }}</td>
+      <td>{{ req.requested_at }}</td>
+      <td>
+        <form method="post" class="d-inline">
+          <input type="hidden" name="request_id" value="{{ req.id }}">
+          <button name="action" value="approved" class="btn btn-success btn-sm">Approve</button>
+          <button name="action" value="rejected" class="btn btn-danger btn-sm">Reject</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

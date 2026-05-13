@@ -1,0 +1,77 @@
+---
+- name: Get processes with service mapping (Task Manager style)
+  hosts: windows
+  gather_facts: no
+
+  vars:
+    base_dir: /tmp/winrm_output
+
+  tasks:
+
+    - name: Create folder per server
+      delegate_to: localhost
+      file:
+        path: "{{ base_dir }}/{{ inventory_hostname }}"
+        state: directory
+        mode: '0755'
+
+    - name: Get processes with real CPU%, Memory MB, and attached services
+      win_shell: |
+        $procs = Get-CimInstance Win32_PerfFormattedData_PerfProc_Process |
+                 Where-Object { $_.Name -notin @("_Total","Idle") }
+
+        $services = Get-CimInstance Win32_Service |
+                    Select-Object Name, DisplayName, ProcessId
+
+        $result = foreach ($p in $procs) {
+            $svc = $services | Where-Object { $_.ProcessId -eq $p.IDProcess }
+
+            [PSCustomObject]@{
+                ProcessName = $p.Name
+                PID         = $p.IDProcess
+                CPUPercent  = $p.PercentProcessorTime
+                Memory_MB   = [math]::Round($p.WorkingSet / 1MB, 2)
+                Private_MB  = [math]::Round($p.PrivateBytes / 1MB, 2)
+                Services    = ($svc.DisplayName -join ", ")
+            }
+        }
+
+        # Output JSON
+        $result | Sort-Object CPUPercent -Descending | ConvertTo-Json -Depth 5
+      register: json_raw
+
+    - name: Save JSON
+      delegate_to: localhost
+      copy:
+        content: "{{ json_raw.stdout }}"
+        dest: "{{ base_dir }}/{{ inventory_hostname }}/processes.json"
+
+    - name: Save CSV on Windows
+      win_shell: |
+        $procs = Get-CimInstance Win32_PerfFormattedData_PerfProc_Process |
+                 Where-Object { $_.Name -notin @("_Total","Idle") }
+
+        $services = Get-CimInstance Win32_Service |
+                    Select Name, DisplayName, ProcessId
+
+        $result = foreach ($p in $procs) {
+            $svc = $services | Where-Object { $_.ProcessId -eq $p.IDProcess }
+
+            [PSCustomObject]@{
+                ProcessName = $p.Name
+                PID         = $p.IDProcess
+                CPUPercent  = $p.PercentProcessorTime
+                Memory_MB   = [math]::Round($p.WorkingSet / 1MB, 2)
+                Private_MB  = [math]::Round($p.PrivateBytes / 1MB, 2)
+                Services    = ($svc.DisplayName -join ", ")
+            }
+        }
+
+        $result | Sort-Object CPUPercent -Descending |
+        Export-Csv -NoTypeInformation -Path "C:\Windows\Temp\processes.csv"
+
+    - name: Fetch CSV to control node
+      fetch:
+        src: C:\Windows\Temp\processes.csv
+        dest: "{{ base_dir }}/{{ inventory_hostname }}/processes.csv"
+        flat: yes

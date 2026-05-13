@@ -1,0 +1,18 @@
+---
+- name: Copy Zabbix Agent MSI to Windows Hosts
+  hosts: windows
+  gather_facts: no
+  vars:
+    local_installer: "/root/project/apps/zabbix_agent2-7.4.0-windows-amd64-openssl.msi"
+    remote_installer_path: "C:\\Temp\\zabbix_agent2-7.0.4-windows-amd64-openssl.msi"
+
+  tasks:
+    - name: Ensure C:\Temp exists
+      win_file:
+        path: C:\Temp
+        state: directory
+
+    - name: Copy Zabbix installer to remote host
+      win_copy:
+        src: "{{ local_installer }}"
+        dest: "{{ remote_installer_path }}"

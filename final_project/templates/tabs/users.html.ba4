@@ -1,0 +1,88 @@
+<script src="/static/vendor/chartjs/dist/chart.umd.min.js"></script>
+<input type="text" id="userSearch" class="form-control mb-2"
+       placeholder="Search user, role, computer, IP">
+
+<a class="btn btn-sm btn-outline-primary mb-2"
+   href="/server/{{ server.server_id }}/users/export?run={{ selected_run }}">
+  Export CSV
+</a>
+
+{% if escalated_users %}
+<div class="alert alert-danger">
+  🚨 <b>Privilege Escalation Detected</b>
+  <ul>
+    {% for u in escalated_users %}
+      <li>{{ u }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% if added_users %}
+<div class="alert alert-success">
+  🟢 Added Users: {{ added_users | join(", ") }}
+</div>
+{% endif %}
+
+{% if removed_users %}
+<div class="alert alert-warning">
+  🔴 Removed Users: {{ removed_users | join(", ") }}
+</div>
+{% endif %}
+
+<table id="usersTable" class="table table-sm table-bordered table-striped">
+  <thead class="table-light">
+    <tr>
+      <th>User</th>
+      <th>Role</th>
+      <th>Computer</th>
+      <th>IP</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.user_name }}</td>
+      <td>
+        {% if "admin" in (u.role_group or "").lower() %}
+          <span class="badge bg-danger">{{ u.role_group }}</span>
+        {% else %}
+          <span class="badge bg-info">{{ u.role_group }}</span>
+        {% endif %}
+      </td>
+      <td>{{ u.computer_name }}</td>
+      <td>{{ u.ip_address }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script>
+document.getElementById("userSearch").addEventListener("keyup", function () {
+  const v = this.value.toLowerCase();
+  document.querySelectorAll("#usersTable tbody tr").forEach(r => {
+    r.style.display = r.textContent.toLowerCase().includes(v) ? "" : "none";
+  });
+});
+</script>
+
+<h5 class="mt-4">User Delta Intelligence</h5>
+<canvas id="usersDeltaChart" height="120"></canvas>
+
+<script>
+new Chart(document.getElementById("usersDeltaChart"), {
+  type: "bar",
+  data: {
+    labels: ["Added", "Removed", "Escalated"],
+    datasets: [{
+      data: [
+        {{ added_users | length }},
+        {{ removed_users | length }},
+        {{ escalated_users | length }}
+      ],
+      backgroundColor: ["#198754", "#dc3545", "#fd7e14"]
+    }]
+  },
+  options: { plugins: { legend: { display: false } } }
+});
+</script>

@@ -1,0 +1,43 @@
+---
+- name: Install Windows Updates using scheduled task
+  hosts: windows
+  gather_facts: no
+
+  vars:
+    script_src: "/root/project/apps/final-update.ps1"
+    script_dest: "C:\\Temp\\final-update.ps1"
+
+
+  tasks:
+
+    - name: Set default for install_mode
+      set_fact:
+        install_mode: "{{ install_mode | default('Now') }}"
+
+    - name: Set default for reboot_mode
+      set_fact:
+        reboot_mode: "{{ reboot_mode | default('Random') }}"
+
+    - name: Validate install_mode
+      fail:
+        msg: "Invalid install_mode '{{ install_mode }}'. Valid options are: Now, Random."
+      when: install_mode not in ['Now', 'Random']
+
+    - name: Validate reboot_mode
+      fail:
+        msg: "Invalid reboot_mode '{{ reboot_mode }}'. Valid options are: Now, Random."
+      when: reboot_mode not in ['Now', 'Random']
+
+    - name: Copy PowerShell script to remote server
+      ansible.windows.win_copy:
+        src: "{{ script_src }}"
+        dest: "{{ script_dest }}"
+        force: yes
+
+    - name: Create scheduled task to run update script
+      ansible.windows.win_shell: |
+        $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-ExecutionPolicy Bypass -NoProfile -File "{{ script_dest }}" -InstallMode "{{ install_mode }}" -RebootMode "{{ reboot_mode }}"'
+        $principal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest
+        $trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(1))
+        $task = New-ScheduledTask -Action $action -Trigger $trigger -Principal $principal
+        Register-ScheduledTask -TaskName "InstallUpdatesFinal" -InputObject $task -Force

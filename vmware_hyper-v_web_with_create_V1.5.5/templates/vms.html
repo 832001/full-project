@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ══════════════════════════════════════════
+     PAGE HEADER + CONTROLS
+══════════════════════════════════════════ -->
+<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+    <h5 class="mb-0 fw-bold">
+        <i class="bi bi-cpu me-2 text-primary"></i>Virtual Machines
+    </h5>
+    </div>
+
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+        <!-- Run selector -->
+        <div class="d-flex align-items-center gap-1">
+            <span class="text-muted small fw-semibold text-nowrap">Run:</span>
+            <select id="runFilter" class="form-select form-select-sm" style="width:300px;"></select>
+        </div>
+
+        <!-- Server-side search -->
+        <div class="input-group input-group-sm" style="width:240px;">
+            <span class="input-group-text bg-white">
+                <i class="bi bi-search text-muted"></i>
+            </span>
+            <input type="text" id="vmSearch"
+                   class="form-control border-start-0"
+                   placeholder="Search VMs, IP, OS…">
+            <button class="btn btn-outline-secondary" type="button"
+                    id="vmSearchClear"
+                    onclick="document.getElementById('vmSearch').value='';
+                             document.getElementById('vmSearch').dispatchEvent(new Event('input'));"
+                    title="Clear search">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+
+        <!-- Export current page (DOM) -->
+        <button class="btn btn-outline-success btn-sm"
+                onclick="exportTableToCSV('vmsTable','vms_page_export.csv')"
+                title="Export current 100 rows to CSV">
+            <i class="bi bi-file-earmark-spreadsheet me-1"></i>Export Page
+        </button>
+
+        <!-- Export ALL VMs (server-side, no DOM limit) -->
+        <button class="btn btn-success btn-sm" id="export-all-btn"
+                onclick="exportAllVMs()"
+                title="Download all VMs as CSV directly from database">
+            <i class="bi bi-download me-1"></i>Export All VMs
+        </button>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGINATION BAR (top)
+══════════════════════════════════════════ -->
+<div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2"
+     id="vm-pager">
+    <span class="text-muted small" id="vm-pager-info">Loading…</span>
+    <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-outline-secondary btn-sm" id="vm-prev"
+                onclick="vmPagePrev()" disabled>
+            <i class="bi bi-chevron-left"></i> Prev
+        </button>
+        <span class="text-muted small" id="vm-page-label"></span>
+        <button class="btn btn-outline-secondary btn-sm" id="vm-next"
+                onclick="vmPageNext()" disabled>
+            Next <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TABLE
+══════════════════════════════════════════ -->
+<div class="table-container">
+    <table class="table table-bordered table-hover custom-table">
+        <thead>
+            <tr>
+                <th>VM Name</th>
+                <th>vCenter</th>
+                <th>CPU</th>
+                <th>RAM (MB)</th>
+                <th>OS</th>
+                <th>IP</th>
+                <th>Disks</th>
+                <th>Total Disk (GB)</th>
+            </tr>
+        </thead>
+        <tbody id="vmsTable">
+            <tr>
+                <td colspan="8" class="text-center text-muted py-4">
+                    <div class="spinner-border spinner-border-sm me-2"></div>Loading VMs…
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Bottom pagination -->
+<div class="d-flex align-items-center justify-content-between mt-2 flex-wrap gap-2">
+    <span class="text-muted small" id="vm-pager-info-bottom"></span>
+    <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-outline-secondary btn-sm" id="vm-prev-bottom"
+                onclick="vmPagePrev()" disabled>
+            <i class="bi bi-chevron-left"></i> Prev
+        </button>
+        <button class="btn btn-outline-secondary btn-sm" id="vm-next-bottom"
+                onclick="vmPageNext()" disabled>
+            Next <i class="bi bi-chevron-right"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Patch updateVMPager + exportAllVMs -->
+<script>
+// Export ALL VMs — calls Flask which streams a full CSV from DB
+// Respects current run_id, search term, and filters — no row limit
+function exportAllVMs() {
+    const btn = document.getElementById('export-all-btn');
+
+    // Build the same params the table is currently using
+    const urlParams = new URLSearchParams(window.location.search);
+    const run_id    = document.getElementById('runFilter')?.value
+                      || urlParams.get('run_id') || '';
+    const host      = urlParams.get('host')    || '';
+    const cluster   = urlParams.get('cluster') || '';
+    const vcenter   = urlParams.get('vcenter') || '';
+    const q         = document.getElementById('vmSearch')?.value.trim() || '';
+
+    const apiParams = new URLSearchParams();
+    if (run_id)  apiParams.set('run_id',  run_id);
+    if (host)    apiParams.set('host',    host);
+    if (cluster) apiParams.set('cluster', cluster);
+    if (vcenter) apiParams.set('vcenter', vcenter);
+    if (q)       apiParams.set('q',       q);
+
+    // Show loading state on button
+    const origHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Preparing…';
+
+    // Trigger download via hidden <a> — browser handles the file save
+    const url = '/api/vms/export?' + apiParams.toString();
+    const a   = document.createElement('a');
+    a.href    = url;
+    a.download = '';           // filename comes from Content-Disposition header
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    // Restore button after short delay (download starts in background)
+    setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = origHTML;
+    }, 2000);
+}
+</script>
+
+<!-- Patch updateVMPager to also update bottom bar + page label -->
+<script>
+// Override to sync both top and bottom pagers
+const _origUpdate = typeof updateVMPager === 'function' ? updateVMPager : null;
+document.addEventListener('DOMContentLoaded', () => {
+    // hook into main.js updateVMPager via MutationObserver on pager-info
+    const obs = new MutationObserver(() => {
+        const info  = document.getElementById('vm-pager-info')?.textContent || '';
+        const infob = document.getElementById('vm-pager-info-bottom');
+        if (infob) infob.textContent = info;
+
+        const nextDisabled = document.getElementById('vm-next')?.disabled;
+        const prevDisabled = document.getElementById('vm-prev')?.disabled;
+        const nb = document.getElementById('vm-next-bottom');
+        const pb = document.getElementById('vm-prev-bottom');
+        if (nb) nb.disabled = nextDisabled;
+        if (pb) pb.disabled = prevDisabled;
+
+        // page label
+        const lbl = document.getElementById('vm-page-label');
+        if (lbl && typeof _vmPage !== 'undefined' && typeof _vmPages !== 'undefined') {
+            lbl.textContent = `Page ${_vmPage} / ${_vmPages}`;
+        }
+    });
+    const target = document.getElementById('vm-pager-info');
+    if (target) obs.observe(target, { childList: true, subtree: true, characterData: true });
+});
+</script>
+
+{% endblock %}

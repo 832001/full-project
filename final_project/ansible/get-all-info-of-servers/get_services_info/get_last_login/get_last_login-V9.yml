@@ -1,0 +1,39 @@
+---
+- name: Collect last login info and save as JSON per server
+  hosts: windows
+  gather_facts: no
+  vars:
+    output_dir: "./last_login_json"
+
+  tasks:
+
+    - name: Ensure output directory exists on control node
+      delegate_to: localhost
+      file:
+        path: "{{ output_dir }}"
+        state: directory
+
+    - name: Get last login info from server
+      win_shell: |
+        $hostname = $env:COMPUTERNAME
+        $users = Get-WmiObject -Class Win32_NetworkLoginProfile | Sort-Object Name
+        $result = @()
+        foreach ($u in $users) {
+            $last = if ($u.LastLogon) {
+                [System.Management.ManagementDateTimeConverter]::ToDateTime($u.LastLogon)
+            } else { $null }
+            $result += @{
+                Server = $hostname
+                User = $u.Name
+                LastLogon = $last
+            }
+        }
+        $result | ConvertTo-Json -Compress
+      register: login_json
+      changed_when: false
+
+    - name: Save JSON output to control node
+      delegate_to: localhost
+      copy:
+        content: "{{ login_json.stdout }}"
+        dest: "{{ output_dir }}/last_login_{{ inventory_hostname }}.json"

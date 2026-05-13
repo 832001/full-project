@@ -1,0 +1,165 @@
+<link rel="stylesheet" href="/static/vendor/bootstrap/bootstrap.min.css">
+<script src="/static/vendor/chartjs/dist/chart.umd.min.js"></script>
+<script src="/static/vendor/chartjs/chartjs-plugin-zoom.min.js"></script>
+
+<div class="row">
+  <div class="col-md-12">
+    <h5 class="mb-2">CPU Usage</h5>
+    <canvas id="cpuChart"></canvas>
+  </div>
+</div>
+
+<hr>
+
+<div class="row mt-4">
+  <div class="col-md-12">
+    <h5 class="mb-2">Memory Usage</h5>
+    <canvas id="memChart"></canvas>
+  </div>
+</div>
+
+<hr>
+
+<div class="row mt-4">
+  <div class="col-md-12">
+    <h5>Top 10 Processes (Selected Snapshot)</h5>
+    <table class="table table-sm table-striped" id="processTable">
+      <thead class="table-dark">
+        <tr>
+          <th>Process</th>
+          <th>PID</th>
+          <th>CPU %</th>
+          <th>Memory MB</th>
+          <th>Memory %</th>
+          <th>Owner</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const serverId = {{ server.server_id }};
+let cpuChart, memChart;
+
+/* =========================
+   Render process table
+========================= */
+function renderProcessTable(rows) {
+  const tbody = document.querySelector("#processTable tbody");
+  tbody.innerHTML = "";
+
+  rows.forEach(p => {
+    tbody.innerHTML += `
+      <tr>
+        <td>${p.process}</td>
+        <td>${p.pid}</td>
+        <td>${p.cpu.toFixed(2)}</td>
+        <td>${p.memory_mb.toFixed(1)}</td>
+        <td>${p.memory_percent.toFixed(2)}</td>
+        <td>${p.owner}</td>
+      </tr>
+    `;
+  });
+}
+
+/* =========================
+   Load top processes
+========================= */
+function loadTopProcesses(snapshotTime) {
+  fetch(`/api/server/${serverId}/top-processes?time=${encodeURIComponent(snapshotTime)}`)
+    .then(r => r.json())
+    .then(renderProcessTable);
+}
+
+/* =========================
+   Create Charts
+========================= */
+function createCharts(data) {
+  const labels = data.labels;
+
+  // ================= CPU CHART =================
+  cpuChart = new Chart(document.getElementById("cpuChart"), {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "CPU Usage %",
+        data: data.cpu,
+        borderColor: "rgb(220, 53, 69)",          // RED
+        backgroundColor: "rgba(220, 53, 69, 0.1)",
+        pointRadius: 4,
+        borderWidth: 2,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      onClick: (evt, elements) => {
+        if (!elements.length) return;
+        const index = elements[0].index;
+        loadTopProcesses(labels[index]);
+      },
+      plugins: {
+        zoom: {
+          zoom: {
+            wheel: { enabled: true },
+            pinch: { enabled: true },
+            mode: "x"
+          },
+          pan: {
+            enabled: true,
+            mode: "x"
+          }
+        }
+      }
+    }
+  });
+
+  // ================= MEMORY CHART =================
+  memChart = new Chart(document.getElementById("memChart"), {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Memory Usage %",
+        data: data.memory,
+        borderColor: "rgb(13, 110, 253)",          // BLUE
+        backgroundColor: "rgba(13, 110, 253, 0.1)",
+        pointRadius: 4,
+        borderWidth: 2,
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      onClick: (evt, elements) => {
+        if (!elements.length) return;
+        const index = elements[0].index;
+        loadTopProcesses(labels[index]);
+      },
+      plugins: {
+        zoom: {
+          zoom: {
+            wheel: { enabled: true },
+            pinch: { enabled: true },
+            mode: "x"
+          },
+          pan: {
+            enabled: true,
+            mode: "x"
+          }
+        }
+      }
+    }
+  });
+}
+
+/* =========================
+   Initial load (NO refresh)
+========================= */
+fetch(`/api/server/${serverId}/resources`)
+  .then(r => r.json())
+  .then(createCharts);
+</script>

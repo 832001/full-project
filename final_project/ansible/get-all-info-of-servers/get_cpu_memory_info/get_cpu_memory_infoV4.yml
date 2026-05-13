@@ -1,0 +1,133 @@
+---
+- name: Collect detailed process, service, and task info
+  hosts: windows
+  gather_facts: no
+
+  vars:
+    output_dir: "/tmp/winrm_output/cpu_memory_info"
+    sort_by: "cpu"        # cpu or memory
+
+  tasks:
+
+    #####################################################################
+    # CREATE OUTPUT DIRECTORY
+    #####################################################################
+    - name: Create output folder for server
+      ansible.builtin.file:
+        path: "{{ output_dir }}/{{ inventory_hostname }}"
+        state: directory
+        mode: '0755'
+      delegate_to: 10.20.27.115
+
+
+    #####################################################################
+    # COLLECT FULL PROCESS INFO
+    #####################################################################
+    - name: Collect full process info
+      ansible.windows.win_powershell:
+        script: |
+          $procs = Get-WmiObject Win32_Process | ForEach-Object {
+            $owner = $_.GetOwner()
+            $procData = Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue
+
+            # Safe CPU & Memory conversion
+            $cpu = if ($procData -and $procData.CPU) { $procData.CPU } else { 0 }
+            $ws  = [math]::Round(($_.WorkingSetSize / 1MB), 2)
+            $pm  = [math]::Round(($_.PrivatePageCount / 1MB), 2)
+
+            [PSCustomObject]@{
+              Name         = $_.Name
+              PID          = $_.ProcessId
+              ParentPID    = $_.ParentProcessId
+              CommandLine  = $_.CommandLine
+              CPU          = $cpu
+              WorkingSetMB = $ws
+              PrivateMemMB = $pm
+              Owner        = "$($owner.Domain)\$($owner.User)"
+              StartTime    = $_.CreationDate
+            }
+          }
+
+          return ($procs | ConvertTo-Json -Depth 6)
+      register: process_raw
+
+
+    - name: Convert processes to list and sort
+      set_fact:
+        processes: "{{ process_raw.output[0] | from_json |
+                      sort(attribute=(sort_by == 'cpu') | ternary('CPU','WorkingSetMB'), reverse=true) }}"
+
+
+    #####################################################################
+    # SAVE PROCESS OUTPUT
+    #####################################################################
+    - name: Save process JSON
+      copy:
+        content: "{{ processes | to_nice_json }}"
+        dest: "{{ output_dir }}/{{ inventory_hostname }}/processes.json"
+      delegate_to: 10.20.27.115
+
+    - name: Save process CSV
+      copy:
+        content: |
+          Name,PID,ParentPID,CPU,WorkingSetMB,PrivateMemMB,Owner,StartTime,CommandLine
+          {% for p in processes %}
+          "{{ p.Name }}",{{ p.PID }},{{ p.ParentPID }},{{ p.CPU }},
+          {{ p.WorkingSetMB }},{{ p.PrivateMemMB }},
+          "{{ p.Owner }}","{{ p.StartTime }}","{{ p.CommandLine }}"
+          {% endfor %}
+        dest: "{{ output_dir }}/{{ inventory_hostname }}/processes.csv"
+      delegate_to: 10.20.27.115
+
+
+    #####################################################################
+    # SERVICE → PID mapping (including svchost groups)
+    #####################################################################
+    - name: Get Windows services with PID
+      ansible.windows.win_powershell:
+        script: |
+          $svc = Get-WmiObject Win32_Service | Select-Object Name, DisplayName, State, ProcessId
+          return ($svc | ConvertTo-Json -Depth 5)
+      register: services_raw
+
+    - name: Convert services JSON
+      set_fact:
+        services: "{{ services_raw.output[0] | from_json }}"
+
+    - name: Save service JSON
+      copy:
+        content: "{{ services | to_nice_json }}"
+        dest: "{{ output_dir }}/{{ inventory_hostname }}/services.json"
+      delegate_to: 10.20.27.115
+
+
+    #####################################################################
+    # TASK SCHEDULER TASKS
+    #####################################################################
+    - name: Get Task Scheduler tasks
+      ansible.windows.win_powershell:
+        script: |
+          $tasks = Get-ScheduledTask | ForEach-Object {
+            $info = $_ | Get-ScheduledTaskInfo
+            [PSCustomObject]@{
+              TaskName     = $_.TaskName
+              Path         = $_.TaskPath
+              RunAsUser    = $_.Principal.UserId
+              LastRunTime  = $info.LastRunTime
+              NextRunTime  = $info.NextRunTime
+              Status       = $info.State
+            }
+          }
+
+          return ($tasks | ConvertTo-Json -Depth 6)
+      register: tasks_raw
+
+    - name: Convert task JSON
+      set_fact:
+        tasks: "{{ tasks_raw.output[0] | from_json }}"
+
+    - name: Save task JSON
+      copy:
+        content: "{{ tasks | to_nice_json }}"
+        dest: "{{ output_dir }}/{{ inventory_hostname }}/tasks.json"
+      delegate_to: 10.20.27.115

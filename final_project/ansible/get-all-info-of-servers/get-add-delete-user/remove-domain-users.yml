@@ -1,0 +1,36 @@
+---
+- name: Remove many domain users from all local groups
+  hosts: windows
+  gather_facts: no
+  vars_files:
+    - vars/users_to_delete.yml
+
+  tasks:
+
+    - name: Get all local groups on the server
+      ansible.windows.win_shell: |
+        Get-LocalGroup | Select-Object -ExpandProperty Name
+      register: local_groups_raw
+
+    - set_fact:
+        local_groups: "{{ local_groups_raw.stdout_lines }}"
+
+    - name: Remove domain users from all groups
+      ansible.windows.win_shell: |
+        $user = "{{ item }}"
+        $groups = @()
+        $allGroups = @({{ local_groups | map('to_json') | join(',') }})
+
+        foreach ($g in $allGroups) {
+            if (Get-LocalGroupMember -Group $g -ErrorAction SilentlyContinue |
+                Where-Object { $_.Name -eq $user }) {
+                $groups += $g
+            }
+        }
+
+        foreach ($grp in $groups) {
+            Remove-LocalGroupMember -Group $grp -Member $user -ErrorAction SilentlyContinue
+        }
+      loop: "{{ domain_users_to_delete }}"
+      register: remove_result
+

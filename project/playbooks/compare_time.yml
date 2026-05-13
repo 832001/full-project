@@ -1,0 +1,56 @@
+---
+- name: Get time from the first Windows host and set as master_time
+  hosts: windows
+  gather_facts: no
+  serial: 1     # Run on one host at a time, first host only here
+  tasks:
+    - name: Get current time on first Windows host in UTC ISO8601
+      win_shell: |
+        (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+      register: first_host_time
+
+    - name: Set master_time fact on first host
+      set_fact:
+        master_time: "{{ first_host_time.stdout.strip() }}"
+
+    - name: Save master_time to group var so others can use it
+      add_host:
+        name: master_host
+        master_time: "{{ master_time }}"
+
+- name: Get Windows hosts time and compare with master host time
+  hosts: windows:!master_host   # All windows except the master_host itself
+  gather_facts: no
+  vars:
+    master_hostname: master_host
+  tasks:
+    - name: Get Windows host current time in UTC ISO8601
+      win_shell: |
+        (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+      register: client_time_result
+
+    - name: Set client_time fact without trailing whitespace
+      set_fact:
+        client_time: "{{ client_time_result.stdout.strip() }}"
+
+    - name: Calculate time difference in seconds
+      set_fact:
+        time_diff: >-
+          {{
+            ((client_time | to_datetime('%Y-%m-%dT%H:%M:%SZ')).timestamp())
+            -
+            (hostvars[master_hostname]['master_time'] | to_datetime('%Y-%m-%dT%H:%M:%SZ')).timestamp()
+          | round(2)
+          }}
+
+    - name: Show time difference
+      debug:
+        msg: "Time difference with master host {{ master_hostname }} (seconds): {{ time_diff }}"
+
+- name: Show master host time
+  hosts: master_host
+  gather_facts: no
+  tasks:
+    - name: Show master host time for reference
+      debug:
+        msg: "Master host time is {{ master_time }}"

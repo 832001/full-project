@@ -1,0 +1,73 @@
+/* General body styling */
+body {
+    background-color: #f1f3f5; /* lighter grey for a clean look */
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Heading */
+h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #212529;
+}
+
+/* Tabs */
+.nav-tabs .nav-link.active {
+    background-color: #0d6efd;
+    color: #fff !important;
+    font-weight: 500;
+}
+
+.nav-tabs .nav-link {
+    color: #495057;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #0d6efd;
+}
+
+/* Table */
+.table-responsive {
+    max-height: 500px; /* prevent huge tables from slowing down rendering */
+    overflow-y: auto;
+}
+
+.table th, .table td {
+    font-size: 0.85rem;
+    vertical-align: baseline;
+    white-space: nowrap;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #e9ecef; /* softer stripe for readability */
+}
+
+.table-hover tbody tr:hover {
+    background-color: #dee2e6;
+}
+
+/* Inputs & Selects */
+input.form-control, select.form-select {
+    border-radius: 0.25rem;
+    height: 38px;
+    padding: 0.375rem 0.75rem;
+}
+
+/* Container */
+.container {
+    max-width: 1400px;
+}
+
+/* Loader (optional if AJAX is slow) */
+#loader {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+}
+
+#loader.show {
+    display: block;
+}
+

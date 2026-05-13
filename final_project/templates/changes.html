@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Changes{% endblock %}
+{% block content %}
+
+<form class="mb-3">
+  <input class="form-control"
+         name="q"
+         placeholder="🔍 Search by server name or IP"
+         value="{{ q }}">
+</form>
+
+<div class="accordion" id="changesAccordion">
+
+{% for run_id, system_items in system_by_run.items() %}
+<div class="accordion-item">
+
+  <h2 class="accordion-header">
+    <button class="accordion-button {% if not loop.first %}collapsed{% endif %}"
+            data-bs-toggle="collapse"
+            data-bs-target="#run{{ run_id }}">
+      🔄 Run {{ run_id }}
+    </button>
+  </h2>
+
+  <div id="run{{ run_id }}"
+       class="accordion-collapse collapse {% if loop.first %}show{% endif %}">
+    <div class="accordion-body">
+
+      <!-- ================= SYSTEM CHANGES ================= -->
+      <h5 class="mb-2">🖥 System Changes</h5>
+
+      {% for s, name, ip in system_items %}
+      <div class="card mb-2 border-warning">
+        <div class="card-body">
+          <b>{{ name }}</b>
+          <span class="text-muted">({{ ip }})</span>
+
+          <div class="mt-2">
+            {% if s.cpu_action %}
+              ⚙ CPU
+              <span class="badge bg-warning">
+                {{ s.prev_cpu }} → {{ s.logical_processors }}
+              </span>
+            {% endif %}
+
+            {% if s.memory_action %}
+              💾 Memory
+              <span class="badge bg-info">
+                {{ s.prev_memory }} → {{ s.memory_gb }} GB
+              </span>
+            {% endif %}
+
+            <span class="badge bg-dark">Run {{ s.run_id }}</span>
+          </div>
+
+          <small class="text-muted">
+            {{ s.current_run_timestamp }}
+          </small>
+        </div>
+      </div>
+      {% else %}
+        <div class="text-muted">No system changes</div>
+      {% endfor %}
+
+      <!-- ================= DISK CHANGES ================= -->
+      <h5 class="mt-4 mb-2">💽 Disk Changes</h5>
+
+      {% for d, name, ip in disk_by_run.get(run_id, []) %}
+      <div class="card mb-2 border-success">
+        <div class="card-body">
+          <b>{{ name }}</b>
+          <span class="text-muted">({{ ip }})</span>
+
+          <div>
+            Disk <b>{{ d.device_id }}</b> — {{ d.volume_name }}
+          </div>
+
+          <div class="mt-2">
+            <span class="badge bg-success">{{ d.disk_event }}</span>
+
+            {% if d.size_change_gb %}
+              <span class="badge bg-dark">
+                Δ {{ d.size_change_gb }} GB
+              </span>
+            {% endif %}
+
+            <span class="badge bg-secondary">
+              {{ d.size_action }}
+            </span>
+
+            <span class="badge bg-dark">
+              Run {{ d.run_id }}
+            </span>
+          </div>
+
+          <small class="text-muted">
+            {{ d.run_timestamp }}
+          </small>
+        </div>
+      </div>
+      {% else %}
+        <div class="text-muted">No disk changes</div>
+      {% endfor %}
+
+    </div>
+  </div>
+
+</div>
+{% endfor %}
+
+</div>
+{% endblock %}
+

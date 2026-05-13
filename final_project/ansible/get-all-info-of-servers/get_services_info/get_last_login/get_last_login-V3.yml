@@ -1,0 +1,66 @@
+---
+- name: Collect last login info from all Windows servers
+  hosts: windows
+  gather_facts: no
+  vars:
+    output_csv: "./all_servers_last_login.csv"
+
+  tasks:
+
+    - name: Query last login times (human-readable)
+      win_shell: |
+        Get-WmiObject -Class Win32_NetworkLoginProfile |
+        ForEach-Object {
+            $name = $_.Name
+            if ($_.LastLogon) {
+                # Convert WMI datetime to human-readable
+                $last = [System.Management.ManagementDateTimeConverter]::ToDateTime($_.LastLogon)
+            } else {
+                $last = $null
+            }
+            [PSCustomObject]@{
+                Name = $name
+                LastLogon = $last
+            }
+        } | ConvertTo-Json -Compress
+      register: login_human
+
+    - name: Write server JSON locally
+      copy:
+        content: "{{ login_human.stdout }}"
+        dest: "./last_login_{{ inventory_hostname }}.json"
+      delegate_to: localhost
+
+    - name: Convert JSON to CSV format on control node
+      delegate_to: localhost
+      run_once: true
+      vars:
+        all_data: []
+      block:
+
+        - name: Read each server JSON
+          find:
+            paths: "./"
+            patterns: "last_login_*.json"
+          register: json_files
+
+        - name: Build consolidated data
+          set_fact:
+            all_data: >-
+              {{
+                all_data +
+                (
+                  lookup('file', item.path) | from_json |
+                  map('combine', {'Server': (item.path | regex_replace('.*last_login_(.*).json','\\1')) }) | list
+                )
+              }}
+          loop: "{{ json_files.files }}"
+
+        - name: Write all servers last login to CSV
+          copy:
+            content: |
+              Server,User,LastLogon
+              {% for u in all_data %}
+              {{ u.Server }},{{ u.Name }},{{ u.LastLogon }}
+              {% endfor %}
+            dest: "{{ output_csv }}"

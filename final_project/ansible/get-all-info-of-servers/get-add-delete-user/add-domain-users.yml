@@ -1,0 +1,18 @@
+---
+- name: Add many domain users to local groups on Windows servers
+  hosts: windows
+  gather_facts: no
+  vars_files:
+    - vars/domain_users.yml
+
+  tasks:
+
+    - name: Add domain users to selected local groups
+      win_group_membership:
+        name: "{{ item.1 }}"
+        members:
+          - "{{ item.0.user }}"
+        state: present
+      with_subelements:
+        - "{{ domain_users_to_add }}"
+        - groups

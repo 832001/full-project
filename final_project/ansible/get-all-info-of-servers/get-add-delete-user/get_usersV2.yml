@@ -1,0 +1,124 @@
+---
+- name: Export all Windows local groups & user membership (fail-safe)
+  hosts: windows:windows_workgroup
+  gather_facts: no
+
+  tasks:
+
+    ############################################################
+    # TASK 1: Primary method (Get-LocalGroupMember)
+    ############################################################
+    - name: Collect users using Get-LocalGroupMember
+      win_shell: |
+        $ErrorActionPreference = "Stop"
+
+        $ComputerName = $env:COMPUTERNAME
+        $IPAddress = (Get-NetIPAddress -AddressFamily IPv4 |
+                      Where-Object { $_.IPAddress -notlike '127.*' -and $_.PrefixOrigin -ne 'WellKnown' } |
+                      Select-Object -First 1 -ExpandProperty IPAddress)
+
+        $Output = @()
+        $Groups = Get-LocalGroup | Select-Object -ExpandProperty Name
+
+        foreach ($grp in $Groups) {
+            $Members = Get-LocalGroupMember -Group $grp | Select-Object -ExpandProperty Name
+            foreach ($member in $Members) {
+                $Output += [PSCustomObject]@{
+                    ComputerName   = $ComputerName
+                    IPAddress      = $IPAddress
+                    Users          = $member
+                    RolesGroup     = $grp
+                    PSComputerName = $IPAddress
+                }
+            }
+        }
+
+        $Output | ConvertTo-Csv -NoTypeInformation
+      register: primary_csv
+      ignore_errors: yes
+
+    - name: Mark primary method success/failure
+      set_fact:
+        primary_failed: "{{ primary_csv is failed }}"
+
+    - name: Save primary CSV output
+      set_fact:
+        csv_data: "{{ primary_csv.stdout_lines }}"
+      when: not primary_failed
+
+    ############################################################
+    # TASK 2: FAIL-SAFE (net localgroup only)
+    ############################################################
+    - name: Collect users using net localgroup (fail-safe)
+      win_shell: |
+        $ComputerName = $env:COMPUTERNAME
+        $IPAddress = (Get-NetIPAddress -AddressFamily IPv4 |
+                      Where-Object { $_.IPAddress -notlike '127.*' -and $_.PrefixOrigin -ne 'WellKnown' } |
+                      Select-Object -First 1 -ExpandProperty IPAddress)
+
+        $Output = @()
+
+        $Groups = net localgroup 2>$null |
+                  Where-Object { $_ -and $_ -notmatch "^-{5,}" }
+
+        foreach ($grp in $Groups) {
+            $Members = @()
+            $lines = net localgroup "$grp" 2>$null
+            $start = $false
+
+            foreach ($line in $lines) {
+                if ($line -match "^-{5,}") { $start = -not $start; continue }
+                if ($start -and $line.Trim()) { $Members += $line.Trim() }
+            }
+
+            foreach ($member in $Members) {
+                $Output += [PSCustomObject]@{
+                    ComputerName   = $ComputerName
+                    IPAddress      = $IPAddress
+                    Users          = $member
+                    RolesGroup     = $grp
+                    PSComputerName = $IPAddress
+                }
+            }
+        }
+
+        $Output | ConvertTo-Csv -NoTypeInformation
+      register: fallback_csv
+      when: primary_failed
+
+    - name: Save fallback CSV output
+      set_fact:
+        csv_data: "{{ fallback_csv.stdout_lines }}"
+      when: primary_failed
+
+# -----------------------------------------------------
+# COMBINE ON LOGSERVER
+# -----------------------------------------------------
+
+- name: Combine and write final CSV on logserver
+  hosts: logserver
+  gather_facts: no
+
+  tasks:
+
+    - name: Combine CSV data from all Windows hosts
+      set_fact:
+        all_user_data: >-
+          {{
+            groups['windows_workgroup']
+            | map('extract', hostvars, 'csv_data')
+            | select('defined')
+            | list
+            | flatten
+          }}
+
+    - name: Ensure output directory exists
+      file:
+        path: /tmp/winrm_output/users_info
+        state: directory
+
+    - name: Write combined CSV file
+      copy:
+        dest: /tmp/winrm_output/users_info/user_roles.csv
+        content: "{{ all_user_data | join('\n') }}"
+

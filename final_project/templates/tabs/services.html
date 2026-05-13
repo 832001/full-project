@@ -1,0 +1,32 @@
+<h5>Windows Services</h5>
+
+<input class="form-control mb-2"
+       placeholder="Search service..."
+       onkeyup="filterTable(this.value, 'servicesTable')">
+
+<table class="table table-sm table-bordered" id="servicesTable">
+  <thead class="table-dark">
+    <tr>
+      <th>Service Name</th>
+      <th>Display Name</th>
+      <th>Status</th>
+      <th>Start Type</th>
+      <th>Type</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in services %}
+    <tr>
+      <td>{{ s.service_name }}</td>
+      <td>{{ s.display_name }}</td>
+      <td>
+        <span class="badge {% if s.status == 'Running' %}bg-success{% else %}bg-secondary{% endif %}">
+          {{ s.status }}
+        </span>
+      </td>
+      <td>{{ s.start_type }}</td>
+      <td>{{ s.service_type }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

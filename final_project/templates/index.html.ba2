@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+
+</head>
+<body class="container mt-4">
+{% extends "base.html" %}
+{% block title %}Server Details{% endblock %}
+
+{% block content %}
+
+<h3>Infra Inventory</h3>
+
+<form class="mb-3">
+  <input class="form-control" name="q" placeholder="Search by IP or VM name" value="{{ q }}">
+</form>
+
+<table class="table table-hover">
+<tr><th>Name</th><th>IP</th><th>OS</th><th></th></tr>
+{% for s in servers %}
+<tr>
+<td>{{ s.server_name }}</td>
+<td>{{ s.ip }}</td>
+<td>{{ s.operating_system }}</td>
+<td><a class="btn btn-sm btn-primary" href="/server/{{ s.server_id }}">View</a></td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>

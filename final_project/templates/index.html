@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Infra Inventory{% endblock %}
+
+{% block content %}
+
+<h3>Infra Inventory</h3>
+
+<form class="mb-3">
+  <input class="form-control"
+         name="q"
+         placeholder="Search by IP or VM name"
+         value="{{ q }}">
+</form>
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>HostName</th>
+      <th>Hypervisor Vendor</th>
+      <th>Env type</th>
+      <th>IP</th>
+      <th>OS</th>
+      <th>Application</th>
+      <th>Owner</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in servers %}
+    <tr>
+      <td>{{ s.server_name }}</td>
+      <td>{{ s.hostname }}</td>
+      <td>{{ s.hypervisor_vendor }}</td>
+      <td>{{ s.env_type }}</td>
+      <td>{{ s.ip }}</td>
+      <td>{{ s.operating_system }}</td>
+      <td>{{ s.application }}</td>
+      <td>{{ s.owner }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary"
+           href="{{ url_for('server_details', server_id=s.server_id) }}">
+          View
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

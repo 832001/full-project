@@ -1,0 +1,26 @@
+---
+- name: Collect all Windows services into CSV (no quotes)
+  hosts: windows:windows_workgroup
+  gather_facts: no
+
+  tasks:
+
+    - name: Get services and build clean CSV
+      win_shell: |
+        $hostname = $env:COMPUTERNAME
+
+        # CSV header
+        Write-Output "Hostname,Name,DisplayName,Status,StartType,ServiceType"
+
+        Get-Service | ForEach-Object {
+          $display = $_.DisplayName -replace ',', ' '   # remove commas safely
+          "$hostname,$($_.Name),$display,$($_.Status),$($_.StartType),$($_.ServiceType)"
+        }
+      register: service_output
+
+    - name: Save CSV file named by hostname
+      copy:
+        content: "{{ service_output.stdout }}"
+        dest: "/tmp/winrm_output/service_info/{{ service_output.stdout_lines[1].split(',')[0] }}.csv"
+      delegate_to: 10.20.27.115
+

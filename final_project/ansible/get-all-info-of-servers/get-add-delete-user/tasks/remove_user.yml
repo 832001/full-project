@@ -1,0 +1,21 @@
+---
+- name: Find groups that contain the user {{ current_user }}
+  win_shell: |
+    $groups = @()
+    foreach ($g in {{ local_groups.stdout_lines | to_json }}) {
+        if (Get-LocalGroupMember -Group $g -ErrorAction SilentlyContinue |
+            Where-Object {$_.Name -eq "{{ current_user }}"}) {
+            $groups += $g
+        }
+    }
+    $groups
+  register: user_groups
+
+- name: Remove user {{ current_user }} from found groups
+  win_group_membership:
+    name: "{{ item }}"
+    members:
+      - "{{ current_user }}"
+    state: absent
+  loop: "{{ user_groups.stdout_lines }}"
+  when: user_groups.stdout_lines | length > 0

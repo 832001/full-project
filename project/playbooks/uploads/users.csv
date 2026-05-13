@@ -1,0 +1,4 @@
+username,password,fullname,description,groups
+mohamed1,P@ssw0rd1234567,mohamed1,First user1,Administrators
+tharwat1,P@ssw0rd1234568,tharwat1,Second user1,Remote Desktop Users|Users
+gendy1,P@ssw0rd1234569,gendy1,Third user1,Users

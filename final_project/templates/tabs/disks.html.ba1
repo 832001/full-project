@@ -1,0 +1,26 @@
+<table class="table table-striped">
+  <tr>
+    <th>Device</th>
+    <th>Filesystem</th>
+    <th>Volume</th>
+    <th>Total (GB)</th>
+    <th>Free (GB)</th>
+    <th>Used (GB)</th>
+  </tr>
+
+  {% for d in disks %}
+  <tr>
+    <td>{{ d.device_id }}</td>
+    <td>{{ d.filesystem }}</td>
+    <td>{{ d.volume_name }}</td>
+    <td>{{ d.size_gb }}</td>
+    <td>{{ d.free_gb }}</td>
+    <td>{{ d.size_gb - d.free_gb }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% if not disks %}
+<div class="alert alert-warning">No disk data</div>
+{% endif %}
+

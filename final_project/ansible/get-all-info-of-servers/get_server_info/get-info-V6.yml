@@ -1,0 +1,125 @@
+---
+- name: Collect system, disk, network, and application info from Windows hosts
+  hosts: windows:windows_workgroup
+  gather_facts: no
+
+  vars:
+    local_tmp_dir: /tmp/winrm_output/system_info
+
+  tasks:
+
+    - name: Ensure output directory exists on control node
+      file:
+        path: "{{ local_tmp_dir }}"
+        state: directory
+        mode: '0755'
+      delegate_to: 10.20.27.115
+      run_once: yes
+
+    - name: Collect system, disk, network, and app info
+      win_shell: |
+        # ---------------- OS, CPU, Memory ----------------
+        $os = Get-CimInstance Win32_OperatingSystem
+        $cpu = Get-CimInstance Win32_Processor
+        $logicalProcessors = ($cpu | Measure-Object NumberOfLogicalProcessors -Sum).Sum
+        $TotalMemoryGB = (Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum).Sum / 1GB
+
+        # ---------------- DISKS ----------------
+        $allDisks = Get-CimInstance Win32_LogicalDisk |
+                    Where-Object { $_.DriveType -eq 3 } |
+                    Select-Object DeviceID,
+                                  @{Name="SizeGB";Expression={[math]::Round($_.Size / 1GB,2)}},
+                                  @{Name="FreeGB";Expression={[math]::Round($_.FreeSpace / 1GB,2)}},
+                                  FileSystem,
+                                  VolumeName
+
+        # ---------------- NETWORK ----------------
+        $netAdapters = Get-NetAdapter | ForEach-Object {
+            $alias = $_.Name
+            $ipv4 = (Get-NetIPAddress -InterfaceAlias $alias -AddressFamily IPv4 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty IPAddress -ErrorAction SilentlyContinue)
+            $ipv6 = (Get-NetIPAddress -InterfaceAlias $alias -AddressFamily IPv6 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty IPAddress -ErrorAction SilentlyContinue)
+            $dns  = (Get-DnsClientServerAddress -InterfaceAlias $alias -ErrorAction SilentlyContinue | Select-Object -ExpandProperty ServerAddresses -ErrorAction SilentlyContinue)
+            $gw   = (Get-NetRoute -InterfaceAlias $alias -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty NextHop -ErrorAction SilentlyContinue)
+
+            [PSCustomObject]@{
+                InterfaceAlias = $_.Name
+                Description    = $_.InterfaceDescription
+                MACAddress     = $_.MacAddress
+                Status         = $_.Status
+                LinkSpeed      = $_.LinkSpeed
+                MTU            = $_.MtuSize
+                DHCPEnabled    = ($_.Dhcp -eq "Enabled")
+                IPv4           = $ipv4
+                IPv6           = $ipv6
+                DNS            = $dns
+                Gateway        = $gw
+            }
+        }
+
+        # ---------------- MAIN IP ----------------
+        $mainIP = Get-NetIPAddress -AddressFamily IPv4 |
+                  Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' -and $_.PrefixOrigin -ne 'WellKnown' } |
+                  Sort-Object -Property PrefixLength -Descending |
+                  Select-Object -First 1 -ExpandProperty IPAddress
+        if (-not $mainIP) {
+            $mainIP = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '127.*' } | Select-Object -First 1 -ExpandProperty IPAddress)
+        }
+
+        # ---------------- SYSTEM ----------------
+        $sysInfo = [PSCustomObject]@{
+            ComputerName      = $env:COMPUTERNAME
+            IPAddress         = $mainIP
+            OS                = $os.Caption
+            UptimeDays        = ((Get-Date) - $os.LastBootUpTime).Days
+            MemoryGB          = [math]::Round($TotalMemoryGB,2)
+            LogicalProcessors = $logicalProcessors
+        }
+
+        # ---------------- APPS ----------------
+        $apps = Get-ItemProperty HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*,
+                                 HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* |
+                Where-Object { $_.DisplayName } |
+                Select-Object @{Name="ComputerName";Expression={$env:COMPUTERNAME}},
+                              @{Name="IPAddress";Expression={$mainIP}},
+                              DisplayName,
+                              DisplayVersion,
+                              Publisher,
+                              @{Name="InstallDate";Expression={if ($_.InstallDate) { [datetime]::ParseExact($_.InstallDate,'yyyyMMdd',$null).ToString('yyyy-MM-dd') } else {$null}}}
+
+        # ---------------- FINAL JSON ----------------
+        $result = @{
+            System  = $sysInfo
+            Disks   = $allDisks
+            Network = $netAdapters
+            Apps    = $apps
+        }
+
+        $result | ConvertTo-Json -Depth 10
+      register: collected_data
+
+    - name: Save JSON result locally on control node
+      copy:
+        content: "{{ collected_data.stdout }}"
+        dest: "{{ local_tmp_dir }}/{{ inventory_hostname }}.json"
+      delegate_to: 10.20.27.115
+
+# -------------------------
+# Convert JSON to CSV on log server
+# -------------------------
+- name: Convert all JSON output to CSV on log server
+  hosts: logserver
+  gather_facts: no
+  vars:
+    remote_log_dir: /tmp/winrm_output/system_info
+
+  tasks:
+    - name: Ensure log directory exists
+      file:
+        path: "{{ remote_log_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Run Python script to convert JSON to CSV
+      command: python3 /root/scripts/json_to_csv_final.py {{ remote_log_dir }}
+      args:
+        chdir: /root/scripts

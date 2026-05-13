@@ -1,0 +1,772 @@
+15:56:25.036485 IP 10.16.95.11.7616 > App-LB.commplex-main: Flags [S], seq 2025917979, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:25.036557 IP App-LB.commplex-main > 10.16.95.11.7616: Flags [S.], seq 3891157103, ack 2025917980, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:25.045471 IP 10.16.95.11.7616 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:25.140492 IP 10.16.95.11.7617 > App-LB.commplex-main: Flags [S], seq 4016918404, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:25.140557 IP App-LB.commplex-main > 10.16.95.11.7617: Flags [S.], seq 4189568924, ack 4016918405, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:25.140824 IP 10.16.95.11.7616 > App-LB.commplex-main: Flags [P.], seq 1:657, ack 1, win 1028, length 656
+15:56:25.140867 IP App-LB.commplex-main > 10.16.95.11.7616: Flags [.], ack 657, win 497, length 0
+15:56:25.151109 IP App-LB.commplex-main > 10.16.95.11.7616: Flags [P.], seq 1:190, ack 657, win 497, length 189
+15:56:25.151165 IP App-LB.commplex-main > 10.16.95.11.7616: Flags [P.], seq 190:2710, ack 657, win 497, length 2520
+15:56:25.151175 IP App-LB.commplex-main > 10.16.95.11.7616: Flags [.], seq 2710:3970, ack 657, win 497, length 1260
+15:56:25.154071 IP 10.16.95.11.7617 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:25.161535 IP App-LB.commplex-main > 10.16.95.11.7616: Flags [FP.], seq 3970:5087, ack 657, win 497, length 1117
+15:56:25.161754 IP 10.16.95.11.7616 > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:56:25.163235 IP 10.16.95.11.7616 > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:56:25.172726 IP 10.16.95.11.7616 > App-LB.commplex-main: Flags [.], ack 5088, win 1024, length 0
+15:56:25.175205 IP 10.16.95.11.7616 > App-LB.commplex-main: Flags [F.], seq 657, ack 5088, win 1024, length 0
+15:56:25.175242 IP App-LB.commplex-main > 10.16.95.11.7616: Flags [.], ack 658, win 497, length 0
+15:56:25.207709 IP 10.16.95.11.7619 > App-LB.commplex-main: Flags [S], seq 3271955266, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:25.207801 IP App-LB.commplex-main > 10.16.95.11.7619: Flags [S.], seq 653177056, ack 3271955267, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:25.209356 IP 10.16.95.11.7617 > App-LB.commplex-main: Flags [P.], seq 1:630, ack 1, win 1028, length 629
+15:56:25.209397 IP App-LB.commplex-main > 10.16.95.11.7617: Flags [.], ack 630, win 497, length 0
+15:56:25.214092 IP App-LB.commplex-main > 10.16.95.11.7617: Flags [P.], seq 1:279, ack 630, win 497, length 278
+15:56:25.224449 IP App-LB.commplex-main > 10.16.95.11.7617: Flags [F.], seq 279, ack 630, win 497, length 0
+15:56:25.254994 IP App-LB.commplex-main > 10.16.95.11.7617: Flags [F.], seq 279, ack 630, win 497, length 0
+15:56:25.257040 IP 10.16.95.11.7619 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:25.257472 IP 10.16.95.11.7617 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:56:25.257985 IP 10.16.95.11.7617 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:56:25.258212 IP 10.16.95.11.7617 > App-LB.commplex-main: Flags [F.], seq 630, ack 280, win 1027, length 0
+15:56:25.258232 IP App-LB.commplex-main > 10.16.95.11.7617: Flags [.], ack 631, win 497, length 0
+15:56:25.259135 IP 10.16.95.11.7619 > App-LB.commplex-main: Flags [P.], seq 1:613, ack 1, win 1028, length 612
+15:56:25.259154 IP App-LB.commplex-main > 10.16.95.11.7619: Flags [.], ack 613, win 498, length 0
+15:56:25.261001 IP App-LB.commplex-main > 10.16.95.11.7619: Flags [P.], seq 1:278, ack 613, win 498, length 277
+15:56:25.265065 IP 10.16.95.11.7617 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:56:25.271351 IP App-LB.commplex-main > 10.16.95.11.7619: Flags [F.], seq 278, ack 613, win 498, length 0
+15:56:25.279505 IP 10.16.95.11.7619 > App-LB.commplex-main: Flags [.], ack 278, win 1027, length 0
+15:56:25.279953 IP 10.16.95.11.7619 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:56:25.280718 IP 10.16.95.11.7619 > App-LB.commplex-main: Flags [F.], seq 613, ack 279, win 1027, length 0
+15:56:25.280750 IP App-LB.commplex-main > 10.16.95.11.7619: Flags [.], ack 614, win 498, length 0
+15:56:25.289103 IP 10.16.95.11.7620 > App-LB.commplex-main: Flags [S], seq 3235075812, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:25.289179 IP App-LB.commplex-main > 10.16.95.11.7620: Flags [S.], seq 563164817, ack 3235075813, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:25.301307 IP 10.16.95.11.7620 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:25.306389 IP 10.16.95.11.7620 > App-LB.commplex-main: Flags [P.], seq 1:505, ack 1, win 1028, length 504
+15:56:25.306450 IP App-LB.commplex-main > 10.16.95.11.7620: Flags [.], ack 505, win 501, length 0
+15:56:25.311623 IP App-LB.commplex-main > 10.16.95.11.7620: Flags [P.], seq 1:168, ack 505, win 501, length 167
+15:56:25.322047 IP App-LB.commplex-main > 10.16.95.11.7620: Flags [FP.], seq 168:1263, ack 505, win 501, length 1095
+15:56:25.333205 IP 10.16.95.11.7620 > App-LB.commplex-main: Flags [.], ack 1263, win 1028, length 0
+15:56:25.336610 IP 10.16.95.11.7620 > App-LB.commplex-main: Flags [.], ack 1264, win 1028, length 0
+15:56:25.337232 IP 10.16.95.11.7620 > App-LB.commplex-main: Flags [F.], seq 505, ack 1264, win 1028, length 0
+15:56:25.337269 IP App-LB.commplex-main > 10.16.95.11.7620: Flags [.], ack 506, win 501, length 0
+15:56:26.707397 IP 10.16.95.11.7621 > App-LB.commplex-main: Flags [S], seq 1652842517, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:26.707450 IP App-LB.commplex-main > 10.16.95.11.7621: Flags [S.], seq 3527107121, ack 1652842518, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:26.716842 IP 10.16.95.11.7621 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:26.824081 IP 10.16.95.11.7622 > App-LB.commplex-main: Flags [S], seq 3834957373, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:26.824146 IP App-LB.commplex-main > 10.16.95.11.7622: Flags [S.], seq 1464376260, ack 3834957374, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:26.827222 IP 10.16.95.11.7621 > App-LB.commplex-main: Flags [P.], seq 1:654, ack 1, win 1028, length 653
+15:56:26.827274 IP App-LB.commplex-main > 10.16.95.11.7621: Flags [.], ack 654, win 497, length 0
+15:56:26.829100 IP App-LB.commplex-main > 10.16.95.11.7621: Flags [P.], seq 1:190, ack 654, win 497, length 189
+15:56:26.829128 IP App-LB.commplex-main > 10.16.95.11.7621: Flags [P.], seq 190:2710, ack 654, win 497, length 2520
+15:56:26.829148 IP App-LB.commplex-main > 10.16.95.11.7621: Flags [.], seq 2710:3970, ack 654, win 497, length 1260
+15:56:26.832840 IP 10.16.95.11.7622 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:26.839452 IP App-LB.commplex-main > 10.16.95.11.7621: Flags [FP.], seq 3970:5087, ack 654, win 497, length 1117
+15:56:26.853060 IP 10.16.95.11.7621 > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:56:26.853118 IP 10.16.95.11.7621 > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:56:26.853929 IP 10.16.95.11.7621 > App-LB.commplex-main: Flags [.], ack 5088, win 1024, length 0
+15:56:26.854616 IP 10.16.95.11.7621 > App-LB.commplex-main: Flags [F.], seq 654, ack 5088, win 1024, length 0
+15:56:26.854642 IP App-LB.commplex-main > 10.16.95.11.7621: Flags [.], ack 655, win 497, length 0
+15:56:26.903067 IP 10.16.95.11.indi > App-LB.commplex-main: Flags [S], seq 484846396, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:26.903129 IP App-LB.commplex-main > 10.16.95.11.indi: Flags [S.], seq 3580822418, ack 484846397, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:26.903472 IP 10.16.95.11.7622 > App-LB.commplex-main: Flags [P.], seq 1:630, ack 1, win 1028, length 629
+15:56:26.903506 IP App-LB.commplex-main > 10.16.95.11.7622: Flags [.], ack 630, win 497, length 0
+15:56:26.905722 IP App-LB.commplex-main > 10.16.95.11.7622: Flags [P.], seq 1:279, ack 630, win 497, length 278
+15:56:26.911667 IP 10.16.95.11.indi > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:26.916080 IP App-LB.commplex-main > 10.16.95.11.7622: Flags [F.], seq 279, ack 630, win 497, length 0
+15:56:26.917683 IP 10.16.95.11.indi > App-LB.commplex-main: Flags [P.], seq 1:613, ack 1, win 1028, length 612
+15:56:26.917718 IP App-LB.commplex-main > 10.16.95.11.indi: Flags [.], ack 613, win 498, length 0
+15:56:26.919681 IP App-LB.commplex-main > 10.16.95.11.indi: Flags [P.], seq 1:278, ack 613, win 498, length 277
+15:56:26.925062 IP 10.16.95.11.7622 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:56:26.925155 IP 10.16.95.11.7622 > App-LB.commplex-main: Flags [F.], seq 630, ack 279, win 1027, length 0
+15:56:26.925176 IP App-LB.commplex-main > 10.16.95.11.7622: Flags [.], ack 631, win 497, length 0
+15:56:26.930047 IP App-LB.commplex-main > 10.16.95.11.indi: Flags [F.], seq 278, ack 613, win 498, length 0
+15:56:26.934687 IP 10.16.95.11.indi > App-LB.commplex-main: Flags [F.], seq 613, ack 278, win 1027, length 0
+15:56:26.934741 IP App-LB.commplex-main > 10.16.95.11.indi: Flags [.], ack 614, win 498, length 0
+15:56:26.937961 IP 10.16.95.11.indi > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:56:26.956448 IP 10.16.95.11.7625 > App-LB.commplex-main: Flags [S], seq 2947029870, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:26.956513 IP App-LB.commplex-main > 10.16.95.11.7625: Flags [S.], seq 2308045272, ack 2947029871, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:26.967200 IP 10.16.95.11.7625 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:26.971270 IP 10.16.95.11.7625 > App-LB.commplex-main: Flags [P.], seq 1:505, ack 1, win 1028, length 504
+15:56:26.971320 IP App-LB.commplex-main > 10.16.95.11.7625: Flags [.], ack 505, win 501, length 0
+15:56:26.976197 IP App-LB.commplex-main > 10.16.95.11.7625: Flags [P.], seq 1:168, ack 505, win 501, length 167
+15:56:26.986557 IP App-LB.commplex-main > 10.16.95.11.7625: Flags [FP.], seq 168:1263, ack 505, win 501, length 1095
+15:56:27.001673 IP 10.16.95.11.7625 > App-LB.commplex-main: Flags [.], ack 1263, win 1028, length 0
+15:56:27.004415 IP 10.16.95.11.7625 > App-LB.commplex-main: Flags [.], ack 1264, win 1028, length 0
+15:56:27.005330 IP 10.16.95.11.7625 > App-LB.commplex-main: Flags [F.], seq 505, ack 1264, win 1028, length 0
+15:56:27.005401 IP App-LB.commplex-main > 10.16.95.11.7625: Flags [.], ack 506, win 501, length 0
+15:56:27.790922 IP 10.16.95.11.soap-http > App-LB.commplex-main: Flags [S], seq 3198229418, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:27.790984 IP App-LB.commplex-main > 10.16.95.11.soap-http: Flags [S.], seq 3039486640, ack 3198229419, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:27.807700 IP 10.16.95.11.soap-http > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:27.922467 IP 10.16.95.11.zen-pawn > App-LB.commplex-main: Flags [S], seq 2690105062, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:27.922523 IP App-LB.commplex-main > 10.16.95.11.zen-pawn: Flags [S.], seq 528051006, ack 2690105063, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:27.924393 IP 10.16.95.11.soap-http > App-LB.commplex-main: Flags [P.], seq 1:662, ack 1, win 1028, length 661
+15:56:27.924450 IP App-LB.commplex-main > 10.16.95.11.soap-http: Flags [.], ack 662, win 497, length 0
+15:56:27.927032 IP App-LB.commplex-main > 10.16.95.11.soap-http: Flags [P.], seq 1:190, ack 662, win 497, length 189
+15:56:27.927058 IP App-LB.commplex-main > 10.16.95.11.soap-http: Flags [P.], seq 190:2710, ack 662, win 497, length 2520
+15:56:27.927086 IP App-LB.commplex-main > 10.16.95.11.soap-http: Flags [.], seq 2710:3970, ack 662, win 497, length 1260
+15:56:27.930298 IP 10.16.95.11.zen-pawn > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:27.937359 IP App-LB.commplex-main > 10.16.95.11.soap-http: Flags [FP.], seq 3970:4014, ack 662, win 497, length 44
+15:56:27.937363 IP 10.16.95.11.soap-http > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:56:27.938096 IP 10.16.95.11.soap-http > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:56:27.947758 IP 10.16.95.11.soap-http > App-LB.commplex-main: Flags [.], ack 4015, win 1028, length 0
+15:56:27.949494 IP 10.16.95.11.soap-http > App-LB.commplex-main: Flags [F.], seq 662, ack 4015, win 1028, length 0
+15:56:27.949531 IP App-LB.commplex-main > 10.16.95.11.soap-http: Flags [.], ack 663, win 497, length 0
+15:56:27.976750 IP 10.16.95.11.zen-pawn > App-LB.commplex-main: Flags [P.], seq 1:638, ack 1, win 1028, length 637
+15:56:27.976805 IP App-LB.commplex-main > 10.16.95.11.zen-pawn: Flags [.], ack 638, win 497, length 0
+15:56:27.978718 IP App-LB.commplex-main > 10.16.95.11.zen-pawn: Flags [P.], seq 1:279, ack 638, win 497, length 278
+15:56:27.979434 IP 10.16.95.11.tesla-sys-msg > App-LB.commplex-main: Flags [S], seq 1572831922, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:27.979497 IP App-LB.commplex-main > 10.16.95.11.tesla-sys-msg: Flags [S.], seq 1020625261, ack 1572831923, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:27.988468 IP 10.16.95.11.tesla-sys-msg > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:27.989208 IP App-LB.commplex-main > 10.16.95.11.zen-pawn: Flags [F.], seq 279, ack 638, win 497, length 0
+15:56:27.992565 IP 10.16.95.11.tesla-sys-msg > App-LB.commplex-main: Flags [P.], seq 1:621, ack 1, win 1028, length 620
+15:56:27.992624 IP App-LB.commplex-main > 10.16.95.11.tesla-sys-msg: Flags [.], ack 621, win 498, length 0
+15:56:27.994415 IP App-LB.commplex-main > 10.16.95.11.tesla-sys-msg: Flags [P.], seq 1:278, ack 621, win 498, length 277
+15:56:27.997328 IP 10.16.95.11.zen-pawn > App-LB.commplex-main: Flags [F.], seq 638, ack 279, win 1027, length 0
+15:56:27.997371 IP App-LB.commplex-main > 10.16.95.11.zen-pawn: Flags [.], ack 639, win 497, length 0
+15:56:27.998520 IP 10.16.95.11.zen-pawn > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:56:28.004711 IP App-LB.commplex-main > 10.16.95.11.tesla-sys-msg: Flags [F.], seq 278, ack 621, win 498, length 0
+15:56:28.013125 IP 10.16.95.11.tesla-sys-msg > App-LB.commplex-main: Flags [F.], seq 621, ack 278, win 1027, length 0
+15:56:28.013188 IP App-LB.commplex-main > 10.16.95.11.tesla-sys-msg: Flags [.], ack 622, win 498, length 0
+15:56:28.014435 IP 10.16.95.11.tesla-sys-msg > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:56:28.020762 IP 10.16.95.11.7632 > App-LB.commplex-main: Flags [S], seq 3363101399, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:28.020827 IP App-LB.commplex-main > 10.16.95.11.7632: Flags [S.], seq 698854958, ack 3363101400, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:28.031128 IP 10.16.95.11.7632 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:28.036088 IP 10.16.95.11.7632 > App-LB.commplex-main: Flags [P.], seq 1:512, ack 1, win 1028, length 511
+15:56:28.036125 IP App-LB.commplex-main > 10.16.95.11.7632: Flags [.], ack 512, win 501, length 0
+15:56:28.039453 IP App-LB.commplex-main > 10.16.95.11.7632: Flags [P.], seq 1:167, ack 512, win 501, length 166
+15:56:28.049879 IP App-LB.commplex-main > 10.16.95.11.7632: Flags [FP.], seq 167:316, ack 512, win 501, length 149
+15:56:28.058499 IP 10.16.95.11.7632 > App-LB.commplex-main: Flags [.], ack 316, win 1027, length 0
+15:56:28.062783 IP 10.16.95.11.7632 > App-LB.commplex-main: Flags [.], ack 317, win 1027, length 0
+15:56:28.063534 IP 10.16.95.11.7632 > App-LB.commplex-main: Flags [F.], seq 512, ack 317, win 1027, length 0
+15:56:28.063562 IP App-LB.commplex-main > 10.16.95.11.7632: Flags [.], ack 513, win 501, length 0
+15:56:29.137148 IP 10.16.95.11.pmdfmgt > App-LB.commplex-main: Flags [S], seq 189244565, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:29.137223 IP App-LB.commplex-main > 10.16.95.11.pmdfmgt: Flags [S.], seq 388440078, ack 189244566, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:29.146136 IP 10.16.95.11.pmdfmgt > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:29.282325 IP 10.16.95.11.7634 > App-LB.commplex-main: Flags [S], seq 2003529129, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:29.282400 IP App-LB.commplex-main > 10.16.95.11.7634: Flags [S.], seq 2851858408, ack 2003529130, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:29.284989 IP 10.16.95.11.pmdfmgt > App-LB.commplex-main: Flags [P.], seq 1:670, ack 1, win 1028, length 669
+15:56:29.285036 IP App-LB.commplex-main > 10.16.95.11.pmdfmgt: Flags [.], ack 670, win 497, length 0
+15:56:29.287668 IP App-LB.commplex-main > 10.16.95.11.pmdfmgt: Flags [P.], seq 1:190, ack 670, win 497, length 189
+15:56:29.287714 IP App-LB.commplex-main > 10.16.95.11.pmdfmgt: Flags [P.], seq 190:2710, ack 670, win 497, length 2520
+15:56:29.287723 IP App-LB.commplex-main > 10.16.95.11.pmdfmgt: Flags [.], seq 2710:3970, ack 670, win 497, length 1260
+15:56:29.290906 IP 10.16.95.11.7634 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:29.298075 IP App-LB.commplex-main > 10.16.95.11.pmdfmgt: Flags [FP.], seq 3970:4989, ack 670, win 497, length 1019
+15:56:29.300091 IP 10.16.95.11.pmdfmgt > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:56:29.300733 IP 10.16.95.11.pmdfmgt > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:56:29.309993 IP 10.16.95.11.pmdfmgt > App-LB.commplex-main: Flags [.], ack 4990, win 1024, length 0
+15:56:29.310056 IP 10.16.95.11.pmdfmgt > App-LB.commplex-main: Flags [F.], seq 670, ack 4990, win 1024, length 0
+15:56:29.310079 IP App-LB.commplex-main > 10.16.95.11.pmdfmgt: Flags [.], ack 671, win 497, length 0
+15:56:29.338715 IP 10.16.95.11.7634 > App-LB.commplex-main: Flags [P.], seq 1:638, ack 1, win 1028, length 637
+15:56:29.338738 IP App-LB.commplex-main > 10.16.95.11.7634: Flags [.], ack 638, win 497, length 0
+15:56:29.340508 IP App-LB.commplex-main > 10.16.95.11.7634: Flags [P.], seq 1:279, ack 638, win 497, length 278
+15:56:29.341254 IP 10.16.95.11.7636 > App-LB.commplex-main: Flags [S], seq 1040834817, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:29.341298 IP App-LB.commplex-main > 10.16.95.11.7636: Flags [S.], seq 3361812741, ack 1040834818, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:29.348511 IP 10.16.95.11.7636 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:29.350827 IP App-LB.commplex-main > 10.16.95.11.7634: Flags [F.], seq 279, ack 638, win 497, length 0
+15:56:29.352483 IP 10.16.95.11.7636 > App-LB.commplex-main: Flags [P.], seq 1:621, ack 1, win 1028, length 620
+15:56:29.352530 IP App-LB.commplex-main > 10.16.95.11.7636: Flags [.], ack 621, win 498, length 0
+15:56:29.354154 IP App-LB.commplex-main > 10.16.95.11.7636: Flags [P.], seq 1:278, ack 621, win 498, length 277
+15:56:29.356358 IP 10.16.95.11.7634 > App-LB.commplex-main: Flags [F.], seq 638, ack 279, win 1027, length 0
+15:56:29.356395 IP App-LB.commplex-main > 10.16.95.11.7634: Flags [.], ack 639, win 497, length 0
+15:56:29.361377 IP 10.16.95.11.7634 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:56:29.364493 IP App-LB.commplex-main > 10.16.95.11.7636: Flags [F.], seq 278, ack 621, win 498, length 0
+15:56:29.372403 IP 10.16.95.11.7636 > App-LB.commplex-main: Flags [.], ack 278, win 1027, length 0
+15:56:29.372818 IP 10.16.95.11.7636 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:56:29.372967 IP 10.16.95.11.7636 > App-LB.commplex-main: Flags [F.], seq 621, ack 279, win 1027, length 0
+15:56:29.372992 IP App-LB.commplex-main > 10.16.95.11.7636: Flags [.], ack 622, win 498, length 0
+15:56:29.378578 IP 10.16.95.11.7637 > App-LB.commplex-main: Flags [S], seq 1082554445, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:29.378650 IP App-LB.commplex-main > 10.16.95.11.7637: Flags [S.], seq 2937055043, ack 1082554446, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:29.388549 IP 10.16.95.11.7637 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:29.392291 IP 10.16.95.11.7637 > App-LB.commplex-main: Flags [P.], seq 1:513, ack 1, win 1028, length 512
+15:56:29.392362 IP App-LB.commplex-main > 10.16.95.11.7637: Flags [.], ack 513, win 501, length 0
+15:56:29.396248 IP App-LB.commplex-main > 10.16.95.11.7637: Flags [P.], seq 1:167, ack 513, win 501, length 166
+15:56:29.406561 IP App-LB.commplex-main > 10.16.95.11.7637: Flags [FP.], seq 167:931, ack 513, win 501, length 764
+15:56:29.415398 IP 10.16.95.11.7637 > App-LB.commplex-main: Flags [.], ack 931, win 1025, length 0
+15:56:29.419160 IP 10.16.95.11.7637 > App-LB.commplex-main: Flags [.], ack 932, win 1025, length 0
+15:56:29.419818 IP 10.16.95.11.7637 > App-LB.commplex-main: Flags [F.], seq 513, ack 932, win 1025, length 0
+15:56:29.419844 IP App-LB.commplex-main > 10.16.95.11.7637: Flags [.], ack 514, win 501, length 0
+15:56:30.017663 IP 10.16.95.11.7638 > App-LB.commplex-main: Flags [S], seq 3543631543, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:30.017721 IP App-LB.commplex-main > 10.16.95.11.7638: Flags [S.], seq 1502819267, ack 3543631544, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:30.032469 IP 10.16.95.11.7638 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:30.090920 IP 10.16.95.11.7639 > App-LB.commplex-main: Flags [S], seq 2271193355, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:30.090993 IP App-LB.commplex-main > 10.16.95.11.7639: Flags [S.], seq 1251857493, ack 2271193356, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:30.091040 IP 10.16.95.11.7638 > App-LB.commplex-main: Flags [P.], seq 1:667, ack 1, win 1028, length 666
+15:56:30.091062 IP App-LB.commplex-main > 10.16.95.11.7638: Flags [.], ack 667, win 497, length 0
+15:56:30.094138 IP App-LB.commplex-main > 10.16.95.11.7638: Flags [P.], seq 1:190, ack 667, win 497, length 189
+15:56:30.094175 IP App-LB.commplex-main > 10.16.95.11.7638: Flags [P.], seq 190:2710, ack 667, win 497, length 2520
+15:56:30.094181 IP App-LB.commplex-main > 10.16.95.11.7638: Flags [.], seq 2710:3970, ack 667, win 497, length 1260
+15:56:30.099347 IP 10.16.95.11.7639 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:30.104507 IP App-LB.commplex-main > 10.16.95.11.7638: Flags [FP.], seq 3970:4949, ack 667, win 497, length 979
+15:56:30.106430 IP 10.16.95.11.7638 > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:56:30.106512 IP 10.16.95.11.7638 > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:56:30.122008 IP 10.16.95.11.7638 > App-LB.commplex-main: Flags [.], ack 4950, win 1024, length 0
+15:56:30.122322 IP 10.16.95.11.7638 > App-LB.commplex-main: Flags [F.], seq 667, ack 4950, win 1024, length 0
+15:56:30.122343 IP App-LB.commplex-main > 10.16.95.11.7638: Flags [.], ack 668, win 497, length 0
+15:56:30.178195 IP 10.16.95.11.7641 > App-LB.commplex-main: Flags [S], seq 4264356964, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:30.178271 IP App-LB.commplex-main > 10.16.95.11.7641: Flags [S.], seq 1230673724, ack 4264356965, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:30.179250 IP 10.16.95.11.7639 > App-LB.commplex-main: Flags [P.], seq 1:635, ack 1, win 1028, length 634
+15:56:30.179289 IP App-LB.commplex-main > 10.16.95.11.7639: Flags [.], ack 635, win 497, length 0
+15:56:30.181244 IP App-LB.commplex-main > 10.16.95.11.7639: Flags [P.], seq 1:279, ack 635, win 497, length 278
+15:56:30.188537 IP 10.16.95.11.7641 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:30.191650 IP App-LB.commplex-main > 10.16.95.11.7639: Flags [F.], seq 279, ack 635, win 497, length 0
+15:56:30.192843 IP 10.16.95.11.7641 > App-LB.commplex-main: Flags [P.], seq 1:618, ack 1, win 1028, length 617
+15:56:30.192887 IP App-LB.commplex-main > 10.16.95.11.7641: Flags [.], ack 618, win 498, length 0
+15:56:30.194744 IP App-LB.commplex-main > 10.16.95.11.7641: Flags [P.], seq 1:278, ack 618, win 498, length 277
+15:56:30.201926 IP 10.16.95.11.7639 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:56:30.204202 IP 10.16.95.11.7639 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:56:30.205060 IP App-LB.commplex-main > 10.16.95.11.7641: Flags [F.], seq 278, ack 618, win 498, length 0
+15:56:30.205568 IP 10.16.95.11.7639 > App-LB.commplex-main: Flags [F.], seq 635, ack 280, win 1027, length 0
+15:56:30.205593 IP App-LB.commplex-main > 10.16.95.11.7639: Flags [.], ack 636, win 497, length 0
+15:56:30.213397 IP 10.16.95.11.7641 > App-LB.commplex-main: Flags [F.], seq 618, ack 278, win 1027, length 0
+15:56:30.213452 IP App-LB.commplex-main > 10.16.95.11.7641: Flags [.], ack 619, win 498, length 0
+15:56:30.216470 IP 10.16.95.11.7641 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:56:30.236019 IP 10.16.95.11.7642 > App-LB.commplex-main: Flags [S], seq 2346686470, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:30.236077 IP App-LB.commplex-main > 10.16.95.11.7642: Flags [S.], seq 2409131363, ack 2346686471, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:30.246356 IP 10.16.95.11.7642 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:30.248959 IP 10.16.95.11.7642 > App-LB.commplex-main: Flags [P.], seq 1:507, ack 1, win 1028, length 506
+15:56:30.248995 IP App-LB.commplex-main > 10.16.95.11.7642: Flags [.], ack 507, win 501, length 0
+15:56:30.252209 IP App-LB.commplex-main > 10.16.95.11.7642: Flags [P.], seq 1:168, ack 507, win 501, length 167
+15:56:30.252233 IP App-LB.commplex-main > 10.16.95.11.7642: Flags [P.], seq 168:2688, ack 507, win 501, length 2520
+15:56:30.262517 IP App-LB.commplex-main > 10.16.95.11.7642: Flags [FP.], seq 2688:2911, ack 507, win 501, length 223
+15:56:30.265332 IP 10.16.95.11.7642 > App-LB.commplex-main: Flags [.], ack 1428, win 1028, length 0
+15:56:30.273162 IP 10.16.95.11.7642 > App-LB.commplex-main: Flags [.], ack 2911, win 1028, length 0
+15:56:30.277687 IP 10.16.95.11.7642 > App-LB.commplex-main: Flags [.], ack 2912, win 1028, length 0
+15:56:30.279940 IP 10.16.95.11.7642 > App-LB.commplex-main: Flags [F.], seq 507, ack 2912, win 1028, length 0
+15:56:30.279966 IP App-LB.commplex-main > 10.16.95.11.7642: Flags [.], ack 508, win 501, length 0
+15:56:30.706530 IP 10.16.95.11.7643 > App-LB.commplex-main: Flags [S], seq 3767383791, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:30.706586 IP App-LB.commplex-main > 10.16.95.11.7643: Flags [S.], seq 281523697, ack 3767383792, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:30.716518 IP 10.16.95.11.7643 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:30.826473 IP 10.16.95.11.7644 > App-LB.commplex-main: Flags [S], seq 2530492355, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:30.826528 IP App-LB.commplex-main > 10.16.95.11.7644: Flags [S.], seq 2765507891, ack 2530492356, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:30.826650 IP 10.16.95.11.7643 > App-LB.commplex-main: Flags [P.], seq 1:669, ack 1, win 1028, length 668
+15:56:30.826667 IP App-LB.commplex-main > 10.16.95.11.7643: Flags [.], ack 669, win 497, length 0
+15:56:30.829251 IP App-LB.commplex-main > 10.16.95.11.7643: Flags [P.], seq 1:190, ack 669, win 497, length 189
+15:56:30.829278 IP App-LB.commplex-main > 10.16.95.11.7643: Flags [P.], seq 190:2710, ack 669, win 497, length 2520
+15:56:30.829316 IP App-LB.commplex-main > 10.16.95.11.7643: Flags [.], seq 2710:3970, ack 669, win 497, length 1260
+15:56:30.837218 IP 10.16.95.11.7644 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:30.838859 IP 10.16.95.11.7643 > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:56:30.838905 IP App-LB.commplex-main > 10.16.95.11.7643: Flags [P.], seq 3970:4327, ack 669, win 497, length 357
+15:56:30.839555 IP App-LB.commplex-main > 10.16.95.11.7643: Flags [F.], seq 4327, ack 669, win 497, length 0
+15:56:30.841342 IP 10.16.95.11.7643 > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:56:30.849324 IP 10.16.95.11.7643 > App-LB.commplex-main: Flags [.], ack 4327, win 1027, length 0
+15:56:30.860007 IP 10.16.95.11.7643 > App-LB.commplex-main: Flags [.], ack 4328, win 1027, length 0
+15:56:30.860490 IP 10.16.95.11.7643 > App-LB.commplex-main: Flags [F.], seq 669, ack 4328, win 1027, length 0
+15:56:30.860521 IP App-LB.commplex-main > 10.16.95.11.7643: Flags [.], ack 670, win 497, length 0
+15:56:30.875342 IP 10.16.95.11.7644 > App-LB.commplex-main: Flags [P.], seq 1:640, ack 1, win 1028, length 639
+15:56:30.875383 IP App-LB.commplex-main > 10.16.95.11.7644: Flags [.], ack 640, win 497, length 0
+15:56:30.875654 IP 10.16.95.11.7646 > App-LB.commplex-main: Flags [S], seq 2486683140, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:30.875686 IP App-LB.commplex-main > 10.16.95.11.7646: Flags [S.], seq 3621285989, ack 2486683141, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:30.876946 IP App-LB.commplex-main > 10.16.95.11.7644: Flags [P.], seq 1:279, ack 640, win 497, length 278
+15:56:30.883386 IP 10.16.95.11.7646 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:30.887227 IP 10.16.95.11.7646 > App-LB.commplex-main: Flags [P.], seq 1:623, ack 1, win 1028, length 622
+15:56:30.887275 IP App-LB.commplex-main > 10.16.95.11.7646: Flags [.], ack 623, win 498, length 0
+15:56:30.887349 IP App-LB.commplex-main > 10.16.95.11.7644: Flags [F.], seq 279, ack 640, win 497, length 0
+15:56:30.889004 IP App-LB.commplex-main > 10.16.95.11.7646: Flags [P.], seq 1:278, ack 623, win 498, length 277
+15:56:30.891631 IP 10.16.95.11.7644 > App-LB.commplex-main: Flags [F.], seq 640, ack 279, win 1027, length 0
+15:56:30.891663 IP App-LB.commplex-main > 10.16.95.11.7644: Flags [.], ack 641, win 497, length 0
+15:56:30.898285 IP 10.16.95.11.7644 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:56:30.899289 IP App-LB.commplex-main > 10.16.95.11.7646: Flags [F.], seq 278, ack 623, win 498, length 0
+15:56:30.906186 IP 10.16.95.11.7646 > App-LB.commplex-main: Flags [F.], seq 623, ack 278, win 1027, length 0
+15:56:30.906230 IP App-LB.commplex-main > 10.16.95.11.7646: Flags [.], ack 624, win 498, length 0
+15:56:30.909187 IP 10.16.95.11.7646 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:56:30.919235 IP 10.16.95.11.7647 > App-LB.commplex-main: Flags [S], seq 3808891697, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:30.919305 IP App-LB.commplex-main > 10.16.95.11.7647: Flags [S.], seq 3150535476, ack 3808891698, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:30.927695 IP 10.16.95.11.7647 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:30.931977 IP 10.16.95.11.7647 > App-LB.commplex-main: Flags [P.], seq 1:517, ack 1, win 1028, length 516
+15:56:30.932020 IP App-LB.commplex-main > 10.16.95.11.7647: Flags [.], ack 517, win 501, length 0
+15:56:30.935141 IP App-LB.commplex-main > 10.16.95.11.7647: Flags [P.], seq 1:168, ack 517, win 501, length 167
+15:56:30.935164 IP App-LB.commplex-main > 10.16.95.11.7647: Flags [P.], seq 168:2688, ack 517, win 501, length 2520
+15:56:30.945418 IP App-LB.commplex-main > 10.16.95.11.7647: Flags [FP.], seq 2688:2884, ack 517, win 501, length 196
+15:56:30.949309 IP 10.16.95.11.7647 > App-LB.commplex-main: Flags [.], ack 1428, win 1028, length 0
+15:56:30.952889 IP 10.16.95.11.7647 > App-LB.commplex-main: Flags [.], ack 2884, win 1028, length 0
+15:56:30.959327 IP 10.16.95.11.7647 > App-LB.commplex-main: Flags [.], ack 2885, win 1028, length 0
+15:56:30.959392 IP 10.16.95.11.7647 > App-LB.commplex-main: Flags [F.], seq 517, ack 2885, win 1028, length 0
+15:56:30.959416 IP App-LB.commplex-main > 10.16.95.11.7647: Flags [.], ack 518, win 501, length 0
+15:56:31.327568 IP 10.16.95.11.cuseeme > App-LB.commplex-main: Flags [S], seq 2399055846, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:31.327623 IP App-LB.commplex-main > 10.16.95.11.cuseeme: Flags [S.], seq 3588396751, ack 2399055847, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:31.335831 IP 10.16.95.11.cuseeme > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:31.439283 IP 10.16.95.11.7649 > App-LB.commplex-main: Flags [S], seq 1248693691, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:31.439352 IP App-LB.commplex-main > 10.16.95.11.7649: Flags [S.], seq 4032139785, ack 1248693692, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:31.441811 IP 10.16.95.11.cuseeme > App-LB.commplex-main: Flags [P.], seq 1:667, ack 1, win 1028, length 666
+15:56:31.441869 IP App-LB.commplex-main > 10.16.95.11.cuseeme: Flags [.], ack 667, win 497, length 0
+15:56:31.444628 IP App-LB.commplex-main > 10.16.95.11.cuseeme: Flags [P.], seq 1:190, ack 667, win 497, length 189
+15:56:31.444661 IP App-LB.commplex-main > 10.16.95.11.cuseeme: Flags [P.], seq 190:2710, ack 667, win 497, length 2520
+15:56:31.444669 IP App-LB.commplex-main > 10.16.95.11.cuseeme: Flags [.], seq 2710:3970, ack 667, win 497, length 1260
+15:56:31.449613 IP 10.16.95.11.7649 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:31.454034 IP 10.16.95.11.cuseeme > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:56:31.454080 IP App-LB.commplex-main > 10.16.95.11.cuseeme: Flags [P.], seq 3970:4164, ack 667, win 497, length 194
+15:56:31.454993 IP App-LB.commplex-main > 10.16.95.11.cuseeme: Flags [F.], seq 4164, ack 667, win 497, length 0
+15:56:31.455387 IP 10.16.95.11.cuseeme > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:56:31.462912 IP 10.16.95.11.cuseeme > App-LB.commplex-main: Flags [.], ack 4164, win 1027, length 0
+15:56:31.464392 IP 10.16.95.11.cuseeme > App-LB.commplex-main: Flags [.], ack 4165, win 1027, length 0
+15:56:31.465650 IP 10.16.95.11.cuseeme > App-LB.commplex-main: Flags [F.], seq 667, ack 4165, win 1027, length 0
+15:56:31.465689 IP App-LB.commplex-main > 10.16.95.11.cuseeme: Flags [.], ack 668, win 497, length 0
+15:56:31.490204 IP 10.16.95.11.7649 > App-LB.commplex-main: Flags [P.], seq 1:633, ack 1, win 1028, length 632
+15:56:31.490264 IP App-LB.commplex-main > 10.16.95.11.7649: Flags [.], ack 633, win 497, length 0
+15:56:31.490630 IP 10.16.95.11.7651 > App-LB.commplex-main: Flags [S], seq 2778183017, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:31.490673 IP App-LB.commplex-main > 10.16.95.11.7651: Flags [S.], seq 1727530729, ack 2778183018, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:31.492288 IP App-LB.commplex-main > 10.16.95.11.7649: Flags [P.], seq 1:279, ack 633, win 497, length 278
+15:56:31.499615 IP 10.16.95.11.7651 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:31.502590 IP App-LB.commplex-main > 10.16.95.11.7649: Flags [F.], seq 279, ack 633, win 497, length 0
+15:56:31.504577 IP 10.16.95.11.7651 > App-LB.commplex-main: Flags [P.], seq 1:616, ack 1, win 1028, length 615
+15:56:31.504619 IP App-LB.commplex-main > 10.16.95.11.7651: Flags [.], ack 616, win 498, length 0
+15:56:31.506237 IP App-LB.commplex-main > 10.16.95.11.7651: Flags [P.], seq 1:278, ack 616, win 498, length 277
+15:56:31.507427 IP 10.16.95.11.7649 > App-LB.commplex-main: Flags [F.], seq 633, ack 279, win 1027, length 0
+15:56:31.507458 IP App-LB.commplex-main > 10.16.95.11.7649: Flags [.], ack 634, win 497, length 0
+15:56:31.510450 IP 10.16.95.11.7649 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:56:31.516548 IP App-LB.commplex-main > 10.16.95.11.7651: Flags [F.], seq 278, ack 616, win 498, length 0
+15:56:31.526363 IP 10.16.95.11.7651 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:56:31.526364 IP 10.16.95.11.7651 > App-LB.commplex-main: Flags [F.], seq 616, ack 278, win 1027, length 0
+15:56:31.526427 IP App-LB.commplex-main > 10.16.95.11.7651: Flags [.], ack 617, win 498, length 0
+15:56:31.530815 IP 10.16.95.11.7652 > App-LB.commplex-main: Flags [S], seq 1281764904, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:56:31.530897 IP App-LB.commplex-main > 10.16.95.11.7652: Flags [S.], seq 1773732625, ack 1281764905, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:56:31.539110 IP 10.16.95.11.7652 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:56:31.543451 IP 10.16.95.11.7652 > App-LB.commplex-main: Flags [P.], seq 1:503, ack 1, win 1028, length 502
+15:56:31.543491 IP App-LB.commplex-main > 10.16.95.11.7652: Flags [.], ack 503, win 501, length 0
+15:56:31.546881 IP App-LB.commplex-main > 10.16.95.11.7652: Flags [P.], seq 1:168, ack 503, win 501, length 167
+15:56:31.546927 IP App-LB.commplex-main > 10.16.95.11.7652: Flags [P.], seq 168:2688, ack 503, win 501, length 2520
+15:56:31.546936 IP App-LB.commplex-main > 10.16.95.11.7652: Flags [P.], seq 2688:5208, ack 503, win 501, length 2520
+15:56:31.546978 IP App-LB.commplex-main > 10.16.95.11.7652: Flags [P.], seq 5208:7728, ack 503, win 501, length 2520
+15:56:31.557207 IP App-LB.commplex-main > 10.16.95.11.7652: Flags [FP.], seq 7728:8404, ack 503, win 501, length 676
+15:56:31.557379 IP 10.16.95.11.7652 > App-LB.commplex-main: Flags [.], ack 1428, win 1028, length 0
+15:56:31.565275 IP 10.16.95.11.7652 > App-LB.commplex-main: Flags [.], ack 3948, win 1028, length 0
+15:56:31.565383 IP 10.16.95.11.7652 > App-LB.commplex-main: Flags [.], ack 6468, win 1028, length 0
+15:56:31.566644 IP 10.16.95.11.7652 > App-LB.commplex-main: Flags [.], ack 8404, win 1028, length 0
+15:56:31.572002 IP 10.16.95.11.7652 > App-LB.commplex-main: Flags [.], ack 8405, win 1028, length 0
+15:56:31.572563 IP 10.16.95.11.7652 > App-LB.commplex-main: Flags [F.], seq 503, ack 8405, win 1028, length 0
+15:56:31.572583 IP App-LB.commplex-main > 10.16.95.11.7652: Flags [.], ack 504, win 501, length 0
+15:57:05.308572 IP 10.16.95.11.7690 > App-LB.commplex-main: Flags [.], ack 1654084947, win 1028, length 0
+15:57:05.312493 IP 10.16.95.11.7690 > App-LB.commplex-main: Flags [P.], seq 0:635, ack 1, win 1028, length 635
+15:57:05.312541 IP App-LB.commplex-main > 10.16.95.11.7690: Flags [.], ack 635, win 497, length 0
+15:57:05.313833 IP App-LB.commplex-main > 10.16.95.11.7688: Flags [F.], seq 4246478809, ack 2859629791, win 497, length 0
+15:57:05.314700 IP App-LB.commplex-main > 10.16.95.11.7690: Flags [P.], seq 1:278, ack 635, win 497, length 277
+15:57:05.321934 IP 10.16.95.11.7688 > App-LB.commplex-main: Flags [F.], seq 1, ack 0, win 1027, length 0
+15:57:05.322007 IP App-LB.commplex-main > 10.16.95.11.7688: Flags [.], ack 2, win 497, length 0
+15:57:05.324312 IP 10.16.95.11.7688 > App-LB.commplex-main: Flags [.], ack 1, win 1027, length 0
+15:57:05.325071 IP App-LB.commplex-main > 10.16.95.11.7690: Flags [F.], seq 278, ack 635, win 497, length 0
+15:57:05.333827 IP 10.16.95.11.7690 > App-LB.commplex-main: Flags [F.], seq 635, ack 278, win 1027, length 0
+15:57:05.333878 IP App-LB.commplex-main > 10.16.95.11.7690: Flags [.], ack 636, win 497, length 0
+15:57:05.335223 IP 10.16.95.11.7690 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:05.347636 IP 10.16.95.11.7691 > App-LB.commplex-main: Flags [S], seq 3804136662, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:05.347703 IP App-LB.commplex-main > 10.16.95.11.7691: Flags [S.], seq 138715415, ack 3804136663, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:05.357447 IP 10.16.95.11.7691 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:05.361295 IP 10.16.95.11.7691 > App-LB.commplex-main: Flags [P.], seq 1:542, ack 1, win 1028, length 541
+15:57:05.361357 IP App-LB.commplex-main > 10.16.95.11.7691: Flags [.], ack 542, win 498, length 0
+15:57:05.364474 IP App-LB.commplex-main > 10.16.95.11.7691: Flags [P.], seq 1:167, ack 542, win 498, length 166
+15:57:05.374808 IP App-LB.commplex-main > 10.16.95.11.7691: Flags [FP.], seq 167:931, ack 542, win 498, length 764
+15:57:05.383855 IP 10.16.95.11.7691 > App-LB.commplex-main: Flags [.], ack 931, win 1025, length 0
+15:57:05.387906 IP 10.16.95.11.7691 > App-LB.commplex-main: Flags [.], ack 932, win 1025, length 0
+15:57:05.389656 IP 10.16.95.11.7691 > App-LB.commplex-main: Flags [F.], seq 542, ack 932, win 1025, length 0
+15:57:05.389696 IP App-LB.commplex-main > 10.16.95.11.7691: Flags [.], ack 543, win 498, length 0
+15:57:09.772795 IP 10.16.95.11.7694 > App-LB.commplex-main: Flags [S], seq 1295801282, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:09.772861 IP App-LB.commplex-main > 10.16.95.11.7694: Flags [S.], seq 3985632587, ack 1295801283, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:09.780449 IP 10.16.95.11.7694 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:09.839953 IP 10.16.95.11.7695 > App-LB.commplex-main: Flags [S], seq 1181271936, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:09.840023 IP App-LB.commplex-main > 10.16.95.11.7695: Flags [S.], seq 2818523303, ack 1181271937, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:09.840933 IP 10.16.95.11.7694 > App-LB.commplex-main: Flags [P.], seq 1:677, ack 1, win 1028, length 676
+15:57:09.840967 IP App-LB.commplex-main > 10.16.95.11.7694: Flags [.], ack 677, win 497, length 0
+15:57:09.842588 IP App-LB.commplex-main > 10.16.95.11.7694: Flags [P.], seq 1:190, ack 677, win 497, length 189
+15:57:09.842622 IP App-LB.commplex-main > 10.16.95.11.7694: Flags [P.], seq 190:2710, ack 677, win 497, length 2520
+15:57:09.842639 IP App-LB.commplex-main > 10.16.95.11.7694: Flags [.], seq 2710:3970, ack 677, win 497, length 1260
+15:57:09.851996 IP 10.16.95.11.7695 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:09.852891 IP App-LB.commplex-main > 10.16.95.11.7694: Flags [FP.], seq 3970:5087, ack 677, win 497, length 1117
+15:57:09.855354 IP 10.16.95.11.7694 > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:57:09.855447 IP 10.16.95.11.7694 > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:57:09.866142 IP 10.16.95.11.7694 > App-LB.commplex-main: Flags [.], ack 5088, win 1024, length 0
+15:57:09.867672 IP 10.16.95.11.7694 > App-LB.commplex-main: Flags [F.], seq 677, ack 5088, win 1024, length 0
+15:57:09.867707 IP App-LB.commplex-main > 10.16.95.11.7694: Flags [.], ack 678, win 497, length 0
+15:57:09.900172 IP 10.16.95.11.7695 > App-LB.commplex-main: Flags [P.], seq 1:630, ack 1, win 1028, length 629
+15:57:09.900229 IP App-LB.commplex-main > 10.16.95.11.7695: Flags [.], ack 630, win 497, length 0
+15:57:09.901802 IP App-LB.commplex-main > 10.16.95.11.7695: Flags [P.], seq 1:279, ack 630, win 497, length 278
+15:57:09.904667 IP 10.16.95.11.klio > App-LB.commplex-main: Flags [S], seq 527311375, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:09.904727 IP App-LB.commplex-main > 10.16.95.11.klio: Flags [S.], seq 3144542956, ack 527311376, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:09.912137 IP App-LB.commplex-main > 10.16.95.11.7695: Flags [F.], seq 279, ack 630, win 497, length 0
+15:57:09.916539 IP 10.16.95.11.klio > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:09.919403 IP 10.16.95.11.7695 > App-LB.commplex-main: Flags [F.], seq 630, ack 279, win 1027, length 0
+15:57:09.919453 IP App-LB.commplex-main > 10.16.95.11.7695: Flags [.], ack 631, win 497, length 0
+15:57:09.920116 IP 10.16.95.11.klio > App-LB.commplex-main: Flags [P.], seq 1:613, ack 1, win 1028, length 612
+15:57:09.920144 IP App-LB.commplex-main > 10.16.95.11.klio: Flags [.], ack 613, win 498, length 0
+15:57:09.922356 IP App-LB.commplex-main > 10.16.95.11.klio: Flags [P.], seq 1:278, ack 613, win 498, length 277
+15:57:09.927873 IP 10.16.95.11.7695 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:57:09.932694 IP App-LB.commplex-main > 10.16.95.11.klio: Flags [F.], seq 278, ack 613, win 498, length 0
+15:57:09.940960 IP 10.16.95.11.klio > App-LB.commplex-main: Flags [.], ack 278, win 1027, length 0
+15:57:09.942653 IP 10.16.95.11.klio > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:09.943452 IP 10.16.95.11.klio > App-LB.commplex-main: Flags [F.], seq 613, ack 279, win 1027, length 0
+15:57:09.943495 IP App-LB.commplex-main > 10.16.95.11.klio: Flags [.], ack 614, win 498, length 0
+15:57:09.948008 IP 10.16.95.11.7698 > App-LB.commplex-main: Flags [S], seq 1079343493, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:09.948065 IP App-LB.commplex-main > 10.16.95.11.7698: Flags [S.], seq 210505316, ack 1079343494, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:09.957758 IP 10.16.95.11.7698 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:09.960637 IP 10.16.95.11.7698 > App-LB.commplex-main: Flags [P.], seq 1:505, ack 1, win 1028, length 504
+15:57:09.960680 IP App-LB.commplex-main > 10.16.95.11.7698: Flags [.], ack 505, win 501, length 0
+15:57:09.965176 IP App-LB.commplex-main > 10.16.95.11.7698: Flags [P.], seq 1:168, ack 505, win 501, length 167
+15:57:09.975488 IP App-LB.commplex-main > 10.16.95.11.7698: Flags [FP.], seq 168:1263, ack 505, win 501, length 1095
+15:57:09.985164 IP 10.16.95.11.7698 > App-LB.commplex-main: Flags [.], ack 1263, win 1028, length 0
+15:57:09.991506 IP 10.16.95.11.7698 > App-LB.commplex-main: Flags [.], ack 1264, win 1028, length 0
+15:57:09.993750 IP 10.16.95.11.7698 > App-LB.commplex-main: Flags [F.], seq 505, ack 1264, win 1028, length 0
+15:57:09.993795 IP App-LB.commplex-main > 10.16.95.11.7698: Flags [.], ack 506, win 501, length 0
+15:57:14.375476 IP 10.16.95.11.7699 > App-LB.commplex-main: Flags [S], seq 1823808705, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:14.375538 IP App-LB.commplex-main > 10.16.95.11.7699: Flags [S.], seq 1118317390, ack 1823808706, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:14.383188 IP 10.16.95.11.7699 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:14.503512 IP 10.16.95.11.em7-secom > App-LB.commplex-main: Flags [S], seq 607590207, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:14.503581 IP App-LB.commplex-main > 10.16.95.11.em7-secom: Flags [S.], seq 576355538, ack 607590208, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:14.506149 IP 10.16.95.11.7699 > App-LB.commplex-main: Flags [P.], seq 1:654, ack 1, win 1028, length 653
+15:57:14.506195 IP App-LB.commplex-main > 10.16.95.11.7699: Flags [.], ack 654, win 497, length 0
+15:57:14.507875 IP App-LB.commplex-main > 10.16.95.11.7699: Flags [P.], seq 1:190, ack 654, win 497, length 189
+15:57:14.507905 IP App-LB.commplex-main > 10.16.95.11.7699: Flags [P.], seq 190:2710, ack 654, win 497, length 2520
+15:57:14.507927 IP App-LB.commplex-main > 10.16.95.11.7699: Flags [.], seq 2710:3970, ack 654, win 497, length 1260
+15:57:14.511955 IP 10.16.95.11.em7-secom > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:14.518246 IP App-LB.commplex-main > 10.16.95.11.7699: Flags [FP.], seq 3970:5087, ack 654, win 497, length 1117
+15:57:14.518463 IP 10.16.95.11.7699 > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:57:14.518650 IP 10.16.95.11.7699 > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:57:14.529158 IP 10.16.95.11.7699 > App-LB.commplex-main: Flags [.], ack 5088, win 1024, length 0
+15:57:14.529769 IP 10.16.95.11.7699 > App-LB.commplex-main: Flags [F.], seq 654, ack 5088, win 1024, length 0
+15:57:14.529800 IP App-LB.commplex-main > 10.16.95.11.7699: Flags [.], ack 655, win 497, length 0
+15:57:14.558046 IP 10.16.95.11.em7-secom > App-LB.commplex-main: Flags [P.], seq 1:630, ack 1, win 1028, length 629
+15:57:14.558100 IP App-LB.commplex-main > 10.16.95.11.em7-secom: Flags [.], ack 630, win 497, length 0
+15:57:14.559767 IP App-LB.commplex-main > 10.16.95.11.em7-secom: Flags [P.], seq 1:279, ack 630, win 497, length 278
+15:57:14.559955 IP 10.16.95.11.7702 > App-LB.commplex-main: Flags [S], seq 2280826064, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:14.559996 IP App-LB.commplex-main > 10.16.95.11.7702: Flags [S.], seq 1381765647, ack 2280826065, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:14.570096 IP App-LB.commplex-main > 10.16.95.11.em7-secom: Flags [F.], seq 279, ack 630, win 497, length 0
+15:57:14.571954 IP 10.16.95.11.7702 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:14.573974 IP 10.16.95.11.7702 > App-LB.commplex-main: Flags [P.], seq 1:613, ack 1, win 1028, length 612
+15:57:14.574011 IP App-LB.commplex-main > 10.16.95.11.7702: Flags [.], ack 613, win 498, length 0
+15:57:14.575584 IP App-LB.commplex-main > 10.16.95.11.7702: Flags [P.], seq 1:278, ack 613, win 498, length 277
+15:57:14.576529 IP 10.16.95.11.em7-secom > App-LB.commplex-main: Flags [F.], seq 630, ack 279, win 1027, length 0
+15:57:14.576561 IP App-LB.commplex-main > 10.16.95.11.em7-secom: Flags [.], ack 631, win 497, length 0
+15:57:14.577939 IP 10.16.95.11.em7-secom > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:57:14.585942 IP App-LB.commplex-main > 10.16.95.11.7702: Flags [F.], seq 278, ack 613, win 498, length 0
+15:57:14.598053 IP 10.16.95.11.7702 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:14.598053 IP 10.16.95.11.7702 > App-LB.commplex-main: Flags [F.], seq 613, ack 278, win 1027, length 0
+15:57:14.598134 IP App-LB.commplex-main > 10.16.95.11.7702: Flags [.], ack 614, win 498, length 0
+15:57:14.600486 IP 10.16.95.11.7703 > App-LB.commplex-main: Flags [S], seq 1908412398, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:14.600551 IP App-LB.commplex-main > 10.16.95.11.7703: Flags [S.], seq 3172100657, ack 1908412399, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:14.610242 IP 10.16.95.11.7703 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:14.615430 IP 10.16.95.11.7703 > App-LB.commplex-main: Flags [P.], seq 1:505, ack 1, win 1028, length 504
+15:57:14.615484 IP App-LB.commplex-main > 10.16.95.11.7703: Flags [.], ack 505, win 501, length 0
+15:57:14.620518 IP App-LB.commplex-main > 10.16.95.11.7703: Flags [P.], seq 1:168, ack 505, win 501, length 167
+15:57:14.630893 IP App-LB.commplex-main > 10.16.95.11.7703: Flags [FP.], seq 168:1263, ack 505, win 501, length 1095
+15:57:14.643437 IP 10.16.95.11.7703 > App-LB.commplex-main: Flags [.], ack 1263, win 1028, length 0
+15:57:14.647955 IP 10.16.95.11.7703 > App-LB.commplex-main: Flags [.], ack 1264, win 1028, length 0
+15:57:14.649311 IP 10.16.95.11.7703 > App-LB.commplex-main: Flags [F.], seq 505, ack 1264, win 1028, length 0
+15:57:14.649348 IP App-LB.commplex-main > 10.16.95.11.7703: Flags [.], ack 506, win 501, length 0
+15:57:17.479138 IP 10.16.95.11.7704 > App-LB.commplex-main: Flags [S], seq 983027790, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:17.479208 IP App-LB.commplex-main > 10.16.95.11.7704: Flags [S.], seq 4169168380, ack 983027791, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:17.487267 IP 10.16.95.11.7704 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:17.559565 IP 10.16.95.11.7705 > App-LB.commplex-main: Flags [S], seq 1679719347, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:17.559625 IP App-LB.commplex-main > 10.16.95.11.7705: Flags [S.], seq 2811106059, ack 1679719348, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:17.564156 IP 10.16.95.11.7704 > App-LB.commplex-main: Flags [P.], seq 1:662, ack 1, win 1028, length 661
+15:57:17.564205 IP App-LB.commplex-main > 10.16.95.11.7704: Flags [.], ack 662, win 497, length 0
+15:57:17.565893 IP App-LB.commplex-main > 10.16.95.11.7704: Flags [P.], seq 1:190, ack 662, win 497, length 189
+15:57:17.565974 IP App-LB.commplex-main > 10.16.95.11.7704: Flags [P.], seq 190:2710, ack 662, win 497, length 2520
+15:57:17.565982 IP App-LB.commplex-main > 10.16.95.11.7704: Flags [.], seq 2710:3970, ack 662, win 497, length 1260
+15:57:17.570721 IP 10.16.95.11.7705 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:17.576342 IP App-LB.commplex-main > 10.16.95.11.7704: Flags [FP.], seq 3970:4014, ack 662, win 497, length 44
+15:57:17.576476 IP 10.16.95.11.7704 > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:57:17.576794 IP 10.16.95.11.7704 > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:57:17.587997 IP 10.16.95.11.7704 > App-LB.commplex-main: Flags [.], ack 4015, win 1028, length 0
+15:57:17.588927 IP 10.16.95.11.7704 > App-LB.commplex-main: Flags [F.], seq 662, ack 4015, win 1028, length 0
+15:57:17.588957 IP App-LB.commplex-main > 10.16.95.11.7704: Flags [.], ack 663, win 497, length 0
+15:57:17.611837 IP 10.16.95.11.sync-em7 > App-LB.commplex-main: Flags [S], seq 210966629, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:17.611904 IP App-LB.commplex-main > 10.16.95.11.sync-em7: Flags [S.], seq 3966414735, ack 210966630, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:17.614147 IP 10.16.95.11.7705 > App-LB.commplex-main: Flags [P.], seq 1:638, ack 1, win 1028, length 637
+15:57:17.614190 IP App-LB.commplex-main > 10.16.95.11.7705: Flags [.], ack 638, win 497, length 0
+15:57:17.615749 IP App-LB.commplex-main > 10.16.95.11.7705: Flags [P.], seq 1:279, ack 638, win 497, length 278
+15:57:17.619661 IP 10.16.95.11.sync-em7 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:17.623375 IP 10.16.95.11.sync-em7 > App-LB.commplex-main: Flags [P.], seq 1:621, ack 1, win 1028, length 620
+15:57:17.623422 IP App-LB.commplex-main > 10.16.95.11.sync-em7: Flags [.], ack 621, win 498, length 0
+15:57:17.625063 IP App-LB.commplex-main > 10.16.95.11.sync-em7: Flags [P.], seq 1:278, ack 621, win 498, length 277
+15:57:17.625994 IP App-LB.commplex-main > 10.16.95.11.7705: Flags [F.], seq 279, ack 638, win 497, length 0
+15:57:17.632228 IP 10.16.95.11.7705 > App-LB.commplex-main: Flags [F.], seq 638, ack 279, win 1027, length 0
+15:57:17.632273 IP App-LB.commplex-main > 10.16.95.11.7705: Flags [.], ack 639, win 497, length 0
+15:57:17.635109 IP 10.16.95.11.7705 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:57:17.635352 IP App-LB.commplex-main > 10.16.95.11.sync-em7: Flags [F.], seq 278, ack 621, win 498, length 0
+15:57:17.645389 IP 10.16.95.11.sync-em7 > App-LB.commplex-main: Flags [F.], seq 621, ack 278, win 1027, length 0
+15:57:17.645448 IP App-LB.commplex-main > 10.16.95.11.sync-em7: Flags [.], ack 622, win 498, length 0
+15:57:17.649243 IP 10.16.95.11.sync-em7 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:17.658352 IP 10.16.95.11.scinet > App-LB.commplex-main: Flags [S], seq 2194019428, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:17.658414 IP App-LB.commplex-main > 10.16.95.11.scinet: Flags [S.], seq 3042210771, ack 2194019429, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:17.669990 IP 10.16.95.11.scinet > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:17.674817 IP 10.16.95.11.scinet > App-LB.commplex-main: Flags [P.], seq 1:512, ack 1, win 1028, length 511
+15:57:17.674877 IP App-LB.commplex-main > 10.16.95.11.scinet: Flags [.], ack 512, win 501, length 0
+15:57:17.677884 IP App-LB.commplex-main > 10.16.95.11.scinet: Flags [P.], seq 1:167, ack 512, win 501, length 166
+15:57:17.688225 IP App-LB.commplex-main > 10.16.95.11.scinet: Flags [FP.], seq 167:316, ack 512, win 501, length 149
+15:57:17.698712 IP 10.16.95.11.scinet > App-LB.commplex-main: Flags [.], ack 316, win 1027, length 0
+15:57:17.703889 IP 10.16.95.11.scinet > App-LB.commplex-main: Flags [.], ack 317, win 1027, length 0
+15:57:17.705326 IP 10.16.95.11.scinet > App-LB.commplex-main: Flags [F.], seq 512, ack 317, win 1027, length 0
+15:57:17.705373 IP App-LB.commplex-main > 10.16.95.11.scinet: Flags [.], ack 513, win 501, length 0
+15:57:18.450759 IP 10.16.95.11.7709 > App-LB.commplex-main: Flags [S], seq 1395152246, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:18.450816 IP App-LB.commplex-main > 10.16.95.11.7709: Flags [S.], seq 3419617527, ack 1395152247, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:18.459819 IP 10.16.95.11.7709 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:18.559317 IP 10.16.95.11.7709 > App-LB.commplex-main: Flags [P.], seq 1:662, ack 1, win 1028, length 661
+15:57:18.559390 IP App-LB.commplex-main > 10.16.95.11.7709: Flags [.], ack 662, win 497, length 0
+15:57:18.559820 IP 10.16.95.11.7710 > App-LB.commplex-main: Flags [S], seq 643972405, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:18.559865 IP App-LB.commplex-main > 10.16.95.11.7710: Flags [S.], seq 2834455204, ack 643972406, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:18.561063 IP App-LB.commplex-main > 10.16.95.11.7709: Flags [P.], seq 1:190, ack 662, win 497, length 189
+15:57:18.561094 IP App-LB.commplex-main > 10.16.95.11.7709: Flags [P.], seq 190:2710, ack 662, win 497, length 2520
+15:57:18.561099 IP App-LB.commplex-main > 10.16.95.11.7709: Flags [.], seq 2710:3970, ack 662, win 497, length 1260
+15:57:18.571425 IP App-LB.commplex-main > 10.16.95.11.7709: Flags [FP.], seq 3970:5087, ack 662, win 497, length 1117
+15:57:18.571775 IP 10.16.95.11.7710 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:18.571903 IP 10.16.95.11.7709 > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:57:18.573831 IP 10.16.95.11.7709 > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:57:18.584473 IP 10.16.95.11.7709 > App-LB.commplex-main: Flags [.], ack 5088, win 1024, length 0
+15:57:18.586822 IP 10.16.95.11.7709 > App-LB.commplex-main: Flags [F.], seq 662, ack 5088, win 1024, length 0
+15:57:18.586865 IP App-LB.commplex-main > 10.16.95.11.7709: Flags [.], ack 663, win 497, length 0
+15:57:18.615332 IP 10.16.95.11.7710 > App-LB.commplex-main: Flags [P.], seq 1:630, ack 1, win 1028, length 629
+15:57:18.615375 IP App-LB.commplex-main > 10.16.95.11.7710: Flags [.], ack 630, win 497, length 0
+15:57:18.617018 IP App-LB.commplex-main > 10.16.95.11.7710: Flags [P.], seq 1:279, ack 630, win 497, length 278
+15:57:18.619784 IP 10.16.95.11.7712 > App-LB.commplex-main: Flags [S], seq 2852997582, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:18.619848 IP App-LB.commplex-main > 10.16.95.11.7712: Flags [S.], seq 2828474169, ack 2852997583, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:18.627339 IP App-LB.commplex-main > 10.16.95.11.7710: Flags [F.], seq 279, ack 630, win 497, length 0
+15:57:18.627988 IP 10.16.95.11.7712 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:18.631353 IP 10.16.95.11.7712 > App-LB.commplex-main: Flags [P.], seq 1:613, ack 1, win 1028, length 612
+15:57:18.631400 IP App-LB.commplex-main > 10.16.95.11.7712: Flags [.], ack 613, win 498, length 0
+15:57:18.633423 IP App-LB.commplex-main > 10.16.95.11.7712: Flags [P.], seq 1:278, ack 613, win 498, length 277
+15:57:18.633700 IP 10.16.95.11.7710 > App-LB.commplex-main: Flags [F.], seq 630, ack 279, win 1027, length 0
+15:57:18.633726 IP App-LB.commplex-main > 10.16.95.11.7710: Flags [.], ack 631, win 497, length 0
+15:57:18.635998 IP 10.16.95.11.7710 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:57:18.643738 IP App-LB.commplex-main > 10.16.95.11.7712: Flags [F.], seq 278, ack 613, win 498, length 0
+15:57:18.655326 IP 10.16.95.11.7712 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:18.655385 IP 10.16.95.11.7712 > App-LB.commplex-main: Flags [F.], seq 613, ack 278, win 1027, length 0
+15:57:18.655407 IP App-LB.commplex-main > 10.16.95.11.7712: Flags [.], ack 614, win 498, length 0
+15:57:18.660542 IP 10.16.95.11.7713 > App-LB.commplex-main: Flags [S], seq 2360871496, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:18.660596 IP App-LB.commplex-main > 10.16.95.11.7713: Flags [S.], seq 2867404960, ack 2360871497, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:18.671833 IP 10.16.95.11.7713 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:18.675994 IP 10.16.95.11.7713 > App-LB.commplex-main: Flags [P.], seq 1:505, ack 1, win 1028, length 504
+15:57:18.676049 IP App-LB.commplex-main > 10.16.95.11.7713: Flags [.], ack 505, win 501, length 0
+15:57:18.680600 IP App-LB.commplex-main > 10.16.95.11.7713: Flags [P.], seq 1:168, ack 505, win 501, length 167
+15:57:18.690992 IP App-LB.commplex-main > 10.16.95.11.7713: Flags [FP.], seq 168:1263, ack 505, win 501, length 1095
+15:57:18.701343 IP 10.16.95.11.7713 > App-LB.commplex-main: Flags [.], ack 1263, win 1028, length 0
+15:57:18.705887 IP 10.16.95.11.7713 > App-LB.commplex-main: Flags [.], ack 1264, win 1028, length 0
+15:57:18.707716 IP 10.16.95.11.7713 > App-LB.commplex-main: Flags [F.], seq 505, ack 1264, win 1028, length 0
+15:57:18.707754 IP App-LB.commplex-main > 10.16.95.11.7713: Flags [.], ack 506, win 501, length 0
+15:57:19.055878 IP 10.16.95.11.7714 > App-LB.commplex-main: Flags [S], seq 986203697, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:19.055930 IP App-LB.commplex-main > 10.16.95.11.7714: Flags [S.], seq 752501410, ack 986203698, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:19.069389 IP 10.16.95.11.7714 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:19.184532 IP 10.16.95.11.7715 > App-LB.commplex-main: Flags [S], seq 1843765613, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:19.184636 IP App-LB.commplex-main > 10.16.95.11.7715: Flags [S.], seq 532877204, ack 1843765614, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:19.185753 IP 10.16.95.11.7714 > App-LB.commplex-main: Flags [P.], seq 1:662, ack 1, win 1028, length 661
+15:57:19.185793 IP App-LB.commplex-main > 10.16.95.11.7714: Flags [.], ack 662, win 497, length 0
+15:57:19.187215 IP App-LB.commplex-main > 10.16.95.11.7714: Flags [P.], seq 1:190, ack 662, win 497, length 189
+15:57:19.187254 IP App-LB.commplex-main > 10.16.95.11.7714: Flags [P.], seq 190:2710, ack 662, win 497, length 2520
+15:57:19.187260 IP App-LB.commplex-main > 10.16.95.11.7714: Flags [.], seq 2710:3970, ack 662, win 497, length 1260
+15:57:19.196310 IP 10.16.95.11.7715 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:19.197539 IP App-LB.commplex-main > 10.16.95.11.7714: Flags [FP.], seq 3970:4989, ack 662, win 497, length 1019
+15:57:19.206245 IP 10.16.95.11.7714 > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:57:19.206368 IP 10.16.95.11.7714 > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:57:19.216494 IP 10.16.95.11.7714 > App-LB.commplex-main: Flags [.], ack 4990, win 1024, length 0
+15:57:19.218847 IP 10.16.95.11.7714 > App-LB.commplex-main: Flags [F.], seq 662, ack 4990, win 1024, length 0
+15:57:19.218886 IP App-LB.commplex-main > 10.16.95.11.7714: Flags [.], ack 663, win 497, length 0
+15:57:19.255788 IP 10.16.95.11.7715 > App-LB.commplex-main: Flags [P.], seq 1:638, ack 1, win 1028, length 637
+15:57:19.255846 IP App-LB.commplex-main > 10.16.95.11.7715: Flags [.], ack 638, win 497, length 0
+15:57:19.258036 IP App-LB.commplex-main > 10.16.95.11.7715: Flags [P.], seq 1:279, ack 638, win 497, length 278
+15:57:19.258529 IP 10.16.95.11.7717 > App-LB.commplex-main: Flags [S], seq 173613817, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:19.258584 IP App-LB.commplex-main > 10.16.95.11.7717: Flags [S.], seq 3664344703, ack 173613818, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:19.268378 IP App-LB.commplex-main > 10.16.95.11.7715: Flags [F.], seq 279, ack 638, win 497, length 0
+15:57:19.270053 IP 10.16.95.11.7717 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:19.273244 IP 10.16.95.11.7717 > App-LB.commplex-main: Flags [P.], seq 1:621, ack 1, win 1028, length 620
+15:57:19.273290 IP App-LB.commplex-main > 10.16.95.11.7717: Flags [.], ack 621, win 498, length 0
+15:57:19.275202 IP App-LB.commplex-main > 10.16.95.11.7717: Flags [P.], seq 1:278, ack 621, win 498, length 277
+15:57:19.282198 IP 10.16.95.11.7715 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:19.283640 IP 10.16.95.11.7715 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:57:19.285498 IP App-LB.commplex-main > 10.16.95.11.7717: Flags [F.], seq 278, ack 621, win 498, length 0
+15:57:19.285982 IP 10.16.95.11.7715 > App-LB.commplex-main: Flags [F.], seq 638, ack 280, win 1027, length 0
+15:57:19.286007 IP App-LB.commplex-main > 10.16.95.11.7715: Flags [.], ack 639, win 497, length 0
+15:57:19.294299 IP 10.16.95.11.7717 > App-LB.commplex-main: Flags [F.], seq 621, ack 278, win 1027, length 0
+15:57:19.294345 IP App-LB.commplex-main > 10.16.95.11.7717: Flags [.], ack 622, win 498, length 0
+15:57:19.295961 IP 10.16.95.11.7717 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:19.311204 IP 10.16.95.11.7718 > App-LB.commplex-main: Flags [S], seq 2910101036, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:19.311264 IP App-LB.commplex-main > 10.16.95.11.7718: Flags [S.], seq 3035045204, ack 2910101037, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:19.320418 IP 10.16.95.11.7718 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:19.325551 IP 10.16.95.11.7718 > App-LB.commplex-main: Flags [P.], seq 1:513, ack 1, win 1028, length 512
+15:57:19.325594 IP App-LB.commplex-main > 10.16.95.11.7718: Flags [.], ack 513, win 501, length 0
+15:57:19.329049 IP App-LB.commplex-main > 10.16.95.11.7718: Flags [P.], seq 1:167, ack 513, win 501, length 166
+15:57:19.339374 IP App-LB.commplex-main > 10.16.95.11.7718: Flags [FP.], seq 167:931, ack 513, win 501, length 764
+15:57:19.347998 IP 10.16.95.11.7718 > App-LB.commplex-main: Flags [.], ack 931, win 1025, length 0
+15:57:19.356639 IP 10.16.95.11.7718 > App-LB.commplex-main: Flags [.], ack 932, win 1025, length 0
+15:57:19.356729 IP 10.16.95.11.7718 > App-LB.commplex-main: Flags [F.], seq 513, ack 932, win 1025, length 0
+15:57:19.356748 IP App-LB.commplex-main > 10.16.95.11.7718: Flags [.], ack 514, win 501, length 0
+15:57:21.052824 IP 10.16.95.11.7719 > App-LB.commplex-main: Flags [S], seq 4177827086, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:21.052880 IP App-LB.commplex-main > 10.16.95.11.7719: Flags [S.], seq 1632930470, ack 4177827087, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:21.061054 IP 10.16.95.11.7719 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:21.176093 IP 10.16.95.11.medimageportal > App-LB.commplex-main: Flags [S], seq 1530196041, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:21.176166 IP App-LB.commplex-main > 10.16.95.11.medimageportal: Flags [S.], seq 3310327797, ack 1530196042, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:21.177691 IP 10.16.95.11.7719 > App-LB.commplex-main: Flags [P.], seq 1:667, ack 1, win 1028, length 666
+15:57:21.177753 IP App-LB.commplex-main > 10.16.95.11.7719: Flags [.], ack 667, win 497, length 0
+15:57:21.179256 IP App-LB.commplex-main > 10.16.95.11.7719: Flags [P.], seq 1:190, ack 667, win 497, length 189
+15:57:21.179282 IP App-LB.commplex-main > 10.16.95.11.7719: Flags [P.], seq 190:2710, ack 667, win 497, length 2520
+15:57:21.179290 IP App-LB.commplex-main > 10.16.95.11.7719: Flags [.], seq 2710:3970, ack 667, win 497, length 1260
+15:57:21.186772 IP 10.16.95.11.medimageportal > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:21.189559 IP App-LB.commplex-main > 10.16.95.11.7719: Flags [FP.], seq 3970:4949, ack 667, win 497, length 979
+15:57:21.194039 IP 10.16.95.11.7719 > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:57:21.194039 IP 10.16.95.11.7719 > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:57:21.201961 IP 10.16.95.11.7719 > App-LB.commplex-main: Flags [.], ack 4950, win 1024, length 0
+15:57:21.202024 IP 10.16.95.11.7719 > App-LB.commplex-main: Flags [F.], seq 667, ack 4950, win 1024, length 0
+15:57:21.202043 IP App-LB.commplex-main > 10.16.95.11.7719: Flags [.], ack 668, win 497, length 0
+15:57:21.224062 IP 10.16.95.11.medimageportal > App-LB.commplex-main: Flags [P.], seq 1:635, ack 1, win 1028, length 634
+15:57:21.224106 IP App-LB.commplex-main > 10.16.95.11.medimageportal: Flags [.], ack 635, win 497, length 0
+15:57:21.225805 IP App-LB.commplex-main > 10.16.95.11.medimageportal: Flags [P.], seq 1:279, ack 635, win 497, length 278
+15:57:21.225819 IP 10.16.95.11.7722 > App-LB.commplex-main: Flags [S], seq 2506032979, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:21.225862 IP App-LB.commplex-main > 10.16.95.11.7722: Flags [S.], seq 1503198878, ack 2506032980, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:21.234030 IP 10.16.95.11.7722 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:21.236094 IP App-LB.commplex-main > 10.16.95.11.medimageportal: Flags [F.], seq 279, ack 635, win 497, length 0
+15:57:21.237859 IP 10.16.95.11.7722 > App-LB.commplex-main: Flags [P.], seq 1:618, ack 1, win 1028, length 617
+15:57:21.237908 IP App-LB.commplex-main > 10.16.95.11.7722: Flags [.], ack 618, win 498, length 0
+15:57:21.240001 IP App-LB.commplex-main > 10.16.95.11.7722: Flags [P.], seq 1:278, ack 618, win 498, length 277
+15:57:21.243088 IP 10.16.95.11.medimageportal > App-LB.commplex-main: Flags [F.], seq 635, ack 279, win 1027, length 0
+15:57:21.243137 IP App-LB.commplex-main > 10.16.95.11.medimageportal: Flags [.], ack 636, win 497, length 0
+15:57:21.244669 IP 10.16.95.11.medimageportal > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:57:21.250377 IP App-LB.commplex-main > 10.16.95.11.7722: Flags [F.], seq 278, ack 618, win 498, length 0
+15:57:21.261388 IP 10.16.95.11.7722 > App-LB.commplex-main: Flags [F.], seq 618, ack 278, win 1027, length 0
+15:57:21.261443 IP App-LB.commplex-main > 10.16.95.11.7722: Flags [.], ack 619, win 498, length 0
+15:57:21.263238 IP 10.16.95.11.7722 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:21.274562 IP 10.16.95.11.7723 > App-LB.commplex-main: Flags [S], seq 3245011102, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:21.274631 IP App-LB.commplex-main > 10.16.95.11.7723: Flags [S.], seq 1569634874, ack 3245011103, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:21.311366 IP 10.16.95.11.7723 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:21.313636 IP 10.16.95.11.7723 > App-LB.commplex-main: Flags [P.], seq 1:507, ack 1, win 1028, length 506
+15:57:21.313674 IP App-LB.commplex-main > 10.16.95.11.7723: Flags [.], ack 507, win 501, length 0
+15:57:21.317111 IP App-LB.commplex-main > 10.16.95.11.7723: Flags [P.], seq 1:168, ack 507, win 501, length 167
+15:57:21.317148 IP App-LB.commplex-main > 10.16.95.11.7723: Flags [P.], seq 168:2688, ack 507, win 501, length 2520
+15:57:21.327452 IP App-LB.commplex-main > 10.16.95.11.7723: Flags [FP.], seq 2688:2911, ack 507, win 501, length 223
+15:57:21.329763 IP 10.16.95.11.7723 > App-LB.commplex-main: Flags [.], ack 1428, win 1028, length 0
+15:57:21.336101 IP 10.16.95.11.7723 > App-LB.commplex-main: Flags [.], ack 2911, win 1028, length 0
+15:57:21.339832 IP 10.16.95.11.7723 > App-LB.commplex-main: Flags [.], ack 2912, win 1028, length 0
+15:57:21.340616 IP 10.16.95.11.7723 > App-LB.commplex-main: Flags [F.], seq 507, ack 2912, win 1028, length 0
+15:57:21.340642 IP App-LB.commplex-main > 10.16.95.11.7723: Flags [.], ack 508, win 501, length 0
+15:57:22.100594 IP 10.16.95.11.nsdeepfreezectl > App-LB.commplex-main: Flags [S], seq 2139031620, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:22.100661 IP App-LB.commplex-main > 10.16.95.11.nsdeepfreezectl: Flags [S.], seq 371035183, ack 2139031621, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:22.108792 IP 10.16.95.11.nsdeepfreezectl > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:22.231097 IP 10.16.95.11.nitrogen > App-LB.commplex-main: Flags [S], seq 1019985670, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:22.231162 IP App-LB.commplex-main > 10.16.95.11.nitrogen: Flags [S.], seq 1430898069, ack 1019985671, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:22.232778 IP 10.16.95.11.nsdeepfreezectl > App-LB.commplex-main: Flags [P.], seq 1:669, ack 1, win 1028, length 668
+15:57:22.232823 IP App-LB.commplex-main > 10.16.95.11.nsdeepfreezectl: Flags [.], ack 669, win 497, length 0
+15:57:22.234433 IP App-LB.commplex-main > 10.16.95.11.nsdeepfreezectl: Flags [P.], seq 1:190, ack 669, win 497, length 189
+15:57:22.234490 IP App-LB.commplex-main > 10.16.95.11.nsdeepfreezectl: Flags [P.], seq 190:2710, ack 669, win 497, length 2520
+15:57:22.234497 IP App-LB.commplex-main > 10.16.95.11.nsdeepfreezectl: Flags [.], seq 2710:3970, ack 669, win 497, length 1260
+15:57:22.241463 IP 10.16.95.11.nitrogen > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:22.244815 IP App-LB.commplex-main > 10.16.95.11.nsdeepfreezectl: Flags [FP.], seq 3970:4327, ack 669, win 497, length 357
+15:57:22.251520 IP 10.16.95.11.nsdeepfreezectl > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:57:22.251602 IP 10.16.95.11.nsdeepfreezectl > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:57:22.255191 IP 10.16.95.11.nsdeepfreezectl > App-LB.commplex-main: Flags [.], ack 4328, win 1027, length 0
+15:57:22.256471 IP 10.16.95.11.nsdeepfreezectl > App-LB.commplex-main: Flags [F.], seq 669, ack 4328, win 1027, length 0
+15:57:22.256495 IP App-LB.commplex-main > 10.16.95.11.nsdeepfreezectl: Flags [.], ack 670, win 497, length 0
+15:57:22.281741 IP 10.16.95.11.nitrogen > App-LB.commplex-main: Flags [P.], seq 1:640, ack 1, win 1028, length 639
+15:57:22.281808 IP App-LB.commplex-main > 10.16.95.11.nitrogen: Flags [.], ack 640, win 497, length 0
+15:57:22.282755 IP 10.16.95.11.trident-data > App-LB.commplex-main: Flags [S], seq 2947018882, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:22.282796 IP App-LB.commplex-main > 10.16.95.11.trident-data: Flags [S.], seq 1864856738, ack 2947018883, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:22.283548 IP App-LB.commplex-main > 10.16.95.11.nitrogen: Flags [P.], seq 1:279, ack 640, win 497, length 278
+15:57:22.292081 IP 10.16.95.11.trident-data > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:22.293837 IP App-LB.commplex-main > 10.16.95.11.nitrogen: Flags [F.], seq 279, ack 640, win 497, length 0
+15:57:22.296254 IP 10.16.95.11.trident-data > App-LB.commplex-main: Flags [P.], seq 1:623, ack 1, win 1028, length 622
+15:57:22.296300 IP App-LB.commplex-main > 10.16.95.11.trident-data: Flags [.], ack 623, win 498, length 0
+15:57:22.297849 IP App-LB.commplex-main > 10.16.95.11.trident-data: Flags [P.], seq 1:278, ack 623, win 498, length 277
+15:57:22.303614 IP 10.16.95.11.nitrogen > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:22.304263 IP 10.16.95.11.nitrogen > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:57:22.304375 IP 10.16.95.11.nitrogen > App-LB.commplex-main: Flags [F.], seq 640, ack 280, win 1027, length 0
+15:57:22.304395 IP App-LB.commplex-main > 10.16.95.11.nitrogen: Flags [.], ack 641, win 497, length 0
+15:57:22.308164 IP App-LB.commplex-main > 10.16.95.11.trident-data: Flags [F.], seq 278, ack 623, win 498, length 0
+15:57:22.316640 IP 10.16.95.11.trident-data > App-LB.commplex-main: Flags [F.], seq 623, ack 278, win 1027, length 0
+15:57:22.316693 IP App-LB.commplex-main > 10.16.95.11.trident-data: Flags [.], ack 624, win 498, length 0
+15:57:22.318501 IP 10.16.95.11.trident-data > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:22.347001 IP 10.16.95.11.osvr > App-LB.commplex-main: Flags [S], seq 470124966, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:22.347066 IP App-LB.commplex-main > 10.16.95.11.osvr: Flags [S.], seq 3838334316, ack 470124967, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:22.359522 IP 10.16.95.11.osvr > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:22.364101 IP 10.16.95.11.osvr > App-LB.commplex-main: Flags [P.], seq 1:517, ack 1, win 1028, length 516
+15:57:22.364166 IP App-LB.commplex-main > 10.16.95.11.osvr: Flags [.], ack 517, win 501, length 0
+15:57:22.367660 IP App-LB.commplex-main > 10.16.95.11.osvr: Flags [P.], seq 1:168, ack 517, win 501, length 167
+15:57:22.367720 IP App-LB.commplex-main > 10.16.95.11.osvr: Flags [P.], seq 168:2688, ack 517, win 501, length 2520
+15:57:22.378078 IP App-LB.commplex-main > 10.16.95.11.osvr: Flags [FP.], seq 2688:2884, ack 517, win 501, length 196
+15:57:22.380538 IP 10.16.95.11.osvr > App-LB.commplex-main: Flags [.], ack 1428, win 1028, length 0
+15:57:22.385809 IP 10.16.95.11.osvr > App-LB.commplex-main: Flags [.], ack 2884, win 1028, length 0
+15:57:22.389675 IP 10.16.95.11.osvr > App-LB.commplex-main: Flags [.], ack 2885, win 1028, length 0
+15:57:22.391547 IP 10.16.95.11.osvr > App-LB.commplex-main: Flags [F.], seq 517, ack 2885, win 1028, length 0
+15:57:22.391595 IP App-LB.commplex-main > 10.16.95.11.osvr: Flags [.], ack 518, win 501, length 0
+15:57:23.715227 IP 10.16.95.11.7729 > App-LB.commplex-main: Flags [S], seq 839087048, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:23.715286 IP App-LB.commplex-main > 10.16.95.11.7729: Flags [S.], seq 1148613826, ack 839087049, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:23.723321 IP 10.16.95.11.7729 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:23.859063 IP 10.16.95.11.7730 > App-LB.commplex-main: Flags [S], seq 3945895859, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:23.859130 IP App-LB.commplex-main > 10.16.95.11.7730: Flags [S.], seq 3254196902, ack 3945895860, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:23.862369 IP 10.16.95.11.7729 > App-LB.commplex-main: Flags [P.], seq 1:664, ack 1, win 1028, length 663
+15:57:23.862419 IP App-LB.commplex-main > 10.16.95.11.7729: Flags [.], ack 664, win 497, length 0
+15:57:23.863939 IP App-LB.commplex-main > 10.16.95.11.7729: Flags [P.], seq 1:190, ack 664, win 497, length 189
+15:57:23.863974 IP App-LB.commplex-main > 10.16.95.11.7729: Flags [P.], seq 190:2710, ack 664, win 497, length 2520
+15:57:23.863980 IP App-LB.commplex-main > 10.16.95.11.7729: Flags [.], seq 2710:3970, ack 664, win 497, length 1260
+15:57:23.868381 IP 10.16.95.11.7730 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:23.874334 IP App-LB.commplex-main > 10.16.95.11.7729: Flags [FP.], seq 3970:5087, ack 664, win 497, length 1117
+15:57:23.874508 IP 10.16.95.11.7729 > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:57:23.878281 IP 10.16.95.11.7729 > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:57:23.890574 IP 10.16.95.11.7729 > App-LB.commplex-main: Flags [.], ack 5088, win 1024, length 0
+15:57:23.890986 IP 10.16.95.11.7729 > App-LB.commplex-main: Flags [F.], seq 664, ack 5088, win 1024, length 0
+15:57:23.891021 IP App-LB.commplex-main > 10.16.95.11.7729: Flags [.], ack 665, win 497, length 0
+15:57:23.934629 IP 10.16.95.11.7730 > App-LB.commplex-main: Flags [P.], seq 1:630, ack 1, win 1028, length 629
+15:57:23.934682 IP App-LB.commplex-main > 10.16.95.11.7730: Flags [.], ack 630, win 497, length 0
+15:57:23.936225 IP App-LB.commplex-main > 10.16.95.11.7730: Flags [P.], seq 1:279, ack 630, win 497, length 278
+15:57:23.940560 IP 10.16.95.11.7732 > App-LB.commplex-main: Flags [S], seq 3333786150, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:23.940612 IP App-LB.commplex-main > 10.16.95.11.7732: Flags [S.], seq 2683416065, ack 3333786151, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:23.946492 IP App-LB.commplex-main > 10.16.95.11.7730: Flags [F.], seq 279, ack 630, win 497, length 0
+15:57:23.949572 IP 10.16.95.11.7732 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:23.953260 IP 10.16.95.11.7732 > App-LB.commplex-main: Flags [P.], seq 1:613, ack 1, win 1028, length 612
+15:57:23.953353 IP App-LB.commplex-main > 10.16.95.11.7732: Flags [.], ack 613, win 498, length 0
+15:57:23.954065 IP 10.16.95.11.7730 > App-LB.commplex-main: Flags [F.], seq 630, ack 279, win 1027, length 0
+15:57:23.954087 IP App-LB.commplex-main > 10.16.95.11.7730: Flags [.], ack 631, win 497, length 0
+15:57:23.954639 IP 10.16.95.11.7730 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:57:23.955184 IP App-LB.commplex-main > 10.16.95.11.7732: Flags [P.], seq 1:278, ack 613, win 498, length 277
+15:57:23.965515 IP App-LB.commplex-main > 10.16.95.11.7732: Flags [F.], seq 278, ack 613, win 498, length 0
+15:57:23.973661 IP 10.16.95.11.7732 > App-LB.commplex-main: Flags [F.], seq 613, ack 278, win 1027, length 0
+15:57:23.973707 IP App-LB.commplex-main > 10.16.95.11.7732: Flags [.], ack 614, win 498, length 0
+15:57:23.980014 IP 10.16.95.11.7732 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:23.992495 IP 10.16.95.11.7733 > App-LB.commplex-main: Flags [S], seq 3669241354, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:23.992554 IP App-LB.commplex-main > 10.16.95.11.7733: Flags [S.], seq 3651630857, ack 3669241355, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:24.001755 IP 10.16.95.11.7733 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:24.005695 IP 10.16.95.11.7733 > App-LB.commplex-main: Flags [P.], seq 1:505, ack 1, win 1028, length 504
+15:57:24.005751 IP App-LB.commplex-main > 10.16.95.11.7733: Flags [.], ack 505, win 501, length 0
+15:57:24.011480 IP App-LB.commplex-main > 10.16.95.11.7733: Flags [P.], seq 1:168, ack 505, win 501, length 167
+15:57:24.021757 IP App-LB.commplex-main > 10.16.95.11.7733: Flags [FP.], seq 168:1263, ack 505, win 501, length 1095
+15:57:24.031771 IP 10.16.95.11.7733 > App-LB.commplex-main: Flags [.], ack 1263, win 1028, length 0
+15:57:24.035914 IP 10.16.95.11.7733 > App-LB.commplex-main: Flags [.], ack 1264, win 1028, length 0
+15:57:24.037098 IP 10.16.95.11.7733 > App-LB.commplex-main: Flags [F.], seq 505, ack 1264, win 1028, length 0
+15:57:24.037124 IP App-LB.commplex-main > 10.16.95.11.7733: Flags [.], ack 506, win 501, length 0
+15:57:25.377046 IP 10.16.95.11.smip > App-LB.commplex-main: Flags [S], seq 3685141709, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:25.377108 IP App-LB.commplex-main > 10.16.95.11.smip: Flags [S.], seq 3138811670, ack 3685141710, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:25.386765 IP 10.16.95.11.smip > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:25.483063 IP 10.16.95.11.7735 > App-LB.commplex-main: Flags [S], seq 3281990675, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:25.483128 IP App-LB.commplex-main > 10.16.95.11.7735: Flags [S.], seq 1867276857, ack 3281990676, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:25.484079 IP 10.16.95.11.smip > App-LB.commplex-main: Flags [P.], seq 1:654, ack 1, win 1028, length 653
+15:57:25.484143 IP App-LB.commplex-main > 10.16.95.11.smip: Flags [.], ack 654, win 497, length 0
+15:57:25.485981 IP App-LB.commplex-main > 10.16.95.11.smip: Flags [P.], seq 1:190, ack 654, win 497, length 189
+15:57:25.486020 IP App-LB.commplex-main > 10.16.95.11.smip: Flags [P.], seq 190:2710, ack 654, win 497, length 2520
+15:57:25.486029 IP App-LB.commplex-main > 10.16.95.11.smip: Flags [.], seq 2710:3970, ack 654, win 497, length 1260
+15:57:25.491200 IP 10.16.95.11.7735 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:25.496372 IP App-LB.commplex-main > 10.16.95.11.smip: Flags [FP.], seq 3970:5087, ack 654, win 497, length 1117
+15:57:25.496412 IP 10.16.95.11.smip > App-LB.commplex-main: Flags [.], ack 1450, win 1028, length 0
+15:57:25.496972 IP 10.16.95.11.smip > App-LB.commplex-main: Flags [.], ack 3970, win 1028, length 0
+15:57:25.506770 IP 10.16.95.11.smip > App-LB.commplex-main: Flags [.], ack 5088, win 1024, length 0
+15:57:25.508870 IP 10.16.95.11.smip > App-LB.commplex-main: Flags [F.], seq 654, ack 5088, win 1024, length 0
+15:57:25.508914 IP App-LB.commplex-main > 10.16.95.11.smip: Flags [.], ack 655, win 497, length 0
+15:57:25.539799 IP 10.16.95.11.7737 > App-LB.commplex-main: Flags [S], seq 392621018, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:25.539852 IP App-LB.commplex-main > 10.16.95.11.7737: Flags [S.], seq 1195462128, ack 392621019, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:25.541170 IP 10.16.95.11.7735 > App-LB.commplex-main: Flags [P.], seq 1:630, ack 1, win 1028, length 629
+15:57:25.541210 IP App-LB.commplex-main > 10.16.95.11.7735: Flags [.], ack 630, win 497, length 0
+15:57:25.542978 IP App-LB.commplex-main > 10.16.95.11.7735: Flags [P.], seq 1:279, ack 630, win 497, length 278
+15:57:25.549787 IP 10.16.95.11.7737 > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:25.553275 IP App-LB.commplex-main > 10.16.95.11.7735: Flags [F.], seq 279, ack 630, win 497, length 0
+15:57:25.558116 IP 10.16.95.11.7737 > App-LB.commplex-main: Flags [P.], seq 1:613, ack 1, win 1028, length 612
+15:57:25.558164 IP App-LB.commplex-main > 10.16.95.11.7737: Flags [.], ack 613, win 498, length 0
+15:57:25.559691 IP App-LB.commplex-main > 10.16.95.11.7737: Flags [P.], seq 1:278, ack 613, win 498, length 277
+15:57:25.562132 IP 10.16.95.11.7735 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:25.562235 IP 10.16.95.11.7735 > App-LB.commplex-main: Flags [.], ack 280, win 1027, length 0
+15:57:25.563013 IP 10.16.95.11.7735 > App-LB.commplex-main: Flags [F.], seq 630, ack 280, win 1027, length 0
+15:57:25.563034 IP App-LB.commplex-main > 10.16.95.11.7735: Flags [.], ack 631, win 497, length 0
+15:57:25.570097 IP App-LB.commplex-main > 10.16.95.11.7737: Flags [F.], seq 278, ack 613, win 498, length 0
+15:57:25.578694 IP 10.16.95.11.7737 > App-LB.commplex-main: Flags [F.], seq 613, ack 278, win 1027, length 0
+15:57:25.578738 IP App-LB.commplex-main > 10.16.95.11.7737: Flags [.], ack 614, win 498, length 0
+15:57:25.579414 IP 10.16.95.11.7737 > App-LB.commplex-main: Flags [.], ack 279, win 1027, length 0
+15:57:25.588387 IP 10.16.95.11.aiagent > App-LB.commplex-main: Flags [S], seq 1053962808, win 65520, options [mss 1260,nop,wscale 8,nop,nop,sackOK], length 0
+15:57:25.588444 IP App-LB.commplex-main > 10.16.95.11.aiagent: Flags [S.], seq 1158463029, ack 1053962809, win 64240, options [mss 1460,nop,nop,sackOK,nop,wscale 7], length 0
+15:57:25.600468 IP 10.16.95.11.aiagent > App-LB.commplex-main: Flags [.], ack 1, win 1028, length 0
+15:57:25.605461 IP 10.16.95.11.aiagent > App-LB.commplex-main: Flags [P.], seq 1:505, ack 1, win 1028, length 504
+15:57:25.605518 IP App-LB.commplex-main > 10.16.95.11.aiagent: Flags [.], ack 505, win 501, length 0
+15:57:25.611057 IP App-LB.commplex-main > 10.16.95.11.aiagent: Flags [P.], seq 1:168, ack 505, win 501, length 167
+15:57:25.621393 IP App-LB.commplex-main > 10.16.95.11.aiagent: Flags [FP.], seq 168:1263, ack 505, win 501, length 1095
+15:57:25.631454 IP 10.16.95.11.aiagent > App-LB.commplex-main: Flags [.], ack 1263, win 1028, length 0
+15:57:25.636567 IP 10.16.95.11.aiagent > App-LB.commplex-main: Flags [.], ack 1264, win 1028, length 0
+15:57:25.637835 IP 10.16.95.11.aiagent > App-LB.commplex-main: Flags [F.], seq 505, ack 1264, win 1028, length 0
+15:57:25.637874 IP App-LB.commplex-main > 10.16.95.11.aiagent: Flags [.], ack 506, win 501, length 0
+

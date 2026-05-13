@@ -1,0 +1,22 @@
+<table class="table table-striped">
+  <tr>
+    <th>Name</th>
+    <th>Version</th>
+    <th>Publisher</th>
+    <th>Installed Date</th>
+  </tr>
+
+  {% for a in apps %}
+  <tr>
+    <td>{{ a.display_name }}</td>
+    <td>{{ a.display_version }}</td>
+    <td>{{ a.publisher }}</td>
+    <td>{{ a.install_date }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% if not apps %}
+<div class="alert alert-warning">No installed applications</div>
+{% endif %}
+

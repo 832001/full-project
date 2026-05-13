@@ -1,0 +1,43 @@
+---
+- name: Collect last login info from all Windows servers
+  hosts: windows
+  gather_facts: no
+  vars:
+    output_csv: "./all_servers_last_login.csv"
+
+  tasks:
+
+    - name: Get hostname of server
+      win_shell: hostname
+      register: win_hostname
+      changed_when: false
+
+    - name: Query last login times in human-readable format
+      win_shell: |
+        $hostname = "{{ win_hostname.stdout }}"
+        Get-WmiObject -Class Win32_NetworkLoginProfile |
+        ForEach-Object {
+            $last = if ($_.LastLogon) {
+                [System.Management.ManagementDateTimeConverter]::ToDateTime($_.LastLogon)
+            } else { "" }
+            # Output CSV line: Hostname,User,LastLogon
+            "$hostname,$($_.Name),$last"
+        }
+      register: login_human
+      changed_when: false
+
+    - name: Write header if CSV does not exist
+      delegate_to: localhost
+      run_once: true
+      copy:
+        dest: "{{ output_csv }}"
+        content: "Server,User,LastLogon\n"
+      when: not lookup('file', output_csv, errors='ignore')
+
+    - name: Append server login info to CSV
+      delegate_to: localhost
+      lineinfile:
+        path: "{{ output_csv }}"
+        line: "{{ item }}"
+        insertafter: EOF
+      loop: "{{ login_human.stdout_lines }}"

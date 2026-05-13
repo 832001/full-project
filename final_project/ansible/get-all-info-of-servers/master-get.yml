@@ -1,0 +1,10 @@
+---
+# master-get.yml
+# Master playbook to run all Windows info playbooks
+
+- import_playbook: get_cpu_memory_info/get_cpu_memory_infoV6.yml
+- import_playbook: get_services_info/get_service_infoV4.yml
+- import_playbook: get_last_login/get_last_login-V11.yml
+- import_playbook: get_server_info/get-info-V6.yml
+- import_playbook: get-add-delete-user/get_users.yml
+- import_playbook: insert_info_DB.yml

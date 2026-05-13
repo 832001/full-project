@@ -1,0 +1,19 @@
+---
+- name: Get last login info from Windows servers
+  hosts: windows
+  gather_facts: no
+
+  tasks:
+
+    - name: Query last login times using WMI
+      win_shell: |
+        Get-WmiObject -Class Win32_NetworkLoginProfile |
+        Select-Object Name, LastLogon |
+        ConvertTo-Json
+      register: login_raw
+
+    - name: Save output to control node
+      copy:
+        content: "{{ login_raw.stdout }}"
+        dest: "./last_login_{{ inventory_hostname }}.json"
+      delegate_to: localhost

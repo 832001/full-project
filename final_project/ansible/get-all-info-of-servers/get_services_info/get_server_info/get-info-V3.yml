@@ -1,0 +1,94 @@
+---
+- name: Collect system and application info from Windows hosts
+  hosts: windows
+  gather_facts: no
+  vars:
+    local_tmp_dir: /tmp/winrm_output
+    remote_log_dir: /var/log/ansible_output
+
+  tasks:
+
+    - name: Ensure output directory exists on control node
+      file:
+        path: "{{ local_tmp_dir }}"
+        state: directory
+        mode: '0755'
+      delegate_to: 10.20.27.115
+      run_once: yes
+
+    - name: Collect system, disk, and app info
+      win_shell: |
+        $os = Get-CimInstance Win32_OperatingSystem
+        $cs = Get-CimInstance Win32_ComputerSystem
+        $cpu = Get-CimInstance Win32_Processor
+
+        # Collect ALL disks
+        $allDisks = Get-CimInstance Win32_LogicalDisk |
+                    Where-Object { $_.DriveType -eq 3 } |
+                    Select-Object DeviceID,
+                                  @{Name="SizeGB";Expression={[math]::Round($_.Size / 1GB, 2)}},
+                                  @{Name="FreeGB";Expression={[math]::Round($_.FreeSpace / 1GB, 2)}},
+                                  FileSystem,
+                                  VolumeName
+
+        # Get IP address
+        $ip = (Get-NetIPAddress -AddressFamily IPv4 |
+              Where-Object { $_.IPAddress -notlike '127.*' -and $_.InterfaceAlias -notlike '*Loopback*' -and $_.PrefixOrigin -ne 'WellKnown' } |
+              Select-Object -First 1 -ExpandProperty IPAddress)
+
+        # Total physical memory (real RAM)
+        $TotalMemoryGB = (Get-CimInstance Win32_PhysicalMemory |
+                          Measure-Object -Property Capacity -Sum).Sum / 1GB
+
+        # Installed applications
+        $apps = Get-ItemProperty HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*,
+                                    HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* |
+                Where-Object { $_.DisplayName } |
+                Select-Object @{Name="ComputerName";Expression={$env:COMPUTERNAME}},
+                              @{Name="IPAddress";Expression={$ip}},
+                              DisplayName, DisplayVersion, Publisher, InstallDate
+
+        # System object
+        $sysInfo = [PSCustomObject]@{
+          ComputerName      = $env:COMPUTERNAME
+          IPAddress         = $ip
+          OS                = $os.Caption
+          UptimeDays        = ((Get-Date) - $os.LastBootUpTime).Days
+          MemoryGB          = [math]::Round($TotalMemoryGB, 2)
+          LogicalProcessors = $cpu.NumberOfLogicalProcessors
+        }
+
+        # Final result with System + Disks + Apps
+        $result = @{
+          System = $sysInfo
+          Disks  = $allDisks
+          Apps   = $apps
+        }
+
+        $result | ConvertTo-Json -Depth 6
+      register: collected_data
+
+    - name: Save JSON result locally on control node
+      copy:
+        content: "{{ collected_data.stdout }}"
+        dest: "{{ local_tmp_dir }}/{{ inventory_hostname }}.json"
+      delegate_to: 10.20.27.115
+
+
+- name: Convert all JSON output to CSV on log server
+  hosts: logserver
+  gather_facts: no
+  vars:
+    remote_log_dir: /tmp/winrm_output
+
+  tasks:
+    - name: Ensure log directory exists
+      file:
+        path: "{{ remote_log_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Run Python script to convert JSON to CSV
+      command: python3 /root/scripts/json_to_csv.py {{ remote_log_dir }}
+      args:
+        chdir: /root/scripts

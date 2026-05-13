@@ -1,0 +1,23 @@
+{% if system %}
+<table class="table table-striped">
+  <tr>
+    <th>Computer Name</th>
+    <th>IP</th>
+    <th>OS</th>
+    <th>CPU Cores</th>
+    <th>Memory (GB)</th>
+    <th>Uptime (Days)</th>
+  </tr>
+  <tr>
+    <td>{{ system.computer_name }}</td>
+    <td>{{ system.ip_address }}</td>
+    <td>{{ system.os }}</td>
+    <td>{{ system.logical_processors }}</td>
+    <td>{{ system.memory_gb }}</td>
+    <td>{{ system.uptime_days }}</td>
+  </tr>
+</table>
+{% else %}
+<div class="alert alert-warning">No system data for this run</div>
+{% endif %}
+

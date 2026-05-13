@@ -1,0 +1,63 @@
+  <link rel="stylesheet"
+        href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+
+<h3>📤 Export Center</h3>
+
+<form method="post" class="mt-3">
+
+  <!-- SERVER -->
+  <div class="mb-3">
+    <label class="form-label">Target Server</label>
+    <select name="server_id" class="form-select">
+      <option value="all">🌐 All Servers</option>
+      {% for s in servers %}
+        <option value="{{ s.server_id }}">{{ s.server_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <!-- RUN MODE -->
+  <div class="mb-3">
+    <label class="form-label">⏱ Export by Run / Date</label>
+
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="run_mode" value="latest" checked>
+      <label class="form-check-label">Latest Run</label>
+    </div>
+
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="run_mode" value="run_id">
+      <label class="form-check-label">Specific Run ID</label>
+      <input type="number" name="run_id" class="form-control mt-1">
+    </div>
+
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="run_mode" value="date_range">
+      <label class="form-check-label">Date Range</label>
+      <div class="row mt-1">
+        <div class="col">
+          <input type="date" name="date_from" class="form-control">
+        </div>
+        <div class="col">
+          <input type="date" name="date_to" class="form-control">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATASETS -->
+  <div class="mb-3">
+    <label class="form-label">📦 Data to Export</label>
+    {% for d in ["system","disks","users","services","apps","network"] %}
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" name="datasets" value="{{ d }}">
+      <label class="form-check-label">{{ d|capitalize }}</label>
+    </div>
+    {% endfor %}
+  </div>
+
+  <button class="btn btn-primary">
+    ⬇ Export CSV + Charts
+  </button>
+</form>
+

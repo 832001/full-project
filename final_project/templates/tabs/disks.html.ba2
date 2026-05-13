@@ -1,0 +1,94 @@
+<script src="/static/vendor/chartjs/dist/chart.umd.min.js"></script>
+<table class="table table-striped">
+  <tr>
+    <th>Device</th>
+    <th>Filesystem</th>
+    <th>Volume</th>
+    <th>Total (GB)</th>
+    <th>Free (GB)</th>
+    <th>Used (GB)</th>
+  </tr>
+
+  {% for d in disks %}
+  <tr>
+    <td>{{ d.device_id }}</td>
+    <td>{{ d.filesystem }}</td>
+    <td>{{ d.volume_name }}</td>
+    <td>{{ d.size_gb }}</td>
+    <td>{{ d.free_gb }}</td>
+    <td>{{ d.size_gb - d.free_gb }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h5 class="mb-3">Disk Usage Comparison (Current vs Previous Run)</h5>
+<canvas id="diskCompareChart" height="120"></canvas>
+<hr>
+
+<script>
+(function () {
+
+  console.log("DISK CHART JS LOADED");
+
+  const ctx = document.getElementById("diskCompareChart");
+  if (!ctx) {
+    console.error("Canvas not found");
+    return;
+  }
+
+  const currentDisks = {
+    {% for d in disks %}
+      "{{ d.device_id }}": {
+        used: {{ (d.size_gb - d.free_gb) | round(2) }},
+        free: {{ d.free_gb | round(2) }}
+      },
+    {% endfor %}
+  };
+
+  const labels = Object.keys(currentDisks);
+  if (!labels.length) {
+    console.warn("No disk data");
+    return;
+  }
+
+  const used = labels.map(d => currentDisks[d].used);
+  const free = labels.map(d => currentDisks[d].free);
+
+  new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: "Used (GB)",
+          data: used
+        },
+        {
+          label: "Free (GB)",
+          data: free
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          title: {
+            display: true,
+            text: "GB"
+          }
+        }
+      }
+    }
+  });
+
+})();
+</script>
+
+
+
+
+{% if not disks %}
+<div class="alert alert-warning">No disk data</div>
+{% endif %}
+

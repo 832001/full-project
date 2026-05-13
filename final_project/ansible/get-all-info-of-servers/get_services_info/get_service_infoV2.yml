@@ -1,0 +1,43 @@
+---
+- name: Collect all Windows services into JSON and CSV
+  hosts: windows:windows_workgroup
+  gather_facts: no
+
+  tasks:
+
+    - name: Get services with hostname column
+      win_shell: |
+        $hostname = $env:COMPUTERNAME
+        $services = Get-Service | Select-Object Name,DisplayName,Status,StartType,ServiceType
+        # Add hostname column to each object
+        $services_with_host = $services | ForEach-Object {
+            $_ | Add-Member -NotePropertyName Hostname -NotePropertyValue $hostname -PassThru
+        }
+        $json = $services_with_host | ConvertTo-Json -Depth 5
+        $csv  = $services_with_host | ConvertTo-Csv -NoTypeInformation
+        Write-Output "===JSON==="
+        Write-Output $json
+        Write-Output "===CSV==="
+        Write-Output $csv
+      register: service_output
+
+    - name: Extract JSON
+      set_fact:
+        service_json: "{{ service_output.stdout.split('===CSV===')[0].replace('===JSON===','') }}"
+
+    - name: Extract CSV
+      set_fact:
+        service_csv: "{{ service_output.stdout.split('===CSV===')[1] }}"
+
+    - name: Save JSON file
+      copy:
+        content: "{{ service_json }}"
+        dest: "/tmp/winrm_output/service_info/{{ inventory_hostname }}_services.json"
+      delegate_to: 10.20.27.115
+
+    - name: Save CSV file
+      copy:
+        content: "{{ service_csv }}"
+        dest: "/tmp/winrm_output/service_info/{{ inventory_hostname }}_services.csv"
+      delegate_to: 10.20.27.115
+

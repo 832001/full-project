@@ -1,0 +1,37 @@
+<table class="table table-striped">
+  <tr>
+    <th>Interface</th>
+    <th>Description</th>
+    <th>MAC</th>
+    <th>Status</th>
+    <th>Link Speed</th>
+    <th>MTU</th>
+    <th>DHCP Enabled</th>
+    <th>IPv4</th>
+    <th>IPv6</th>
+    <th>DNS</th>
+    <th>Getway</th>
+  </tr>
+
+  {% for n in network %}
+  <tr>
+    <td>{{ n.interface_alias }}</td>
+    <td>{{ n.description }}</td>
+    <td>{{ n.mac_address }}</td>
+    <td>{{ n.status }}</td>
+    <td>{{ n.link_speed }}</td>
+    <td>{{ n.mtu }}</td>
+    <td>{{ n.dhcp_enabled }}</td>
+    <td>{{ n.ipv4 }}</td>
+    <td>{{ n.ipv6 }}</td>
+    <td>{{ n.dns }}</td>
+    <td>{{ n.gateway }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% if not network %}
+<div class="alert alert-warning">No network data</div>
+{% endif %}
+
+

@@ -1,0 +1,90 @@
+- name: Export Windows Local, Admin, and RDP Users in Flattened Format
+  hosts: windows
+  gather_facts: no
+
+  tasks:
+
+    - name: Collect flattened user/group membership info
+      win_shell: |
+        $ComputerName = $env:COMPUTERNAME
+        $IPAddress = (Get-NetIPAddress -AddressFamily IPv4 |
+                     Where-Object { $_.IPAddress -notlike '127.*' -and $_.PrefixOrigin -ne 'WellKnown' } |
+                     Select-Object -First 1 -ExpandProperty IPAddress)
+
+        $LocalUsers = Get-LocalUser | Select-Object -ExpandProperty Name
+        $AdminUsers = @()
+        $RDPUsers = @()
+
+        try {
+            $AdminUsers = Get-LocalGroupMember -Group "Administrators" | Select-Object -ExpandProperty Name
+        } catch {
+            $AdminUsers = @()
+        }
+
+        try {
+            $RDPUsers = Get-LocalGroupMember -Group "Remote Desktop Users" | Select-Object -ExpandProperty Name
+        } catch {
+            $RDPUsers = @()
+        }
+
+        $output = @()
+
+        foreach ($user in $LocalUsers) {
+            $output += [PSCustomObject]@{
+                ComputerName   = $ComputerName
+                IPAddress      = $IPAddress
+                LocalUsers     = $user
+                AdminUsers     = ''
+                RDPUsers       = ''
+                PSComputerName = $IPAddress
+            }
+        }
+
+        foreach ($admin in $AdminUsers) {
+            $output += [PSCustomObject]@{
+                ComputerName   = ''
+                IPAddress      = ''
+                LocalUsers     = ''
+                AdminUsers     = "$admin"
+                RDPUsers       = ''
+                PSComputerName = $IPAddress
+            }
+        }
+
+        foreach ($rdp in $RDPUsers) {
+            $output += [PSCustomObject]@{
+                ComputerName   = ''
+                IPAddress      = ''
+                LocalUsers     = ''
+                AdminUsers     = ''
+                RDPUsers       = "$rdp"
+                PSComputerName = $IPAddress
+            }
+        }
+
+        $output | ConvertTo-Csv -NoTypeInformation
+      register: csv_output
+
+    - name: Save CSV output as hostvar
+      set_fact:
+        csv_data: "{{ csv_output.stdout_lines }}"
+
+- name: Combine and write final CSV on localhost
+  hosts: master
+  gather_facts: no
+  tasks:
+
+    - name: Combine CSV from all hosts
+      set_fact:
+        all_user_data: >-
+          {{
+            groups['windows']
+            | map('extract', hostvars, 'csv_data')
+            | flatten
+          }}
+
+    - name: Write combined CSV to file
+      copy:
+        content: "{{ all_user_data | join('\n') }}"
+        dest: "/tmp/winrm_output"
+

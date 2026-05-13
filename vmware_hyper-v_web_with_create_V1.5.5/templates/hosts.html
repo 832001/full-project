@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+    <h5 class="mb-0 fw-bold">
+        <i class="bi bi-hdd-rack me-2 text-primary"></i>Hosts
+    </h5>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+        <label class="text-muted small mb-0 fw-semibold">Run:</label>
+        <select id="runFilter" class="form-select form-select-sm" style="width:220px;"></select>
+
+        <!-- Cluster filter — populated dynamically from DB -->
+        <select id="clusterFilter" class="form-select form-select-sm" style="width:190px;">
+            <option value="">— All Clusters —</option>
+        </select>
+
+        <!-- Search -->
+        <div class="input-group input-group-sm" style="width:200px;">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" id="hostSearch" class="form-control"
+                   placeholder="Search hosts…">
+        </div>
+
+        <!-- Export -->
+        <button class="btn btn-success btn-sm"
+                onclick="exportTableToCSV('hostsTable','hosts_export.csv')">
+            <i class="bi bi-download me-1"></i>Export CSV
+        </button>
+    </div>
+</div>
+
+<div class="table-container">
+<table class="table table-bordered table-hover custom-table">
+    <thead>
+        <tr>
+            <th>Host Name</th>
+            <th>IP</th>
+            <th>Vendor</th>
+            <th>vCenter</th>
+            <th>Cluster</th>
+            <th>Datacenter</th>
+            <th>CPU Cores</th>
+            <th>CPU Model</th>
+            <th>Threads</th>
+            <th>CPU MHz</th>
+            <th>Mem Total (GB)</th>
+            <th>Mem Used (GB)</th>
+            <th>ESXi Version</th>
+            <th>ESXi Build</th>
+            <th>Maintenance</th>
+            <th>Power</th>
+            <th>Status</th>
+            <th>VMs</th>
+        </tr>
+    </thead>
+    <tbody id="hostsTable">
+        <tr><td colspan="18" class="text-center text-muted py-3">
+            <div class="spinner-border spinner-border-sm me-2"></div>Loading…
+        </td></tr>
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

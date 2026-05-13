@@ -1,0 +1,9 @@
+- name: Insert CSV data into MariaDB
+  hosts: logserver
+  gather_facts: no
+
+  tasks:
+    - name: Run Python script to insert user roles into DB
+      command: /root/scripts/importerV10.py
+      args:
+        chdir: /root/scripts

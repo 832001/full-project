@@ -1,0 +1,611 @@
+2025-08-21 11:25:04Z Reboot requirement check: False
+2025-08-21 11:25:04Z Creating Windows Update session...
+2025-08-21 11:25:04Z Create Windows Update searcher...
+2025-08-21 11:25:04Z Setting the Windows Update Agent source catalog...
+2025-08-21 11:25:04Z Search source set to 'managed_server' (ServerSelection = 1)
+2025-08-21 11:25:04Z Searching for updates to install with query 'IsInstalled = 0'
+2025-08-21 11:25:10Z Found 2 updates
+2025-08-21 11:25:10Z Filtering found updated based on input search criteria
+2025-08-21 11:25:10Z Process filtering rules for
+{
+    "id":  "3b30e6e7-6c5e-4249-93b3-cafebeb02f9d",
+    "title":  "Windows Malicious Software Removal Tool x64 - v5.135 (KB890830)",
+    "description":  "After the download, this tool runs one time to check your computer for infection by specific, prevalent malicious software (including Blaster, Sasser, and Mydoom) and helps remove any infection that is found. If an infection is found, the tool will display a status report the next time that you start your computer. A new version of the tool will be offered every month. If you want to manually run the tool on your computer, you can download a copy from the Microsoft Download Center, or you can run an online version from microsoft.com. This tool is not a replacement for an antivirus product. To help protect your computer, you should use an antivirus product.",
+    "kb":  [
+               "KB890830"
+           ],
+    "type":  "Software",
+    "deployment_action":  "Installation",
+    "auto_select_on_websites":  true,
+    "browse_only":  false,
+    "revision_number":  200,
+    "categories":  [
+                       "EU Browser Choice Update-For Europe Only",
+                       "Update Rollups",
+                       "Windows Server 2016",
+                       "Windows Server 2019",
+                       "Windows Server, version 1903 and later"
+                   ],
+    "is_installed":  false,
+    "is_hidden":  false,
+    "is_present":  false,
+    "reboot_required":  false,
+    "impact":  "Normal",
+    "reboot_behaviour":  "CanRequestReboot",
+    "is_beta":  false,
+    "is_downloaded":  true,
+    "is_mandatory":  false,
+    "is_uninstallable":  false,
+    "auto_selection":  "LetWindowsUpdateDecide",
+    "auto_download":  "LetWindowsUpdateDecide"
+}
+2025-08-21 11:25:10Z Adding update 3b30e6e7-6c5e-4249-93b3-cafebeb02f9d - Windows Malicious Software Removal Tool x64 - v5.135 (KB890830)
+2025-08-21 11:25:10Z Process filtering rules for
+{
+    "id":  "244bab40-f647-4394-bee0-b03f897404d8",
+    "title":  "2025-08 Cumulative Update for Microsoft server operating system version 21H2 for x64-based Systems (KB5063880)",
+    "description":  "Install this update to resolve issues in Windows. For a complete listing of the issues that are included in this update, see the associated Microsoft Knowledge Base article for more information. After you install this item, you may have to restart your computer.",
+    "kb":  [
+               "KB5063880"
+           ],
+    "type":  "Software",
+    "deployment_action":  "Installation",
+    "auto_select_on_websites":  false,
+    "browse_only":  false,
+    "revision_number":  200,
+    "categories":  [
+                       "Microsoft Server operating system-21H2",
+                       "Security Updates"
+                   ],
+    "is_installed":  false,
+    "is_hidden":  false,
+    "is_present":  false,
+    "reboot_required":  false,
+    "impact":  "Normal",
+    "reboot_behaviour":  "CanRequestReboot",
+    "is_beta":  false,
+    "is_downloaded":  true,
+    "is_mandatory":  false,
+    "is_uninstallable":  false,
+    "auto_selection":  "LetWindowsUpdateDecide",
+    "auto_download":  "LetWindowsUpdateDecide"
+}
+2025-08-21 11:25:10Z Adding update 244bab40-f647-4394-bee0-b03f897404d8 - 2025-08 Cumulative Update for Microsoft server operating system version 21H2 for x64-based Systems (KB5063880)
+2025-08-21 11:25:10Z Update 3b30e6e7-6c5e-4249-93b3-cafebeb02f9d already downloaded, skipping...
+2025-08-21 11:25:10Z Update 244bab40-f647-4394-bee0-b03f897404d8 already downloaded, skipping...
+2025-08-21 11:25:10Z All updates selected have been downloaded...
+2025-08-21 11:25:10Z Installing updates...
+2025-08-21 11:27:15Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  50,
+                                    "CurrentUpdateIndex":  0,
+                                    "CurrentUpdatePercentComplete":  100,
+                                    "CurrentUpdateId":  "3b30e6e7-6c5e-4249-93b3-cafebeb02f9d"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:27:16Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  2,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  50,
+                                    "CurrentUpdateIndex":  0,
+                                    "CurrentUpdatePercentComplete":  100,
+                                    "CurrentUpdateId":  "3b30e6e7-6c5e-4249-93b3-cafebeb02f9d"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:27:21Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  51,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  2,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:27:24Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  51,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  3,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:27:25Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  52,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  4,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:27:26Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  52,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  5,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:27:41Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  57,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  15,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:27:42Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  60,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  20,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:27:42Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  62,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  24,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:36:59Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  87,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  75,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:37:51Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  88,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  76,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:08Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  88,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  77,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:13Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  89,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  78,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:15Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  89,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  79,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:20Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  90,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  80,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:22Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  90,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  81,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:29Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  91,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  82,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:31Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  91,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  83,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:39Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  92,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  84,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:43Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  92,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  85,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:43Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  93,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  86,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:45Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  93,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  87,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:47Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  94,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  88,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:48Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  94,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  89,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:38:49Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  95,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  90,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:39:03Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  1,
+                                  "RebootRequired":  false,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  100,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  100,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:39:04Z Received install progress update:
+{
+    "result":  {
+                   "result":  {
+                                  "ResultCode":  2,
+                                  "RebootRequired":  true,
+                                  "HResult":  0
+                              },
+                   "progress":  {
+                                    "PercentComplete":  100,
+                                    "CurrentUpdateIndex":  1,
+                                    "CurrentUpdatePercentComplete":  100,
+                                    "CurrentUpdateId":  "244bab40-f647-4394-bee0-b03f897404d8"
+                                }
+               },
+    "task":  "install"
+}
+2025-08-21 11:39:04Z Install result for 3b30e6e7-6c5e-4249-93b3-cafebeb02f9d - ResultCode: Succeeded, HResult: 0, RebootRequired: False
+2025-08-21 11:39:04Z Install result for 244bab40-f647-4394-bee0-b03f897404d8 - ResultCode: Succeeded, HResult: 0, RebootRequired: True
+2025-08-21 11:39:04Z Post-install reboot requirement True
+2025-08-21 11:48:25Z Reboot requirement check: True
+2025-08-21 11:48:25Z Creating Windows Update session...
+2025-08-21 11:48:25Z Create Windows Update searcher...
+2025-08-21 11:48:25Z Setting the Windows Update Agent source catalog...
+2025-08-21 11:48:25Z Search source set to 'managed_server' (ServerSelection = 1)
+2025-08-21 11:48:25Z Searching for updates to install with query 'IsInstalled = 0'
+2025-08-21 11:48:28Z Found 0 updates
+2025-08-21 11:48:28Z Filtering found updated based on input search criteria
+2025-08-21 11:48:28Z No updated pending: exiting...
+2025-08-21 11:48:57Z Reboot requirement check: True
+2025-08-21 11:48:57Z Creating Windows Update session...
+2025-08-21 11:48:57Z Create Windows Update searcher...
+2025-08-21 11:48:57Z Setting the Windows Update Agent source catalog...
+2025-08-21 11:48:57Z Search source set to 'managed_server' (ServerSelection = 1)
+2025-08-21 11:48:57Z Searching for updates to install with query 'IsInstalled = 0'
+2025-08-21 11:48:58Z Found 0 updates
+2025-08-21 11:48:58Z Filtering found updated based on input search criteria
+2025-08-21 11:48:58Z No updated pending: exiting...
+2025-08-21 11:51:13Z Reboot requirement check: True
+2025-08-21 11:51:13Z Creating Windows Update session...
+2025-08-21 11:51:13Z Create Windows Update searcher...
+2025-08-21 11:51:13Z Setting the Windows Update Agent source catalog...
+2025-08-21 11:51:13Z Search source set to 'managed_server' (ServerSelection = 1)
+2025-08-21 11:51:13Z Searching for updates to install with query 'IsInstalled = 0'
+2025-08-21 11:51:15Z Found 0 updates
+2025-08-21 11:51:15Z Filtering found updated based on input search criteria
+2025-08-21 11:51:15Z No updated pending: exiting...
+2025-08-21 11:52:22Z Reboot requirement check: True
+2025-08-21 11:52:22Z Creating Windows Update session...
+2025-08-21 11:52:22Z Create Windows Update searcher...
+2025-08-21 11:52:22Z Setting the Windows Update Agent source catalog...
+2025-08-21 11:52:22Z Search source set to 'managed_server' (ServerSelection = 1)
+2025-08-21 11:52:22Z Searching for updates to install with query 'IsInstalled = 0'
+2025-08-21 11:52:24Z Found 0 updates
+2025-08-21 11:52:24Z Filtering found updated based on input search criteria
+2025-08-21 11:52:24Z No updated pending: exiting...
+2025-08-21 11:53:26Z Reboot requirement check: True
+2025-08-21 11:53:26Z Creating Windows Update session...
+2025-08-21 11:53:26Z Create Windows Update searcher...
+2025-08-21 11:53:26Z Setting the Windows Update Agent source catalog...
+2025-08-21 11:53:26Z Search source set to 'managed_server' (ServerSelection = 1)
+2025-08-21 11:53:26Z Searching for updates to install with query 'IsInstalled = 0'
+2025-08-21 11:53:27Z Found 0 updates
+2025-08-21 11:53:27Z Filtering found updated based on input search criteria
+2025-08-21 11:53:27Z No updated pending: exiting...
+2025-08-21 12:17:46Z Reboot requirement check: False
+2025-08-21 12:17:46Z Creating Windows Update session...
+2025-08-21 12:17:46Z Create Windows Update searcher...
+2025-08-21 12:17:46Z Setting the Windows Update Agent source catalog...
+2025-08-21 12:17:46Z Search source set to 'managed_server' (ServerSelection = 1)
+2025-08-21 12:17:46Z Searching for updates to install with query 'IsInstalled = 0'
+2025-08-21 12:17:50Z Found 0 updates
+2025-08-21 12:17:50Z Filtering found updated based on input search criteria
+2025-08-21 12:17:50Z No updated pending: exiting...
+2025-08-21 12:35:11Z Reboot requirement check: False
+2025-08-21 12:35:11Z Creating Windows Update session...
+2025-08-21 12:35:11Z Create Windows Update searcher...
+2025-08-21 12:35:11Z Setting the Windows Update Agent source catalog...
+2025-08-21 12:35:11Z Search source set to 'managed_server' (ServerSelection = 1)
+2025-08-21 12:35:11Z Searching for updates to install with query 'IsInstalled = 0'
+2025-08-21 12:35:13Z Found 0 updates
+2025-08-21 12:35:13Z Filtering found updated based on input search criteria
+2025-08-21 12:35:13Z No updated pending: exiting...
+2025-08-26 14:56:33Z Reboot requirement check: False
+2025-08-26 14:56:33Z Creating Windows Update session...
+2025-08-26 14:56:33Z Create Windows Update searcher...
+2025-08-26 14:56:33Z Setting the Windows Update Agent source catalog...
+2025-08-26 14:56:33Z Search source set to 'managed_server' (ServerSelection = 1)
+2025-08-26 14:56:33Z Searching for updates to install with query 'IsInstalled = 0'
+2025-08-26 14:56:35Z Found 0 updates
+2025-08-26 14:56:35Z Filtering found updated based on input search criteria
+2025-08-26 14:56:35Z No updated pending: exiting...

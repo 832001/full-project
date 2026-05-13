@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+    <h5 class="mb-0 fw-bold">
+        <i class="bi bi-diagram-3 me-2 text-success"></i>Clusters
+    </h5>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+        <label class="text-muted small mb-0 fw-semibold">Run:</label>
+        <select id="runFilter" class="form-select form-select-sm" style="width:220px;"></select>
+
+        <!-- Search -->
+        <div class="input-group input-group-sm" style="width:200px;">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" id="clusterSearch" class="form-control"
+                   placeholder="Search clusters…">
+        </div>
+
+        <!-- Export -->
+        <button class="btn btn-success btn-sm"
+                onclick="exportTableToCSV('clustersTable','clusters_export.csv')">
+            <i class="bi bi-download me-1"></i>Export CSV
+        </button>
+    </div>
+</div>
+
+<div class="table-container">
+<table class="table table-bordered table-hover custom-table">
+    <thead>
+        <tr>
+            <th>Cluster</th>
+            <th>vCenter</th>
+            <th>Datacenter</th>
+            <th>Hosts</th>
+            <th>VMs</th>
+            <th>CPU Cores</th>
+            <th>Total CPU (MHz)</th>
+            <th>CPU Threads</th>
+            <th>Used CPU</th>
+            <th>Free CPU</th>
+            <th>CPU %</th>
+            <th>Total Mem (MB)</th>
+            <th>Used Mem</th>
+            <th>Free Mem</th>
+            <th>Mem %</th>
+            <th>Total Storage (GB)</th>
+            <th>Used Storage</th>
+            <th>Free Storage</th>
+            <th>Storage %</th>
+            <th>HA</th>
+            <th>DRS</th>
+            <th>vSAN</th>
+            <th>Storage</th>
+            <th>Hosts Link</th>
+        </tr>
+    </thead>
+    <tbody id="clustersTable">
+        <tr><td colspan="24" class="text-center text-muted py-3">
+            <div class="spinner-border spinner-border-sm me-2"></div>Loading…
+        </td></tr>
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

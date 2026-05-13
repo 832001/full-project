@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vCenter Dashboard</title>
+
+    <link href="/static/vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+    /* ════════════════════════════════════════════════
+       FOOTER — WE DataCenter Team Professional Signature
+    ════════════════════════════════════════════════ */
+    .we-footer {
+        position: relative;
+        margin-top: 60px;
+        background: #0d1117;
+        border-top: 1px solid #21262d;
+        overflow: hidden;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    /* subtle top accent line */
+    .we-footer::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 2px;
+        background: linear-gradient(90deg,
+            transparent 0%,
+            #2563eb 20%,
+            #7c3aed 50%,
+            #2563eb 80%,
+            transparent 100%);
+        opacity: .7;
+    }
+
+    .we-footer-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 18px 28px 14px;
+    }
+
+    /* ── LEFT: Team identity block ── */
+    .we-identity {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .we-logo-mark {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+    }
+    .we-logo-mark-inner {
+        width: 44px;
+        height: 44px;
+        background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: -1px;
+        box-shadow:
+            0 0 0 1px rgba(124,58,237,.3),
+            0 4px 16px rgba(37,99,235,.35),
+            inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    /* glow ring */
+    .we-logo-mark::after {
+        content: '';
+        position: absolute;
+        inset: -3px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, rgba(37,99,235,.3), rgba(124,58,237,.3));
+        z-index: -1;
+        filter: blur(6px);
+    }
+
+    .we-id-text {}
+    .we-team-name {
+        display: block;
+        font-size: 13px;
+        font-weight: 800;
+        color: #f0f6fc;
+        letter-spacing: .01em;
+        line-height: 1.25;
+    }
+    .we-team-sub {
+        display: block;
+        font-size: 10.5px;
+        color: #6b7280;
+        letter-spacing: .04em;
+        margin-top: 1px;
+        line-height: 1.4;
+    }
+    .we-team-sub .we-dot {
+        display: inline-block;
+        width: 3px; height: 3px;
+        background: #374151;
+        border-radius: 50%;
+        margin: 0 5px;
+        vertical-align: middle;
+    }
+
+    /* ── CENTER: Project credit ── */
+    .we-credit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+    .we-credit-app {
+        font-size: 12px;
+        font-weight: 700;
+        color: #c9d1d9;
+        letter-spacing: .02em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .we-credit-app i {
+        color: #2563eb;
+        font-size: 13px;
+    }
+    .we-credit-meta {
+        font-size: 10px;
+        color: #484f58;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .we-credit-meta .sep {
+        margin: 0 7px;
+        color: #30363d;
+    }
+    .we-credit-meta .sep::before { content: '·'; }
+
+    /* ── RIGHT: Tech stack pills ── */
+    .we-stack {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+    .we-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 10.5px;
+        font-weight: 600;
+        padding: 4px 11px;
+        border-radius: 20px;
+        letter-spacing: .02em;
+        border: 1px solid transparent;
+        transition: opacity .2s;
+    }
+    .we-pill:hover { opacity: .8; }
+    .we-pill i { font-size: 11px; }
+
+    .we-pill-python  { background: rgba(59,130,246,.1);  color: #60a5fa; border-color: rgba(59,130,246,.2); }
+    .we-pill-flask   { background: rgba(156,163,175,.08); color: #9ca3af; border-color: rgba(156,163,175,.15); }
+    .we-pill-ansible { background: rgba(124,58,237,.12); color: #a78bfa; border-color: rgba(124,58,237,.22); }
+    .we-pill-vmware  { background: rgba(16,185,129,.1);  color: #34d399; border-color: rgba(16,185,129,.2); }
+
+    /* ── Bottom copyright strip ── */
+    .we-footer-strip {
+        border-top: 1px solid #161b22;
+        padding: 7px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .we-footer-strip-left {
+        font-size: 10px;
+        color: #30363d;
+    }
+    .we-footer-strip-left strong {
+        color: #484f58;
+        font-weight: 600;
+    }
+    .we-footer-strip-right {
+        font-size: 10px;
+        color: #30363d;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .we-version-badge {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 4px;
+        padding: 1px 6px;
+        font-size: 9px;
+        font-weight: 600;
+        color: #484f58;
+        font-family: 'Courier New', monospace;
+    }
+    /* Smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+    </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold" href="/">
+            🖥 vCenter Dashboard
+        </a>
+        <a class="navbar-brand fw-bold" href="/create_vm">
+              VMBuilDer
+        </a>
+
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="/vcenters">vCenters</a></li>
+                <li class="nav-item"><a class="nav-link" href="/clusters">Clusters</a></li>
+                <li class="nav-item"><a class="nav-link" href="/hosts">Hosts</a></li>
+                <li class="nav-item"><a class="nav-link" href="/datastores">Datastores</a></li>
+                <li class="nav-item"><a class="nav-link" href="/vms">VMs</a></li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-3">
+                <div class="me-1 text-light small">
+                    Logged in as: <b>{{ session.username }}</b>
+                    {% if session.role == "superadmin" %}
+                        <span class="badge bg-danger ms-1">Super Admin</span>
+                    {% else %}
+                        <span class="badge bg-secondary ms-1">User</span>
+                    {% endif %}
+                </div>
+
+                <div class="dropdown">
+                    <button class="btn btn-outline-light dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><span class="dropdown-item-text">👤 {{ session.username }}</span></li>
+                        <li><span class="dropdown-item-text">Role: {{ session.role }}</span></li>
+                        <li><hr class="dropdown-divider"></li>
+                        {% if session.role == "superadmin" %}
+                        <li><a class="dropdown-item" href="/admin">⚙ Admin Panel</a></li>
+                        {% endif %}
+                        <li><a class="dropdown-item text-danger" href="/logout">🚪 Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE CONTENT
+═══════════════════════════════════════════════ -->
+<div class="container-fluid mt-3">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER — WE DataCenter Team
+═══════════════════════════════════════════════ -->
+<footer class="we-footer">
+
+    <div class="we-footer-main">
+
+        <!-- Left: Team identity -->
+        <div class="we-identity">
+            <div class="we-logo-mark">
+                <div class="we-logo-mark-inner">WE</div>
+            </div>
+            <div class="we-id-text">
+                <span class="we-team-name">WE DataCenter Team</span>
+                <span class="we-team-sub">
+                    Infrastructure &amp; Automation
+                    <span class="we-dot"></span>
+                    VMware vSphere
+                    <span class="we-dot"></span>
+                    Ansible
+                </span>
+            </div>
+        </div>
+
+        <!-- Center: Project credit -->
+        <div class="we-credit">
+            <div class="we-credit-app">
+                <i class="bi bi-display"></i>
+                vCenter Dashboard
+            </div>
+            <div class="we-credit-meta">
+                Built with Flask &amp; Ansible
+                <span class="sep"></span>
+                Open for internal use
+                <span class="sep"></span>
+                &copy; {{ 2026 }}
+            </div>
+        </div>
+
+        <!-- Right: Tech stack -->
+        <div class="we-stack">
+            <span class="we-pill we-pill-python">
+                <i class="bi bi-filetype-py"></i>Python
+            </span>
+            <span class="we-pill we-pill-flask">
+                <i class="bi bi-lightning-fill"></i>Flask
+            </span>
+            <span class="we-pill we-pill-ansible">
+                <i class="bi bi-gear-fill"></i>Ansible
+            </span>
+            <span class="we-pill we-pill-vmware">
+                <i class="bi bi-server"></i>VMware
+            </span>
+        </div>
+
+    </div>
+
+    <!-- Bottom strip -->
+    <div class="we-footer-strip">
+        <div class="we-footer-strip-left">
+            Designed &amp; developed by <strong>WE DataCenter Team</strong>
+            &nbsp;&mdash;&nbsp; For internal infrastructure operations only
+        </div>
+        <div class="we-footer-strip-right">
+            <span class="we-version-badge">v1.3</span>
+            <i class="bi bi-circle-fill" style="font-size:5px; color:#238636;"></i>
+            System Online
+        </div>
+    </div>
+
+</footer>
+
+<script src="/static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

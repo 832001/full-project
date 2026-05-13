@@ -1,0 +1,28 @@
+---
+- name: Get last login info (human-readable)
+  hosts: windows
+  gather_facts: no
+
+  tasks:
+    - name: Query last login times
+      win_shell: |
+        Get-WmiObject -Class Win32_NetworkLoginProfile |
+        ForEach-Object {
+            $name = $_.Name
+            if ($_.LastLogon) {
+                $last = [System.Management.ManagementDateTimeConverter]::ToDateTime($_.LastLogon)
+            } else {
+                $last = $null
+            }
+            [PSCustomObject]@{
+                Name = $name
+                LastLogon = $last
+            }
+        } | ConvertTo-Json -Compress
+      register: login_human
+
+    - name: Save human-readable output on control node
+      copy:
+        content: "{{ login_human.stdout }}"
+        dest: "./last_login_human_{{ inventory_hostname }}.json"
+      delegate_to: localhost

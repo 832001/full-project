@@ -1,0 +1,71 @@
+<input type="text" id="userSearch" class="form-control mb-2"
+       placeholder="Search user, role, computer, IP">
+
+<a class="btn btn-sm btn-outline-primary mb-2"
+   href="/server/{{ server.server_id }}/users/export?run={{ selected_run }}">
+  Export CSV
+</a>
+
+{% if new_admins %}
+<div class="alert alert-danger">
+  <strong>🚨 New Administrators</strong>
+  <ul>
+    {% for u in new_admins %}
+      <li>{{ u }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% if removed_admins %}
+<div class="alert alert-warning">
+  <strong>ℹ Removed Administrators</strong>
+  <ul>
+    {% for u in removed_admins %}
+      <li>{{ u }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<table id="usersTable" class="table table-sm table-bordered table-striped">
+  <thead class="table-light">
+    <tr>
+      <th>User</th>
+      <th>Role</th>
+      <th>Computer</th>
+      <th>IP</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.user_name }}</td>
+      <td>
+        {% set role = u.role_group or '' %}
+        {% if 'Admin' in role %}
+          <span class="badge bg-danger">{{ role }}</span>
+        {% elif 'Remote' in role %}
+          <span class="badge bg-warning text-dark">{{ role }}</span>
+        {% elif 'Guest' in role %}
+          <span class="badge bg-secondary">{{ role }}</span>
+        {% else %}
+          <span class="badge bg-info">{{ role }}</span>
+        {% endif %}
+      </td>
+      <td>{{ u.computer_name }}</td>
+      <td>{{ u.ip_address }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script>
+document.getElementById("userSearch").addEventListener("keyup", function () {
+  const val = this.value.toLowerCase();
+  document.querySelectorAll("#usersTable tbody tr").forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(val) ? "" : "none";
+  });
+});
+</script>
+

@@ -1,0 +1,120 @@
+<script src="/static/vendor/chartjs/dist/chart.umd.min.js"></script>
+
+<!-- ================= DISK ALERTS ================= -->
+{% for d in disks %}
+  {% set pct = ((d.size_gb - d.free_gb) / d.size_gb) * 100 %}
+  {% if pct > 85 %}
+    <div class="alert alert-danger">
+      🚨 <b>{{ d.device_id }}</b> usage {{ pct | round(1) }}%
+    </div>
+  {% elif pct > 70 %}
+    <div class="alert alert-warning">
+      ⚠️ <b>{{ d.device_id }}</b> usage {{ pct | round(1) }}%
+    </div>
+  {% endif %}
+{% endfor %}
+
+{% for dev, f in disk_forecast.items() %}
+  {% if f.alert %}
+    <div class="alert alert-danger">
+      ⏳ Disk <b>{{ dev }}</b> will be full in
+      <b>{{ f.days_left }}</b> days
+    </div>
+  {% endif %}
+{% endfor %}
+
+<!-- ================= TABLE ================= -->
+<table class="table table-striped">
+  <thead class="table-light">
+    <tr>
+      <th>Device</th>
+      <th>FS</th>
+      <th>Volume</th>
+      <th>Total</th>
+      <th>Free</th>
+      <th>Used</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in disks %}
+    <tr>
+      <td>{{ d.device_id }}</td>
+      <td>{{ d.filesystem }}</td>
+      <td>{{ d.volume_name }}</td>
+      <td>{{ d.size_gb | round(2) }}</td>
+      <td>{{ d.free_gb | round(2) }}</td>
+      <td>{{ (d.size_gb - d.free_gb) | round(2) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<hr>
+
+<h5>Disk Usage & Growth</h5>
+<canvas id="diskChart" height="140"></canvas>
+
+<script>
+(() => {
+  const CURRENT = {{ current_disks | tojson | safe }};
+  const GROWTH  = {{ disk_history | tojson | safe }};
+  const labels  = Object.keys(CURRENT);
+  if (!labels.length) return;
+
+  const used   = labels.map(d => CURRENT[d].used);
+  const free   = labels.map(d => CURRENT[d].free);
+  const growth = labels.map(d => GROWTH[d]?.growth ?? 0);
+
+  function color(dev) {
+    const pct = (CURRENT[dev].used / CURRENT[dev].size) * 100;
+    if (pct > 85) return "rgba(220,53,69,.85)";
+    if (pct > 70) return "rgba(255,193,7,.85)";
+    return "rgba(25,135,84,.85)";
+  }
+
+  new Chart(document.getElementById("diskChart"), {
+    data: {
+      labels,
+      datasets: [
+        {
+          type: "bar",
+          label: "Used (GB)",
+          data: used,
+          backgroundColor: labels.map(color),
+          stack: "disk"
+        },
+        {
+          type: "bar",
+          label: "Free (GB)",
+          data: free,
+          backgroundColor: "rgba(200,200,200,.6)",
+          stack: "disk"
+        },
+        {
+          type: "line",
+          label: "Growth (GB)",
+          data: growth,
+          yAxisID: "y1",
+          borderColor: "#0d6efd",
+          tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: { mode: "index", intersect: false },
+      scales: {
+        y: {
+          stacked: true,
+          title: { display: true, text: "Disk Usage (GB)" }
+        },
+        y1: {
+          position: "right",
+          grid: { drawOnChartArea: false },
+          title: { display: true, text: "Growth (GB)" }
+        }
+      }
+    }
+  });
+})();
+</script>

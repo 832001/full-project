@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Windows Updates</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+    <div class="container">
+        <h2 class="mb-4">Run Windows Updates</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="row mb-3">
+                <div class="col">
+                    <label class="form-label">Username</label>
+                    <input name="runner_username" class="form-control" required>
+                </div>
+                <div class="col">
+                    <label class="form-label">Password</label>
+                    <input name="runner_password" type="password" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Install Mode</label>
+                <select name="install_mode" class="form-select" required>
+                    <option value="">-- Select --</option>
+                    <option value="Now">Now</option>
+                    <option value="Random">Random</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Reboot Mode</label>
+                <select name="reboot_mode" class="form-select" required>
+                    <option value="">-- Select --</option>
+                    <option value="Now">Now</option>
+                    <option value="Random">Random</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Select Target IPs</label><br>
+                <div class="form-check mb-1">
+                    <input class="form-check-input" type="checkbox" name="run_all" id="selectAll">
+                    <label class="form-check-label" for="selectAll">Select All</label>
+                </div>
+                {% for ip in ips %}
+                <div class="form-check">
+                    <input class="form-check-input ip-check" type="checkbox" name="ips" value="{{ ip }}" id="ip{{ loop.index }}">
+                    <label class="form-check-label" for="ip{{ loop.index }}">{{ ip }}</label>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">Run Windows Updates</button>
+        </form>
+
+        {% if result %}
+        <hr>
+        <h5>Output</h5>
+        <pre style="background:#f8f9fa; padding:15px; border:1px solid #dee2e6; border-radius:5px;">{{ result }}</pre>
+        {% endif %}
+    </div>
+
+    <script>
+        // Select All toggle
+        document.getElementById('selectAll').addEventListener('change', function() {
+            document.querySelectorAll('.ip-check').forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+---
+- name: Install WSUS updates and schedule reboot if needed
+  hosts: windows
+  gather_facts: no
+  tasks:
+
+    - name: Install all available WSUS updates
+      ansible.windows.win_updates:
+        category_names:
+          - SecurityUpdates
+          - CriticalUpdates
+          - UpdateRollups
+        state: installed
+        server_selection: managed_server   # ✅ correct WSUS option
+        reboot: no
+        log_path: "C:\\Windows\\Temp\\ansible_wsus_update.log"
+      register: update_result
+
+    - name: Show update summary
+      debug:
+        var: update_result
+
+    - name: Schedule reboot if needed
+      community.windows.win_scheduled_task:
+        name: "ScheduledReboot"
+        description: "Reboot after WSUS Updates"
+        actions:
+          - path: "C:\\Windows\\System32\\shutdown.exe"
+            arguments: "/r /t 0 /f"
+        triggers:
+          - type: time
+            start_boundary: "2025-08-21T12:12:00"   # <-- set your reboot time
+        username: "SYSTEM"
+        run_level: highest
+        settings:
+          delete_expired_task_after: PT1M   # cleanup after run
+      when: update_result.reboot_required
+
+    - name: Fetch update logs from Windows servers
+      fetch:
+        src: "C:\\Windows\\Temp\\ansible_wsus_update.log"
+        dest: "./logs/{{ inventory_hostname }}-updates.log"
+        flat: yes

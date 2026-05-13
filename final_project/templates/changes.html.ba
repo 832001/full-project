@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Changes{% endblock %}
+{% block content %}
+
+<form class="mb-3">
+  <input class="form-control" name="q"
+         placeholder="🔍 Search by server name or IP"
+         value="{{ q }}">
+</form>
+
+<div class="accordion" id="changesAccordion">
+
+{% for run_id, items in system_by_run.items() %}
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button {% if not loop.first %}collapsed{% endif %}"
+            data-bs-toggle="collapse"
+            data-bs-target="#run{{ run_id }}">
+      🔄 Run {{ run_id }}
+    </button>
+  </h2>
+
+  <div id="run{{ run_id }}"
+       class="accordion-collapse collapse {% if loop.first %}show{% endif %}">
+    <div class="accordion-body">
+
+      <h6>🖥 System Changes</h6>
+      {% for s, name, ip in items %}
+      <div class="card mb-2 border-warning">
+        <div class="card-body">
+          <b>{{ name }}</b> ({{ ip }})
+          <div class="mt-1">
+            {% if s.cpu_action %}
+              ⚙ CPU {{ s.prev_cpu }} → {{ s.logical_processors }}
+            {% endif %}
+            {% if s.memory_action %}
+              💾 Memory {{ s.prev_memory }} → {{ s.memory_gb }} GB
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+      <h6 class="mt-3">💽 Disk Changes</h6>
+      {% for d, name, ip in disk_by_run.get(run_id, []) %}
+      <div class="card mb-2 border-success">
+        <div class="card-body">
+          <b>{{ name }}</b> ({{ ip }}) —
+          Disk {{ d.device_id }} ({{ d.disk_event }})
+          {% if d.size_change_gb %}
+            Δ {{ d.size_change_gb }} GB
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+</div>
+{% endblock %}
+

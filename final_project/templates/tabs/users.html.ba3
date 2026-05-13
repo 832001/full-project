@@ -1,0 +1,140 @@
+<script src="/static/vendor/chartjs/dist/chart.umd.min.js"></script>
+<input type="text" id="userSearch" class="form-control mb-2"
+       placeholder="Search user, role, computer, IP">
+
+<a class="btn btn-sm btn-outline-primary mb-2"
+   href="/server/{{ server.server_id }}/users/export?run={{ selected_run }}">
+  Export CSV
+</a>
+
+{% if new_admins %}
+<div class="alert alert-danger">
+  <strong>🚨 New Administrators</strong>
+  <ul>
+    {% for u in new_admins %}
+      <li>{{ u }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% if removed_admins %}
+<div class="alert alert-warning">
+  <strong>ℹ Removed Administrators</strong>
+  <ul>
+    {% for u in removed_admins %}
+      <li>{{ u }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<table id="usersTable" class="table table-sm table-bordered table-striped">
+  <thead class="table-light">
+    <tr>
+      <th>User</th>
+      <th>Role</th>
+      <th>Computer</th>
+      <th>IP</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.user_name }}</td>
+      <td>
+        {% set role = u.role_group or '' %}
+        {% if 'Admin' in role %}
+          <span class="badge bg-danger">{{ role }}</span>
+        {% elif 'Remote' in role %}
+          <span class="badge bg-warning text-dark">{{ role }}</span>
+        {% elif 'Guest' in role %}
+          <span class="badge bg-secondary">{{ role }}</span>
+        {% else %}
+          <span class="badge bg-info">{{ role }}</span>
+        {% endif %}
+      </td>
+      <td>{{ u.computer_name }}</td>
+      <td>{{ u.ip_address }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+<script>
+document.getElementById("userSearch").addEventListener("keyup", function () {
+  const val = this.value.toLowerCase();
+  document.querySelectorAll("#usersTable tbody tr").forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(val) ? "" : "none";
+  });
+});
+</script>
+
+
+<h5 class="mb-3">User Roles Comparison</h5>
+<canvas id="usersCompareChart" height="120"></canvas>
+<hr>
+<script>
+(function () {
+
+  const currentUsers = {{ users_json | tojson }};
+  const prevAdmins = {{ (removed_admins | list) | tojson }};
+  const newAdmins = {{ (new_admins | list) | tojson }};
+
+  function classify(users) {
+    const r = { Admin: 0, Remote: 0, Guest: 0, Other: 0 };
+    users.forEach(u => {
+      const role = (u.role_group || "").toLowerCase();
+      if (role.includes("admin")) r.Admin++;
+      else if (role.includes("remote")) r.Remote++;
+      else if (role.includes("guest")) r.Guest++;
+      else r.Other++;
+    });
+    return r;
+  }
+
+  const curr = classify(currentUsers);
+
+  new Chart(document.getElementById("usersCompareChart"), {
+    type: "bar",
+    data: {
+      labels: Object.keys(curr),
+      datasets: [{
+        label: "Current Run",
+        data: Object.values(curr)
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false }
+      }
+    }
+  });
+
+})();
+</script>
+
+
+<h5 class="mt-4">Users Delta</h5>
+<canvas id="usersDeltaChart" height="120"></canvas>
+
+<script>
+(() => {
+  const added = {{ new_admins | length }};
+  const removed = {{ removed_admins | length }};
+  const unchanged = {{ users | length }} - added;
+
+  new Chart(document.getElementById("usersDeltaChart"), {
+    type: "doughnut",
+    data: {
+      labels: ["Added", "Removed", "Unchanged"],
+      datasets: [{
+        data: [added, removed, unchanged],
+        backgroundColor: ["#198754", "#dc3545", "#6c757d"]
+      }]
+    }
+  });
+})();
+</script>

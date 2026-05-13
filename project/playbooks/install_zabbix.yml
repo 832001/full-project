@@ -1,0 +1,25 @@
+---
+- name: Install Zabbix Agent 2 on remote Windows servers
+  hosts: windows
+  gather_facts: no
+  vars:
+    zabbix_msi_path: 'C:\Temp\zabbix_agent2-7.0.4-windows-amd64-openssl.msi'
+    zabbix_server_ip: '10.19.152.234'
+    hostname_prefix: 'client'
+
+  tasks:
+    - name: Get remote hostname
+      win_shell: hostname
+      register: hostname_result
+
+    - name: Install Zabbix Agent silently
+      win_package:
+        path: "{{ zabbix_msi_path }}"
+        arguments: "/quiet /norestart SERVER={{ zabbix_server_ip }} HOSTNAME={{ hostname_prefix }}{{ hostname_result.stdout }}"
+        state: present
+
+    - name: Ensure Zabbix Agent 2 service is started
+      win_service:
+        name: 'Zabbix Agent 2'
+        start_mode: auto
+        state: started

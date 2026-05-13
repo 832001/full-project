@@ -1,0 +1,62 @@
+domain_users_to_add:
+  - user: 'child\TSTHV-mtharwat'
+    groups:
+      - 'Administrators'
+      - 'Remote Desktop Users'
+
+  - user: 'child\TSTHV-mtharwat'
+    groups:
+      - 'Users'
+
+  - user: 'child\TSTHV-tosman'
+    groups:
+      - 'Power Users'
+      - 'Remote Desktop Users'
+
+  - user: 'child\TSTHV-tosman'
+    groups:
+      - 'Users'
+      - 'Remote Desktop Users'
+
+  - user: 'child\TSTHV-tosman'
+    groups:
+      - 'Backup Operators'
+
+  - user: 'Child\tsthv-alhanan'
+    groups:
+      - 'Administrators'
+      - 'Remote Desktop Users'
+
+  - user: 'Child\tsthv-alhanan'
+    groups:
+      - 'Users'
+
+  - user: 'Child\tsthv-alhanan'
+    groups:
+      - 'Power Users'
+      - 'Remote Desktop Users'
+
+  - user: 'Child\tsthv-alhanan'
+    groups:
+      - 'Users'
+      - 'Remote Desktop Users'
+
+  - user: 'Child\tsthv-alhanan'
+    groups:
+      - 'Backup Operators'
+
+
+  - user: 'Child\tsthv-alhanan'
+    groups:
+      - 'sftp'
+
+  - user: 'child\TSTHV-tosman'
+    groups:
+      - 'sftp'
+
+  - user: 'child\TSTHV-mtharwat'
+    groups:
+      - 'sftp'
+  - user: 'dc-win'
+    groups:
+      - 'sftp'

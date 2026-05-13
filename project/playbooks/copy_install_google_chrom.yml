@@ -1,0 +1,35 @@
+---
+- name: Copy and Install Google Chrome on Windows Servers
+  hosts: windows
+  gather_facts: no
+  vars:
+    chrome_local_path: "/root/project/apps/ChromeStandaloneSetup64.exe"
+    chrome_remote_path: "C:\\Temp\\ChromeStandaloneSetup64.exe"
+
+  tasks:
+
+    - name: Ensure Temp directory exists on remote
+      win_file:
+        path: C:\Temp
+        state: directory
+
+    - name: Copy Chrome installer to remote machine
+      win_copy:
+        src: "{{ chrome_local_path }}"
+        dest: "{{ chrome_remote_path }}"
+
+    - name: Install Google Chrome silently
+      win_command: >
+        msiexec.exe /i "{{ chrome_remote_path }}" /qn /norestart
+      args:
+        creates: 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+
+    - name: Verify Chrome installed
+      win_stat:
+        path: 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+      register: chrome_check
+
+    - name: Show Chrome status
+      debug:
+        msg: >
+          Google Chrome is {{ 'installed ✅' if chrome_check.stat.exists else 'missing ❌' }} on {{ inventory_hostname }}

@@ -1,0 +1,33 @@
+---
+- name: Collect all Windows services into JSON and CSV
+  hosts: windows:windows_workgroup
+  gather_facts: no
+
+  tasks:
+
+    - name: Get services and real hostname
+      win_shell: |
+        $hostname = $env:COMPUTERNAME
+        $services = Get-Service | Select-Object `
+          @{Name='Hostname';Expression={$hostname}},
+          Name,DisplayName,Status,StartType,ServiceType
+
+        Write-Output "HOSTNAME:$hostname"
+        Write-Output "===CSV==="
+        $services | ConvertTo-Csv -NoTypeInformation
+      register: service_output
+
+    - name: Extract real hostname
+      set_fact:
+        real_hostname: "{{ service_output.stdout_lines[0].split(':')[1] }}"
+
+    - name: Extract CSV content
+      set_fact:
+        service_csv: "{{ service_output.stdout.split('===CSV===')[1] }}"
+
+    - name: Save CSV file named by real hostname
+      copy:
+        content: "{{ service_csv }}"
+        dest: "/tmp/winrm_output/service_info/{{ real_hostname }}.csv"
+      delegate_to: 10.20.27.115
+

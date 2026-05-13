@@ -1,0 +1,22 @@
+<!D{% extends "base.html" %}
+
+{% block content %}
+
+<h2>VMs in Datastore</h2>
+<div class="table-container">
+<table class="table table-bordered table-hover custom-table">
+    <thead>
+        <tr>
+            <th>VM Name</th>
+            <th>VCENTER</th>
+            <th>CPU</th>
+            <th>RAM (MB)</th>
+            <th>OS</th>
+            <th>IP</th>
+            <th>Total Disk (GB)</th>
+        </tr>
+    </thead>
+    <tbody id="dsVMsTable"></tbody>
+</table>
+</div>
+{% endblock %}

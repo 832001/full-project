@@ -1,0 +1,60 @@
+---
+- name: Install Windows Updates using scheduled task
+  hosts: windows
+  gather_facts: no
+  vars_prompt:
+    - name: "install_mode"
+      prompt: |
+        Choose install mode:
+        1 = Now
+        2 = Specific time (HH:mm)
+        3 = Random (between 12AM-8AM)
+      private: no
+
+    - name: "reboot_mode"
+      prompt: |
+        Choose reboot mode:
+        1 = Reboot now
+        2 = Specific time (HH:mm)
+        3 = Random (between 12AM-8AM)
+      private: no
+
+  vars:
+    script_src: "/root/project/apps/final-update.ps1"
+    script_dest: "C:\\Temp\\final-update.ps1"
+
+  tasks:
+    - name: Convert install mode
+      set_fact:
+        install_mode_val: >-
+          {% if install_mode == '1' %}Now
+          {% elif install_mode == '2' %}{{ lookup('community.general.prompt', 'Enter install time (HH:mm):') }}
+          {% elif install_mode == '3' %}Random
+          {% else %}Invalid{% endif %}
+
+    - name: Convert reboot mode
+      set_fact:
+        reboot_mode_val: >-
+          {% if reboot_mode == '1' %}Now
+          {% elif reboot_mode == '2' %}{{ lookup('community.general.prompt', 'Enter reboot time (HH:mm):') }}
+          {% elif reboot_mode == '3' %}Random
+          {% else %}Invalid{% endif %}
+
+    - name: Fail if invalid install or reboot mode
+      fail:
+        msg: "Invalid install or reboot mode selected."
+      when: install_mode_val == 'Invalid' or reboot_mode_val == 'Invalid'
+
+    - name: Copy PowerShell script to remote server
+      ansible.windows.win_copy:
+        src: "{{ script_src }}"
+        dest: "{{ script_dest }}"
+        force: yes
+
+    - name: Create scheduled task to run update script
+      ansible.windows.win_shell: |
+        $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-ExecutionPolicy Bypass -NoProfile -File "{{ script_dest }}" -InstallMode "{{ install_mode_val }}" -RebootMode "{{ reboot_mode_val }}"'
+        $principal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest
+        $trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(1))
+        $task = New-ScheduledTask -Action $action -Trigger $trigger -Principal $principal
+        Register-ScheduledTask -TaskName "InstallUpdatesFinal" -InputObject $task -Force

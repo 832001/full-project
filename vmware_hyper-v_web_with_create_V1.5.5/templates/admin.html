@@ -1,0 +1,425 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ══════════════════════════════════════════
+     PAGE HEADER
+══════════════════════════════════════════ -->
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h4 class="mb-0 fw-bold">
+            <i class="bi bi-shield-lock-fill me-2 text-danger"></i>Admin Panel
+        </h4>
+        <small class="text-muted">User management — superadmin access only</small>
+    </div>
+    <span class="badge bg-danger px-3 py-2 fs-6">
+        <i class="bi bi-shield-fill me-1"></i>Super Admin
+    </span>
+</div>
+
+<div class="row g-4">
+
+    <!-- ════════════════════════════════════
+         LEFT: User Table
+    ════════════════════════════════════ -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header d-flex align-items-center justify-content-between py-3"
+                 style="background:linear-gradient(90deg,#111827,#1f2937);">
+                <span class="text-white fw-semibold">
+                    <i class="bi bi-people-fill me-2"></i>System Users
+                </span>
+                <span class="badge bg-secondary" id="user-count">—</span>
+            </div>
+
+            <div class="card-body p-0">
+                <div id="users-loading" class="text-center text-muted py-5">
+                    <div class="spinner-border spinner-border-sm me-2"></div>Loading users…
+                </div>
+                <div class="table-responsive" id="users-wrap" style="display:none;">
+                    <table class="table table-hover mb-0" style="font-size:13px;">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width:44px;">#</th>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Created</th>
+                                <th class="text-end" style="width:170px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody"></tbody>
+                    </table>
+                </div>
+                <div id="users-empty" class="text-center text-muted py-5" style="display:none;">
+                    <i class="bi bi-people fs-1 d-block mb-2 opacity-25"></i>No users yet.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════
+         RIGHT: Create User
+    ════════════════════════════════════ -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header py-3"
+                 style="background:linear-gradient(90deg,#111827,#1f2937);">
+                <span class="text-white fw-semibold">
+                    <i class="bi bi-person-plus-fill me-2"></i>Create New User
+                </span>
+            </div>
+            <div class="card-body">
+                <div id="create-alert" style="display:none;" class="mb-3"></div>
+
+                <div class="mb-3">
+                    <label class="adm-lbl">Username</label>
+                    <input id="new-username" type="text" class="form-control form-control-sm"
+                           placeholder="e.g. john.doe">
+                </div>
+
+                <div class="mb-3">
+                    <label class="adm-lbl">Password</label>
+                    <div class="input-group input-group-sm">
+                        <input id="new-password" type="password" class="form-control"
+                               placeholder="Min. 6 characters">
+                        <button class="btn btn-outline-secondary" type="button"
+                                onclick="togPwd('new-password',this)">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <div class="form-text">At least 6 characters.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="adm-lbl">Role</label>
+                    <select id="new-role" class="form-select form-select-sm">
+                        <option value="user" selected>👤 User</option>
+                        <option value="superadmin">🛡 Super Admin</option>
+                    </select>
+                    <div class="form-text">Super Admins can manage users and run scripts.</div>
+                </div>
+
+                <button id="create-btn" class="btn btn-primary w-100" onclick="createUser()">
+                    <i class="bi bi-person-plus me-1"></i>Create User
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════
+     CHANGE PASSWORD MODAL
+════════════════════════════════════ -->
+<div class="modal fade" id="pwModal" tabindex="-1">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header py-2"
+           style="background:linear-gradient(90deg,#111827,#1f2937);">
+        <h6 class="modal-title text-white mb-0">
+            <i class="bi bi-key-fill me-2"></i>Change Password
+        </h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted small mb-3">
+            Setting new password for: <strong id="pw-name"></strong>
+        </p>
+        <div id="pw-alert" style="display:none;" class="mb-3"></div>
+        <div class="mb-3">
+            <label class="adm-lbl">New Password</label>
+            <div class="input-group input-group-sm">
+                <input id="pw-new" type="password" class="form-control"
+                       placeholder="Min. 6 characters">
+                <button class="btn btn-outline-secondary" type="button"
+                        onclick="togPwd('pw-new',this)">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+        </div>
+        <div>
+            <label class="adm-lbl">Confirm Password</label>
+            <input id="pw-confirm" type="password"
+                   class="form-control form-control-sm" placeholder="Repeat">
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button id="pw-save-btn" class="btn btn-primary btn-sm" onclick="savePwd()">
+            <i class="bi bi-check-lg me-1"></i>Save
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     DELETE CONFIRM MODAL
+════════════════════════════════════ -->
+<div class="modal fade" id="delModal" tabindex="-1">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h6 class="modal-title fw-bold text-danger mb-0">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>Delete User
+        </h6>
+      </div>
+      <div class="modal-body pt-0">
+        <p class="text-muted small">
+            Permanently delete <strong id="del-name"></strong>?
+            This cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button id="del-btn" class="btn btn-danger btn-sm" onclick="doDelete()">
+            <i class="bi bi-trash me-1"></i>Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<style>
+.adm-lbl {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .08em; color: #374151; margin-bottom: 4px; display: block;
+}
+.role-pill {
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 20px; display: inline-flex; align-items: center; gap: 4px;
+}
+.rp-super { background:#fee2e2; color:#991b1b; }
+.rp-user  { background:#dbeafe; color:#1e40af; }
+.you-tag  {
+    font-size: 9px; background:#f3f4f6; color:#6b7280;
+    border-radius: 20px; padding: 1px 6px; margin-left:4px; font-weight:600;
+}
+.act-btn {
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 5px; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 3px;
+    transition: opacity .15s;
+}
+.act-btn:hover:not(:disabled) { opacity: .8; }
+.act-btn-pw  { background:#e0f2fe; color:#0369a1; }
+.act-btn-del { background:#fee2e2; color:#b91c1c; }
+.act-btn-del:disabled { opacity:.4; cursor:not-allowed; }
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+</style>
+
+
+<script>
+'use strict';
+
+const ME = {{ session.user_id | tojson }};
+let _delId  = null;
+let _pwId   = null;
+
+// ── Load users ──────────────────────────────────────────────
+async function loadUsers() {
+    try {
+        const data = await apiFetch('/api/list_users');
+        renderTable(data);
+    } catch(e) {
+        document.getElementById('users-loading').innerHTML =
+            `<div class="text-danger small p-4">
+               <i class="bi bi-exclamation-triangle me-1"></i>
+               Failed to load: ${e.message}
+             </div>`;
+    }
+}
+
+function renderTable(users) {
+    document.getElementById('users-loading').style.display = 'none';
+    document.getElementById('user-count').textContent =
+        `${users.length} user${users.length !== 1 ? 's' : ''}`;
+
+    if (!users.length) {
+        document.getElementById('users-empty').style.display = 'block';
+        return;
+    }
+
+    document.getElementById('users-wrap').style.display = 'block';
+    const tbody = document.getElementById('users-tbody');
+    tbody.innerHTML = '';
+
+    users.forEach((u, i) => {
+        const isMe  = u.id === ME;
+        const rCls  = u.role === 'superadmin' ? 'rp-super' : 'rp-user';
+        const rIcon = u.role === 'superadmin' ? '🛡' : '👤';
+        const date  = u.created_at
+            ? new Date(u.created_at).toLocaleDateString('en-GB',
+                {day:'2-digit', month:'short', year:'numeric'})
+            : '—';
+
+        tbody.innerHTML += `
+          <tr>
+            <td class="text-muted">${i+1}</td>
+            <td>
+              <span class="fw-semibold">${x(u.username)}</span>
+              ${isMe ? '<span class="you-tag">you</span>' : ''}
+            </td>
+            <td><span class="role-pill ${rCls}">${rIcon} ${x(u.role)}</span></td>
+            <td class="text-muted small">${date}</td>
+            <td class="text-end">
+              <button class="act-btn act-btn-pw me-1"
+                      onclick="openPwModal(${u.id},'${x(u.username)}')">
+                <i class="bi bi-key"></i>Password
+              </button>
+              <button class="act-btn act-btn-del"
+                      onclick="openDelModal(${u.id},'${x(u.username)}')"
+                      ${isMe ? 'disabled title="Cannot delete yourself"' : ''}>
+                <i class="bi bi-trash"></i>Delete
+              </button>
+            </td>
+          </tr>`;
+    });
+}
+
+// ── Create User ──────────────────────────────────────────────
+async function createUser() {
+    const username = document.getElementById('new-username').value.trim();
+    const password = document.getElementById('new-password').value;
+    const role     = document.getElementById('new-role').value;
+    const alert    = document.getElementById('create-alert');
+    const btn      = document.getElementById('create-btn');
+
+    if (!username)          { showAlert(alert,'danger','Username is required.'); return; }
+    if (password.length < 6){ showAlert(alert,'danger','Password must be at least 6 characters.'); return; }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Creating…';
+
+    try {
+        const res  = await fetch('/api/create_user', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password, role })
+        });
+        const data = await res.json();
+
+        if (data.status === 'user created') {
+            showAlert(alert,'success',
+                `<i class="bi bi-check-circle me-1"></i>User <strong>${x(username)}</strong> created.`);
+            document.getElementById('new-username').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('new-role').value = 'user';
+            loadUsers();
+        } else {
+            showAlert(alert,'danger', data.message || 'Creation failed.');
+        }
+    } catch(e) {
+        showAlert(alert,'danger','Server error: '+e.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-person-plus me-1"></i>Create User';
+    }
+}
+
+// ── Delete ───────────────────────────────────────────────────
+function openDelModal(id, name) {
+    _delId = id;
+    document.getElementById('del-name').textContent = name;
+    new bootstrap.Modal(document.getElementById('delModal')).show();
+}
+async function doDelete() {
+    const btn = document.getElementById('del-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>';
+
+    try {
+        const res  = await fetch(`/api/delete_user/${_delId}`, { method: 'DELETE' });
+        const data = await res.json();
+        bootstrap.Modal.getInstance(document.getElementById('delModal')).hide();
+        if (data.status === 'deleted') loadUsers();
+        else alert(data.message || 'Delete failed.');
+    } catch(e) { alert('Error: '+e.message); }
+    finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-trash me-1"></i>Delete';
+    }
+}
+
+// ── Change Password ──────────────────────────────────────────
+function openPwModal(id, name) {
+    _pwId = id;
+    document.getElementById('pw-name').textContent = name;
+    document.getElementById('pw-new').value     = '';
+    document.getElementById('pw-confirm').value = '';
+    document.getElementById('pw-alert').style.display = 'none';
+    new bootstrap.Modal(document.getElementById('pwModal')).show();
+}
+async function savePwd() {
+    const newPw   = document.getElementById('pw-new').value;
+    const confirm = document.getElementById('pw-confirm').value;
+    const alert   = document.getElementById('pw-alert');
+    const btn     = document.getElementById('pw-save-btn');
+
+    if (newPw.length < 6)    { showAlert(alert,'danger','Min. 6 characters.'); return; }
+    if (newPw !== confirm)   { showAlert(alert,'danger','Passwords do not match.'); return; }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>';
+
+    try {
+        const res  = await fetch('/api/change_password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: _pwId, password: newPw })
+        });
+        const data = await res.json();
+        if (data.status === 'updated') {
+            showAlert(alert,'success',
+                '<i class="bi bi-check-circle me-1"></i>Password updated.');
+            setTimeout(() =>
+                bootstrap.Modal.getInstance(document.getElementById('pwModal')).hide()
+            , 1200);
+        } else {
+            showAlert(alert,'danger', data.message || 'Update failed.');
+        }
+    } catch(e) { showAlert(alert,'danger','Error: '+e.message); }
+    finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-check-lg me-1"></i>Save';
+    }
+}
+
+// ── Helpers ──────────────────────────────────────────────────
+function showAlert(el, type, html) {
+    el.style.display = 'block';
+    el.className = `alert alert-${type} py-2 small mb-0`;
+    el.innerHTML = html;
+}
+function togPwd(id, btn) {
+    const el = document.getElementById(id);
+    el.type = el.type === 'password' ? 'text' : 'password';
+    btn.innerHTML = el.type === 'password'
+        ? '<i class="bi bi-eye"></i>'
+        : '<i class="bi bi-eye-slash"></i>';
+}
+async function apiFetch(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+}
+function x(s) {
+    return (s??'').toString()
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Enter to submit create form
+['new-username','new-password'].forEach(id => {
+    document.getElementById(id)?.addEventListener('keydown', e => {
+        if (e.key === 'Enter') createUser();
+    });
+});
+
+loadUsers();
+</script>
+
+{% endblock %}

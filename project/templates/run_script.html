@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Run Ansible Playbook</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: #f4f6f9;
+            padding: 20px 0;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+        
+        .form-control {
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            padding: 8px 12px;
+        }
+        
+        .form-control:focus {
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+        }
+        
+        .card {
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .card:hover {
+            border-color: #dee2e6;
+            background: #fafbfc;
+        }
+        
+        .card-title {
+            color: #495057;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            border: none;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            border: none;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+        }
+        
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+        
+        .ip-list-container {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 12px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+        
+        .form-check {
+            padding: 6px 0;
+            border-bottom: 1px solid #e9ecef;
+            margin: 0;
+        }
+        
+        .form-check:last-child {
+            border-bottom: none;
+        }
+        
+        .form-check-label {
+            color: #495057;
+            margin-left: 8px;
+        }
+        
+        .select-all-label {
+            font-weight: 500;
+            color: #495057;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+        
+        #select_all {
+            width: auto;
+            margin-right: 5px;
+        }
+        
+        .output-container {
+            margin-top: 25px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .output-header {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .output-header h4 {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #495057;
+            font-weight: 500;
+        }
+        
+        .output-actions button {
+            background: white;
+            border: 1px solid #ced4da;
+            color: #495057;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+        
+        .output-actions button:hover {
+            background: #e9ecef;
+        }
+        
+        pre {
+            background: #000000;
+            color: #ffffff;
+            padding: 15px;
+            margin: 0;
+            border: none;
+            max-height: 350px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            border: none;
+            padding: 8px 20px;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .badge {
+            background: #e9ecef;
+            color: #495057;
+            font-weight: normal;
+            margin-left: 8px;
+        }
+        
+        .loading {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .loading-spinner {
+            width: 35px;
+            height: 35px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 9998;
+        }
+    </style>
+    <script>
+        function toggleSelectAll(source) {
+            let checkboxes = document.getElementsByName('ips');
+            for (let i = 0; i < checkboxes.length; i++) {
+                checkboxes[i].checked = source.checked;
+            }
+        }
+        
+        function showLoading() {
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('loading').style.display = 'block';
+        }
+        
+        function runPlaybook(playbookName) {
+            document.getElementById('selected_playbook').value = playbookName;
+            showLoading();
+            document.getElementById('playbook_form').submit();
+        }
+        
+        function runPlaybookOnAll(playbookName) {
+            document.getElementById('selected_playbook').value = playbookName;
+            const runAllInput = document.createElement('input');
+            runAllInput.type = 'hidden';
+            runAllInput.name = 'run_all';
+            runAllInput.value = '1';
+            document.getElementById('playbook_form').appendChild(runAllInput);
+            showLoading();
+            document.getElementById('playbook_form').submit();
+        }
+        
+        function copyOutput() {
+            const outputText = document.getElementById('outputText').innerText;
+            navigator.clipboard.writeText(outputText).then(() => {
+                const btn = event.target.closest('button');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="bi bi-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+        
+        function clearOutput() {
+            document.getElementById('outputText').innerHTML = '';
+            document.getElementById('outputContainer').style.display = 'none';
+        }
+    </script>
+</head>
+<body>
+<div class="overlay" id="overlay"></div>
+<div class="loading" id="loading">
+    <div class="loading-spinner"></div>
+    <p style="margin: 10px 0 0 0; color: #495057;">Running playbook...</p>
+</div>
+
+<div class="container">
+    <h2>
+        <i class="bi bi-terminal"></i> Run Ansible Playbook
+    </h2>
+
+    <form method="POST" id="playbook_form">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <label for="runner_username" class="form-label">
+                    <i class="bi bi-person"></i> Username:
+                </label>
+                <input type="text" class="form-control" id="runner_username" name="runner_username" 
+                       placeholder="Enter SSH username" required />
+            </div>
+            <div class="col-md-6">
+                <label for="runner_password" class="form-label">
+                    <i class="bi bi-lock"></i> Password:
+                </label>
+                <input type="password" class="form-control" id="runner_password" name="runner_password" 
+                       placeholder="Enter SSH password" required />
+            </div>
+        </div>
+
+        <input type="hidden" id="selected_playbook" name="playbook" value="" />
+
+        <div class="mb-4">
+            <label class="form-label">
+                <i class="bi bi-files"></i> Select Playbook:
+            </label>
+            <div class="row g-3">
+                {% for pb in playbooks %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="card-title">
+                                <i class="bi bi-file-text"></i> {{ pb }}
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="button" class="btn btn-primary btn-sm" onclick="runPlaybook('{{ pb }}')">
+                                    <i class="bi bi-play"></i> Run on Selected IPs
+                                </button>
+                                <button type="button" class="btn btn-success btn-sm" onclick="runPlaybookOnAll('{{ pb }}')">
+                                    <i class="bi bi-grid"></i> Run on All IPs
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% if not playbooks %}
+                <div class="alert alert-warning mt-3">
+                    <i class="bi bi-exclamation-triangle"></i> No playbooks found.
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                <i class="bi bi-hdd-stack"></i> Select Target IPs:
+            </label>
+            <div class="mb-2">
+                <input type="checkbox" id="select_all" onclick="toggleSelectAll(this)" />
+                <label for="select_all" class="select-all-label">
+                    <i class="bi bi-check-all"></i> Select All IPs
+                </label>
+            </div>
+            <div class="ip-list-container">
+                {% for ip in ips %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="ips" id="ip_{{ loop.index }}" value="{{ ip }}" checked />
+                        <label class="form-check-label" for="ip_{{ loop.index }}">
+                            <i class="bi bi-hdd"></i> {{ ip }}
+                        </label>
+                    </div>
+                {% endfor %}
+                {% if not ips %}
+                    <div class="text-center text-muted py-3">
+                        <i class="bi bi-exclamation-circle"></i> No IPs found in inventory.ini
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+
+    {% if result %}
+    <div class="output-container" id="outputContainer">
+        <div class="output-header">
+            <h4>
+                <i class="bi bi-terminal"></i> Output
+            </h4>
+            <div class="output-actions">
+                <button onclick="copyOutput()">
+                    <i class="bi bi-clipboard"></i> Copy
+                </button>
+                <button onclick="clearOutput()">
+                    <i class="bi bi-x"></i> Clear
+                </button>
+            </div>
+        </div>
+        <pre id="outputText">{{ result }}</pre>
+    </div>
+    {% endif %}
+
+    <div class="mt-4 text-center">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+</body>
+</html>

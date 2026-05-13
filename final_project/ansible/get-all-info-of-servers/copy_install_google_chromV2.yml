@@ -1,0 +1,45 @@
+---
+- name: Copy and Install Google Chrome on Windows Servers
+  hosts: windows
+  gather_facts: no
+  vars:
+    chrome_installer_local: "/root/get-all-info-of-servers/ChromeStandaloneSetup64Nov 2025.exe"   # <-- path on Ansible control node
+    chrome_installer_remote: "C:\\Temp\\ChromeStandaloneSetup64.exe"
+    chrome_install_args: "/silent /install"
+
+  tasks:
+    - name: Ensure Temp directory exists on remote
+      ansible.windows.win_file:
+        path: "C:\\Temp"
+        state: directory
+
+    - name: Copy Chrome installer to remote machine
+      ansible.windows.win_copy:
+        src: "{{ chrome_installer_local }}"
+        dest: "{{ chrome_installer_remote }}"
+        force: yes
+
+    - name: Install Google Chrome silently
+      ansible.windows.win_package:
+        path: "{{ chrome_installer_remote }}"
+        arguments: "{{ chrome_install_args }}"
+        state: present
+      register: chrome_install
+
+    - name: Show installation result
+      ansible.builtin.debug:
+        msg: |
+          Chrome installation finished.
+          Changed: {{ chrome_install.changed }}
+          Return code: {{ chrome_install.rc | default('N/A') }}
+          Reboot required: {{ chrome_install.reboot_required | default(false) }}
+
+    - name: Notify if reboot is required
+      ansible.builtin.debug:
+        msg: "⚠️  A reboot is required on {{ inventory_hostname }} after installing Chrome."
+      when: chrome_install.reboot_required | default(false)
+
+    - name: Notify if no reboot is required
+      ansible.builtin.debug:
+        msg: "✅  No reboot required on {{ inventory_hostname }}."
+      when: not chrome_install.reboot_required | default(false)

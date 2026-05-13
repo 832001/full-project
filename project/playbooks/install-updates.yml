@@ -1,0 +1,35 @@
+---
+- name: Deploy and schedule Windows Update script
+  hosts: all
+  gather_facts: false
+  vars:
+    remote_script_path: 'C:\\final-update.ps1'
+
+  tasks:
+    - name: Ensure script directory exists on target
+      ansible.windows.win_file:
+        path: "{{ remote_script_path | dirname }}"
+        state: directory
+
+    - name: Copy PowerShell script to remote host
+      ansible.windows.win_copy:
+        src: "{{ playbook_dir }}/../apps/final-update.ps1"
+        dest: "{{ remote_script_path }}"
+
+    - name: Register scheduled task to run the script
+      community.windows.win_scheduled_task:
+        name: InstallUpdatesFinal
+        description: Run Windows Update installer script
+        actions:
+          - path: powershell.exe
+            arguments: >
+              -ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden
+              -File "{{ remote_script_path }}"
+              -InstallMode "{{ install_mode }}"
+              -RebootMode "{{ reboot_mode }}"
+        triggers:
+          - type: time
+            start_boundary: "{{ lookup('pipe', 'date -u -d "+2 minutes" +%Y-%m-%dT%H:%M:%S') }}"
+        username: SYSTEM
+        run_level: highest
+        state: present

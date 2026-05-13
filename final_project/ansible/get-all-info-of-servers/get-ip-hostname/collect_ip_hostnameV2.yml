@@ -1,0 +1,39 @@
+---
+- name: Collect IP and Hostname (Windows)
+  hosts: windows
+  gather_facts: no
+
+  vars:
+    output_csv: "/tmp/ip_hostname.csv"
+    logserver: logserver
+
+  tasks:
+
+    - name: Get hostname
+      win_command: hostname
+      register: hostname_out
+
+    - name: Get IP address
+      win_shell: |
+        Get-NetIPAddress -AddressFamily IPv4 |
+        Where-Object {$_.IPAddress -notlike "169.*"} |
+        Select-Object -First 1 -ExpandProperty IPAddress
+      register: ip_out
+
+    - name: Create CSV header on logserver
+      delegate_to: "{{ logserver }}"
+      run_once: true
+      copy:
+        dest: "{{ output_csv }}"
+        content: "hostname,ip_address\n"
+
+    - name: Append host info to CSV on logserver
+      delegate_to: "{{ logserver }}"
+      lineinfile:
+        path: "{{ output_csv }}"
+        line: "{{ hostname_out.stdout }},{{ ip_out.stdout }}"
+        insertafter: EOF
+
+    - name: Run Python script to update database on logserver
+      delegate_to: "{{ logserver }}"
+      command: python3 /usr/local/bin/update_hostnamesV2.py

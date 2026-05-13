@@ -1,0 +1,50 @@
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<canvas id="cpuChart" height="100"></canvas>
+<canvas id="memChart" height="100" class="mt-4"></canvas>
+
+<script>
+const labels = [
+  {% for r in resources %}
+    "{{ r.snapshot_time.strftime('%H:%M:%S') }}",
+  {% endfor %}
+];
+
+const cpuData = [
+  {% for r in resources %}
+    {{ r.cpu_total_percent }},
+  {% endfor %}
+];
+
+const memData = [
+  {% for r in resources %}
+    {{ r.memory_total_percent }},
+  {% endfor %}
+];
+
+new Chart(document.getElementById('cpuChart'), {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [{
+      label: 'CPU Usage %',
+      data: cpuData,
+      borderWidth: 2,
+      tension: 0.3
+    }]
+  }
+});
+
+new Chart(document.getElementById('memChart'), {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [{
+      label: 'Memory Usage %',
+      data: memData,
+      borderWidth: 2,
+      tension: 0.3
+    }]
+  }
+});
+</script>

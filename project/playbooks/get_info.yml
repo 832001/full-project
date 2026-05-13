@@ -1,0 +1,68 @@
+---
+- name: Collect system and application info from Windows hosts
+  hosts: windows
+  gather_facts: no
+  tasks:
+    - name: Ensure output directory exists on control node
+      file:
+        path: /tmp/winrm_output
+        state: directory
+        mode: '0755'
+      delegate_to: localhost
+      run_once: yes
+
+    - name: Collect system and app info
+      win_shell: |
+        $os = Get-CimInstance Win32_OperatingSystem
+        $cs = Get-CimInstance Win32_ComputerSystem
+        $cpu = Get-CimInstance Win32_Processor
+        $disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
+        $ip = (Get-NetIPAddress -AddressFamily IPv4 |
+              Where-Object { $_.IPAddress -notlike '127.*' -and $_.InterfaceAlias -notlike '*Loopback*' -and $_.PrefixOrigin -ne 'WellKnown' } |
+              Select-Object -First 1 -ExpandProperty IPAddress)
+
+        $apps = Get-ItemProperty HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*,
+                                    HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* |
+                Where-Object { $_.DisplayName } |
+                Select-Object @{Name="ComputerName";Expression={$env:COMPUTERNAME}},
+                              @{Name="IPAddress";Expression={$ip}},
+                              DisplayName, DisplayVersion, Publisher, InstallDate
+
+        $sysInfo = [PSCustomObject]@{
+          ComputerName      = $env:COMPUTERNAME
+          IPAddress         = $ip
+          OS                = $os.Caption
+          UptimeDays        = ((Get-Date) - $os.LastBootUpTime).Days
+          MemoryGB          = [math]::Round($cs.TotalPhysicalMemory / 1GB, 2)
+          LogicalProcessors = $cpu.NumberOfLogicalProcessors
+          DiskSizeGB        = [math]::Round($disk.Size / 1GB, 2)
+          FreeSpaceGB       = [math]::Round($disk.FreeSpace / 1GB, 2)
+        }
+
+        $result = @{ System = $sysInfo; Apps = $apps }
+        $result | ConvertTo-Json -Depth 4
+      register: collected_data
+
+    - name: Save JSON result to file on control node
+      copy:
+        content: "{{ collected_data.stdout }}"
+        dest: "/tmp/winrm_output/{{ inventory_hostname }}.json"
+      delegate_to: localhost
+
+- name: Convert all JSON output to CSV on control node
+  hosts: master
+  gather_facts: no
+  tasks:
+    - name: Run Python script to convert JSON to CSV
+      command: python3 /root/project/scripts/json_to_csv.py /tmp/winrm_output
+      args:
+        chdir: /root/project/scripts
+
+- name: Insert CSV data into MariaDB
+  hosts: master
+  gather_facts: no
+  tasks:
+    - name: Run Python script to insert into MariaDB
+      command: python3 /root/project/scripts/insert_csv_to_db.py
+      args:
+        chdir: /root/project/scripts
